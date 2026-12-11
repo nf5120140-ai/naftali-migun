@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="נפתלי מיגון – מצלמות אבטחה, מערכות אזעקה, בקרת כניסה, אינטרקום וסאונד. התקנה ושירות. 058-512-0140">
+<meta property="og:title" content="נפתלי מיגון – פתרונות מיגון ואבטחה">
+<meta property="og:description" content="נפתלי מיגון – מצלמות אבטחה, מערכות אזעקה, בקרת כניסה, אינטרקום וסאונד. התקנה ושירות. 058-512-0140">
+<meta property="og:image" content="img/installer.webp">
+<link rel="icon" href="img/logo-s.webp">
+<title>נפתלי מיגון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a security installer's business site, brand from the owner's logo (red shield, silver, gold, cream)
+   IDEA a monitoring control room: camera tiles, status lights, a software rack by brand
+   PICTURE an illustrated building front with cameras sweeping their fields of view
+   COLOUR navy ground, white panels, teal signal, red alert accent
+   TYPE Rubik 800 display + Heebo text
+   LAYOUT laptop: title right, scene left in hero; downloads grid below. phone: title, scene, chips, cards */
+:root{color-scheme:light;--bg:light-dark(#f7f4ee,#140f10);--panel:light-dark(#ffffff,#1f1819);--ink:light-dark(#1f1416,#f1ebe4);--mute:light-dark(#5e5050,#b9aca6);--line:light-dark(#e6ded3,#3a2e2e);--navy:#1f1416;--blue:#7d0f14;--teal:#c9a25a;--red:#b3121b;--tealInk:light-dark(#8a6420,#d9b56c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip;margin:0}
+.rtl{direction:rtl}
+a{color:inherit}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:#140c0d;color:#c9d2ea;font-size:14px;padding-block:8px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.top b{color:#fff;font-weight:500}
+.top .rd{background:#c9a25a;color:#1f1416;font-weight:700;text-decoration:none;padding:3px 12px;border-radius:999px;white-space:nowrap}.top .rd:hover{background:#e0bd78}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--navy);color:#fff;padding-block:12px;border-bottom:2px solid #c9a25a}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:11}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px Rubik,sans-serif;text-decoration:none;color:#fff}
+.logo img{width:auto;height:48px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-inline-start:auto}
+nav a{text-decoration:none;color:#c9d2ea;padding:6px 0}
+nav a:hover,nav a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--teal)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:8px;padding:11px 18px;font:700 15px Heebo,sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+.cta:hover{filter:brightness(1.1)}
+.cta.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
+.hero{background:#f6f2eb;color:#1f1416;border-bottom:1px solid #e0d6c8;padding-block:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.crumb{color:#5e5050;font-size:15px;font-weight:500;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.crumb i{color:#b3121b;font-style:normal}
+.crumb .cf{background:none;border:0;padding:2px 0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px dashed rgba(179,18,27,.45)}
+.crumb .cf:hover,.crumb .cf:focus-visible{color:#b3121b;border-bottom-style:solid}
+.wfil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.wfil button{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid #e4dacb;background:#fffdf9;color:#3a2a2a;cursor:pointer}
+.wfil button:hover{border-color:#b3121b;color:#b3121b}
+.wfil button[aria-pressed="true"]{background:#b3121b;border-color:#b3121b;color:#fff}
+.wk[hidden]{display:none!important}
+#works{scroll-margin-top:72px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}
+.hero p{color:#4a3d3d;font-size:17px;max-width:34em;margin:16px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;border-top:1px solid #e0d6c8;padding-top:18px}
+.stats b{display:block;font:800 28px Rubik,sans-serif;color:#b3121b}
+.stats span{font-size:14px;color:#5e5050}
+.fig{display:grid;place-items:center}
+.fig img{width:100%;max-width:470px;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 8%;border-radius:20px;border:1px solid #e0d6c8}
+.tools{background:var(--bg);padding-block:14px;border-bottom:1px solid var(--line)}
+.tools .wrap{display:grid;gap:10px}
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search input{flex:1 1 260px;font:16px Heebo,sans-serif;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-height:44px}
+.search input:focus{outline:2px solid var(--teal);border-color:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 14px Heebo,sans-serif;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.brands{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.brands a{text-decoration:none;color:var(--tealInk);font-weight:500}
+.count{font-size:14px;color:var(--mute)}
+.brand{padding-block:26px 6px;scroll-margin-top:200px}
+.brand h2{font-size:24px;font-weight:700;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.brand h2 small{font:400 15px Heebo,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card:hover{border-color:var(--teal)}
+.card h3{font-size:17px;font-weight:700;direction:ltr;text-align:right}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.tag{border-radius:6px;padding:2px 8px;font-weight:500;color:#fff}
+.t-vms{background:#2d4a8a}.t-scan{background:#137b80}.t-app{background:#7a3bd8}.t-play{background:#b05a00}.t-pro{background:var(--red)}.t-util{background:#4a5578}
+.ver{color:var(--mute);direction:ltr;white-space:nowrap}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.dl{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;text-decoration:none;font-weight:700;font-size:15px;color:var(--tealInk);padding:8px 0;min-height:44px}
+.dl:hover{text-decoration:underline}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:30px;padding-top:16px}
+.help{background:linear-gradient(90deg,#7d0f14,#b3121b);color:#fff}
+.help .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.help h2{font-size:clamp(22px,3vw,30px)}
+.help p{margin:6px 0 0;color:#f6e6e0}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.svc div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.svc b{display:block;font:700 18px Rubik,sans-serif;margin-bottom:6px}
+.svc span{color:var(--mute);font-size:15px}
+.sec-h{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+.info{display:grid;gap:12px;align-content:start;margin-top:18px}
+.info div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.info b{display:block;font-size:17px}
+.info span{font-size:14px;color:var(--mute)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px Heebo,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.full{grid-column:1/-1}
+.ok{grid-column:1/-1;background:color-mix(in srgb,var(--teal) 18%,transparent);border-radius:8px;padding:12px;font-weight:500}
+footer{background:#140c0d;color:#a3adc8;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid #3a2a2a;margin-top:24px;padding-top:14px;font-size:13px;grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wa{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 6px 18px #0004;z-index:20}
+@media(max-width:900px){footer .wrap{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:780px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.fig img{max-width:none;aspect-ratio:4/3}}
+@media(max-width:600px){form{grid-template-columns:1fr}.brands{display:none}.stats b{font-size:22px}footer .wrap{grid-template-columns:1fr}.top .hide{display:none}}
+header.band,.top.band{padding-block:10px}
+.help .cta{background:#fff;color:#7d0f14}
+.help .cta.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.wa{background:#1faa59}
+[hidden]{display:none!important}
+#wiz{scroll-margin-top:90px}
+.wiz{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);display:grid;gap:16px;align-content:start}
+.wz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.wz-top b{color:var(--red)}
+.wz-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.wz-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--teal));transition:width .3s}
+.wiz h3{font-size:22px;margin-bottom:4px}
+.wz-sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+.wz-q{font-weight:700;margin:16px 0 8px}
+.wz-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:12px;font:500 15px Heebo,sans-serif;cursor:pointer;text-align:right;min-height:48px}
+.opt:hover{border-color:var(--teal)}
+.opt[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--panel));box-shadow:inset 0 0 0 1px var(--red)}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.area{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.area.on{border-color:var(--red)}
+.area small{display:block;color:var(--mute);font-size:13px}
+.stp{display:flex;align-items:center;gap:6px}
+.stp button{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 18px Heebo,sans-serif;cursor:pointer}
+.stp b{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:center;background:color-mix(in srgb,var(--teal) 16%,transparent);border-radius:10px;padding:12px 14px;margin-top:12px;font-weight:700}
+.total b{font:800 26px Rubik,sans-serif;color:var(--red)}
+.wz-err{color:var(--red);font-weight:500}
+.wz-nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.wz-back{background:none;border:0;color:var(--mute);font:500 15px Heebo,sans-serif;cursor:pointer;min-height:44px;padding:0 8px}
+.sum{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sum div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;padding:9px 12px;border-top:1px solid var(--line);font-size:15px}
+.sum div:first-child{border-top:0}
+.sum span{color:var(--mute)}
+.done-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:600px){.wz-fields{grid-template-columns:1fr}.sum div{grid-template-columns:1fr;gap:2px}.opts{grid-template-columns:1fr 1fr}}
+.lead{color:var(--mute);font-size:17px;margin:8px 0 0;max-width:46em}
+.svc2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.s2{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;border-top:3px solid var(--red)}
+.s2 svg{flex:0 0 52px;width:52px;height:52px;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:12px;padding:6px}
+.s2 b{display:block;font:700 20px Rubik,sans-serif}
+.s2 small{color:var(--tealInk);font-weight:500;font-size:14px}
+.s2 ul{margin:10px 0 0;padding:0 18px 0 0;color:var(--mute);font-size:15px;line-height:1.75}
+.works{background:#1f1416;color:#f1ebe4}
+.works .lead{color:#cbbcb5}
+.w-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.w-ctl{display:flex;gap:8px}
+.wbtn{width:46px;height:46px;border-radius:50%;border:1.5px solid #c9a25a;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.wbtn:hover{background:#c9a25a;color:#1f1416}
+.wtrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding-bottom:6px;scrollbar-width:none}
+.wtrack::-webkit-scrollbar{display:none}
+.wk{scroll-snap-align:start;background:#2a1d1f;border-radius:14px;overflow:hidden;border:1px solid #3a2a2a}
+.wk svg,.wk img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.wk i.ill{background:#4a3a3a}
+.wk div{padding:14px 16px}
+.wk b{display:block;font:700 18px Rubik,sans-serif}
+.wk span{color:#cbbcb5;font-size:14px}
+.wk i{font-style:normal;display:inline-block;background:#b3121b;color:#fff;border-radius:6px;padding:2px 8px;font-size:13px;margin-bottom:6px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#4a3a3a;padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:#c9a25a;width:26px;border-radius:9px}
+.sample{font-size:13px;color:#9d8f89;text-align:center;margin:10px 0 0}
+#support{border-top:1px solid var(--line)}
+@media(max-width:900px){.svc2{grid-template-columns:repeat(2,minmax(0,1fr))}.wtrack{grid-auto-columns:calc((100% - 16px)/2)}}
+@media(max-width:600px){.svc2{grid-template-columns:1fr}.wtrack{grid-auto-columns:86%}}
+.h-logo{width:150px;height:auto;margin-bottom:10px}
+.why{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.why>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:20px;border:1px solid var(--line)}
+.why-l{display:grid;gap:12px;margin-top:20px}
+.why-l div{background:var(--panel);border:1px solid var(--line);border-right:3px solid var(--red);border-radius:10px;padding:14px 16px}
+.why-l b{display:block;font:700 18px Rubik,sans-serif}
+.why-l span{color:var(--mute);font-size:15px}
+.status{background:#f6f2eb;color:#1f1416}
+.status .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.status .lead{color:#4a3d3d}
+.status .cta.ghost{color:#b3121b;box-shadow:inset 0 0 0 1.5px #b3121b}
+.rdsec .lead{max-width:720px}
+#remote{scroll-margin-top:80px}
+.rd-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:22px 24px;border-radius:18px;background:#1f1416;color:#f6f2eb;border:1px solid #c9a25a}
+.rd-main[hidden]{display:none}
+.rd-main small{color:#c9a25a;font-size:14px}.rd-main b{display:block;font:700 22px Rubik,sans-serif;margin:2px 0}.rd-main p{margin:0;color:#d9cfc6;font-size:15px}
+.rd-h{margin:28px 0 12px;font:700 18px Rubik,sans-serif}
+.rd-list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rd-it{display:block;padding:16px;border-radius:14px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.rd-it:hover{border-color:#b3121b;transform:translateY(-2px)}.rd-it b{display:block;font-weight:700}.rd-it span{font-size:14px;opacity:.75}
+.rd-it.on{border-color:#c9a25a;border-width:2px}
+@media(max-width:900px){.rd-list{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.rd-list{grid-template-columns:1fr}}
+.vh{margin:40px 0 14px;font:700 22px Rubik,sans-serif;color:#f6f2eb}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:20px}
+.vc{margin:0;border-radius:18px;overflow:hidden;background:#140c0d;border:1px solid #3a2a2c}
+.vc video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.vc figcaption{padding:12px 14px 16px;color:#f6f2eb}.vc b{display:block;font-weight:700}.vc span{font-size:14px;color:#cdbfb6}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr 1fr;gap:10px}.vc figcaption{padding:10px}.vc span{display:none}}
+#systems{scroll-margin-top:80px}
+.sysgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.sc-wide{grid-column:span 2}.sc-wide .sc-img{aspect-ratio:auto;flex:1;min-height:240px}.sc-wide .sc-img img{position:absolute;inset:0;object-position:top}
+.sc{border-radius:18px;overflow:hidden;background:var(--card,#fff);border:1px solid color-mix(in srgb,currentColor 14%,transparent);display:flex;flex-direction:column}
+.sc-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eef0f4}
+.sc-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.sc-img.ill{display:grid;place-items:center;background:#1f1416}.sc-img.ill svg{width:62%}
+.sc-img em{position:absolute;top:10px;inset-inline-start:10px;font-style:normal;font-size:12px;background:#c9a25a;color:#1f1416;padding:2px 8px;border-radius:999px}
+.sc-b{padding:14px 16px 18px}.sc-b b{display:block;font:700 19px Rubik,sans-serif;margin-bottom:4px}.sc-b span{font-size:14.5px;opacity:.8}
+@media(max-width:900px){.sysgrid{grid-template-columns:1fr 1fr}.sc-wide{grid-column:1/-1}.sc-wide .sc-img{aspect-ratio:1445/1060;flex:none;min-height:0}}
+@media(max-width:420px){.sysgrid{gap:10px}.sc-b{padding:10px}.sc-b span{font-size:13px}}
+.bcard{display:block;width:100%;max-width:520px;height:auto;justify-self:center;filter:drop-shadow(0 14px 28px rgba(0,0,0,.35))}
+.vcard{background:linear-gradient(145deg,#2b2b2b,#111);border-radius:22px;padding:26px;display:flex;align-items:center;gap:20px;color:#f1ebe4;aspect-ratio:1.75;max-width:480px;width:100%;justify-self:center;border:1px solid #3a3a3a}
+.vcard img{width:44%;height:auto}
+.vcard b{display:block;font:700 24px Rubik,sans-serif}
+.vcard span{display:block;color:#d9b56c;font-size:17px;margin-top:4px}
+.steps{margin:16px 0 20px;padding:0 20px 0 0;line-height:1.9;font-size:16px}
+.manual{font-size:14px;color:#5e5050;margin:12px 0 0}
+@media(max-width:780px){.why,.status .wrap{grid-template-columns:1fr}.why>img{aspect-ratio:1;max-width:420px}.h-logo{width:120px}}
+
+/* ===== light theme (cream, like the logo artwork) ===== */
+:root{--bg:#f6f2eb;--panel:#fffdf9;--ink:#1f1416;--mute:#6a5a56;--line:#e4dacb;--navy:#fbf8f3}
+body{background:#f6f2eb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33M0 48l-0 0M56 48v0' fill='none' stroke='%23d9cdb9' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E") repeat;background-attachment:fixed}
+.top{background:#efe7da;color:#5e5050;border-bottom:1px solid #e0d4c2}
+.top b,.top b a{color:#1f1416}
+header{background:rgba(251,248,243,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#1f1416;box-shadow:0 4px 18px rgba(80,50,30,.07)}
+body::before{background:#fbf8f3}
+.logo{color:#1f1416}
+nav a{color:#5e5050}
+nav a:hover,nav a.on{color:#b3121b}
+.hero{background:linear-gradient(160deg,transparent 0 30%,rgba(201,162,90,.55) 30.05%,transparent 30.25% 33%,rgba(179,18,27,.35) 33.05%,transparent 33.2%),linear-gradient(160deg,transparent 0 82%,rgba(179,18,27,.3) 82.05%,transparent 82.2% 84.5%,rgba(201,162,90,.5) 84.55%,transparent 84.75%);border-bottom:1px solid #e0d6c8}
+.works{background:#efe7da;color:#1f1416}
+.works .lead{color:#6a5a56}
+.wk{background:#fffdf9;border-color:#e4dacb;box-shadow:0 6px 18px rgba(80,50,30,.06)}
+.wk span{color:#6a5a56}
+.wk i.ill{background:#e9dfd0}
+.dots button{background:#d6c8b4}
+.sample{color:#8a7a72}
+.wbtn{color:#1f1416}.wbtn:hover{color:#1f1416}
+.vh{color:#1f1416}
+.vc{background:#fffdf9;border-color:#e4dacb}
+.vc figcaption{color:#1f1416}.vc span{color:#6a5a56}
+footer{background:#efe7da;color:#5e5050;border-top:2px solid #c9a25a}
+footer h3{color:#1f1416}
+footer a:hover{color:#b3121b}
+.copy{border-top-color:#e0d4c2}
+.rd-main{background:#fffdf9;color:#1f1416}.rd-main p{color:#6a5a56}.rd-main small{color:#8a6420}
+.sc{background:#fffdf9}
+.sc-img.ill{background:#efe7da}
+
+/* נגישות */
+.skip{position:absolute;right:12px;top:-60px;z-index:60;background:#b3121b;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #c9a25a;outline-offset:2px}
+.a11y-btn{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:#1f3f8f;border:3px solid #fff;box-shadow:0 6px 18px #0004;display:grid;place-items:center;cursor:pointer;z-index:40;padding:0}
+.a11y-pan{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:#1f1416;border:1px solid #d9cfc0;border-radius:14px;box-shadow:0 14px 40px #0004;z-index:41;padding:14px;direction:rtl;font-family:Arial,Heebo,sans-serif}
+.a11y-pan[hidden]{display:none}
+.a11y-pan h2{font-size:18px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.a11y-pan h2 button{background:none;border:0;font-size:22px;cursor:pointer;color:#1f1416;padding:2px 8px}
+.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-grid button{font:inherit;font-size:14px;font-weight:600;min-height:58px;padding:8px;border-radius:10px;border:1px solid #d9cfc0;background:#f7f3ed;color:#1f1416;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.25}
+.a11y-grid button span{font-size:19px}
+.a11y-grid button[aria-pressed="true"]{background:#1f3f8f;border-color:#1f3f8f;color:#fff}
+.a11y-foot{display:flex;gap:8px;margin-top:10px}
+.a11y-foot button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:10px;border-radius:10px;cursor:pointer;border:1px solid #1f3f8f;background:#fff;color:#1f3f8f}
+.a11y-foot button.rst{background:#1f3f8f;color:#fff}
+dialog.a11y-st{max-width:min(640px,calc(100vw - 32px));border:0;border-radius:14px;padding:22px;direction:rtl;color:#1f1416;line-height:1.7;font-family:Arial,Heebo,sans-serif}
+dialog.a11y-st::backdrop{background:#0008}
+dialog.a11y-st h2{margin:0 0 8px;font-size:22px}
+dialog.a11y-st h3{margin:14px 0 4px;font-size:17px}
+dialog.a11y-st ul{margin:4px 0;padding-right:20px}
+dialog.a11y-st .x{float:left;background:#1f3f8f;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+html.a11y-z1{zoom:1.1}html.a11y-z2{zoom:1.2}html.a11y-z3{zoom:1.3}
+html.a11y-contrast{filter:contrast(1.45)}
+html.a11y-gray{filter:grayscale(1)}
+html.a11y-contrast.a11y-gray{filter:grayscale(1) contrast(1.45)}
+html.a11y-links a,html.a11y-links button.cf{text-decoration:underline!important;outline:2px solid #ffd400!important;outline-offset:1px;background-color:#fff8c2!important;color:#1f1416!important}
+html.a11y-font body,html.a11y-font body *:not(svg):not(svg *){font-family:Arial,"Segoe UI",sans-serif!important;letter-spacing:.02em}
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 2l28 16-12 3-6 12z' fill='%23000' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 4 2,auto!important}
+</style>
+
+</head>
+<body>
+<div class="rtl">
+<a class="skip" href="#main">דלג לתוכן הראשי</a>
+<div class="top band"><div class="wrap">
+  <span>📞 <b><a href="tel:0585120140" style="text-decoration:none">058-512-0140</a></b> · ✉️ naftali.cctv@gmail.com</span>
+  <span style="display:flex;align-items:center;gap:16px"><span class="hide">התקנה ושירות בפריסה ארצית</span><a class="rd" data-rd href="#remote">🖥️ הורדת תוכנת שליטה מרחוק</a></span>
+</div></div>
+
+<header class="band"><div class="wrap">
+  <a class="logo" href="#top">
+    <img src="img/logo-s.webp" alt="">
+    נפתלי מיגון
+  </a>
+  <nav>
+    <a href="#top" class="on">ראשי</a>
+    <a href="#services">מה אני מתקין</a>
+    <a href="#works">עבודות</a>
+    <a href="#systems">מערכות</a>
+    <a href="#about2">אודות</a>
+    <a href="#status">סטטוס</a>
+    <a href="#contact">הצעת מחיר</a>
+    <a href="#help">תמיכה ותוכנות</a>
+  </nav>
+  <a class="cta" href="#contact">הצעת מחיר</a>
+</div></header>
+
+<main id="main" tabindex="-1">
+<section class="hero band" id="top"><div class="wrap">
+  <div>
+    <img class="h-logo" src="img/logo.webp" alt="נפתלי – פתרונות מיגון ואבטחה">
+    <div class="crumb"><button type="button" class="cf" data-cat="cam">מצלמות אבטחה</button> <i>◆</i> <button type="button" class="cf" data-cat="alarm">מערכות אזעקה</button> <i>◆</i> <button type="button" class="cf" data-cat="key">בקרת כניסה</button> <i>◆</i> <button type="button" class="cf" data-cat="icom">אינטרקום</button> <i>◆</i> <button type="button" class="cf" data-cat="snd">סאונד</button></div>
+    <h1>פתרונות מיגון ואבטחה לבית, לבניין ולעסק</h1>
+    <p>נפתלי מיגון מתכנן, מתקין ומתחזק מצלמות אבטחה, מערכות אזעקה, בקרת כניסה, אינטרקום וסאונד, עם ליווי אישי מהייעוץ ועד הצפייה מהנייד.</p>
+    <div class="btns"><a class="cta" href="#contact">לקבלת הצעת מחיר</a><a class="cta ghost" href="#works">לעבודות שלי</a></div>
+    <div class="stats"><div><b>סיור</b><span>ותכנון בנכס</span></div><div><b>התקנה</b><span>נקייה ומקצועית</span></div><div><b>שירות</b><span>גם אחרי ההתקנה</span></div></div>
+  </div>
+  <div class="fig"><img src="img/installer.webp" alt="נפתלי מתקין מצלמת כיפה על קיר אבן" fetchpriority="high"></div>
+</div></section>
+
+
+
+
+
+
+
+
+<section class="band" id="services"><div class="wrap">
+  <h2 class="sec-h">מה אני מתקין</h2>
+  <p class="lead">כל מערכות המיגון והמתח הנמוך מגורם אחד: תכנון, התקנה, הדרכה ושירות.</p>
+  <div class="svc2">
+    <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="30" height="16" rx="4"/><rect x="36" y="19" width="8" height="10" rx="2"/><path d="M14 32v8h-6"/><circle cx="30" cy="24" r="3"/></svg><div><b>מצלמות אבטחה</b><small>לבית, לבניין ולעסק</small><ul><li>מצלמות IP ואנלוגיות</li><li>מקליטים NVR / DVR</li><li>צפייה חיה מהנייד</li><li>ראיית לילה וזיהוי אדם ורכב</li></ul></div></div>
+    <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a12 12 0 0 1 12 12v12H12V18A12 12 0 0 1 24 6z"/><path d="M8 36h32M20 40h8"/><path d="M4 14l4 2M44 14l-4 2"/></svg><div><b>מערכות אזעקה</b><small>אלחוטיות וחוטיות</small><ul><li>רכזות וגלאים</li><li>סירנות פנים וחוץ</li><li>שליטה מאפליקציה</li><li>חיבור למוקד</li></ul></div></div>
+    <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="4"/><circle cx="19" cy="14" r="2"/><circle cx="24" cy="14" r="2"/><circle cx="29" cy="14" r="2"/><circle cx="19" cy="22" r="2"/><circle cx="24" cy="22" r="2"/><circle cx="29" cy="22" r="2"/><rect x="18" y="30" width="12" height="8" rx="2"/></svg><div><b>בקרת כניסה</b><small>לבניינים ומשרדים</small><ul><li>קודנים וקוראי צ׳יפים</li><li>מנעולים חשמליים</li><li>טביעת אצבע</li><li>ניהול הרשאות</li></ul></div></div>
+    <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="4"/><rect x="16" y="9" width="16" height="12" rx="2"/><circle cx="24" cy="30" r="4"/><path d="M18 38h12"/></svg><div><b>אינטרקום</b><small>לבית ולבניין</small><ul><li>אינטרקום וידאו</li><li>פנלים לבניין</li><li>מסכים ויחידות פנים</li><li>מענה מהנייד</li></ul></div></div>
+    <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h8l10-8v28l-10-8H8z"/><path d="M32 16a10 10 0 0 1 0 16M37 11a16 16 0 0 1 0 26"/></svg><div><b>סאונד וכריזה</b><small>לעסקים ומוסדות</small><ul><li>רמקולים ומגברים</li><li>כריזה לבתי כנסת ואולמות</li><li>מוזיקת רקע לעסק</li><li>מיקרופונים</li></ul></div></div>
+    <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="36" height="12" rx="3"/><path d="M14 32h2M20 32h2M26 32h2"/><path d="M16 18a12 12 0 0 1 16 0M20 22a6 6 0 0 1 8 0"/></svg><div><b>רשת ותקשורת</b><small>תשתית לכל המערכות</small><ul><li>ארונות תקשורת</li><li>מתגים וראוטרים</li><li>WiFi בכל הנכס</li><li>שדרוג מערכות קיימות</li></ul></div></div>
+  </div>
+  <div class="btns" style="margin-top:22px"><a class="cta" href="#contact">לקבלת הצעת מחיר</a></div>
+</div></section>
+
+<section class="band sys" id="systems"><div class="wrap">
+  <h2 class="sec-h">מערכות ואוטומציה</h2>
+  <p class="lead">מעבר למיגון, אני מפתח מערכות ניהול לארגונים ולעסקים: אפליקציות שעובדות בנייד ובמחשב, מסתנכרנות בין מכשירים וחוסכות עבודה ידנית.</p>
+  <div class="sysgrid">
+    <article class="sc"><div class="sc-img"><img src="img/sys-yeshivus2.webp" alt="לוח הבקרה של ישיבוס" loading="lazy"></div><div class="sc-b"><b>ישיבוס</b><span>ניהול חכם לישיבה: משימות, תזכורות, מחסן, הזמנות ומוצרים בחוסר, הכול בלוח בקרה אחד.</span></div></article>
+    <article class="sc"><div class="sc-img"><img src="img/sys-ttbos2.webp" alt="התפריט של תתבוס" loading="lazy"></div><div class="sc-b"><b>תתבוס</b><span>קופה למזנון עם ארנק טעון מראש לכל בחור, ניהול מלאי, הזמנות, ספקים ודוחות. עובדת גם בלי אינטרנט ומסתנכרנת בין כמה מכשירים.</span></div></article>
+    <article class="sc"><div class="sc-img"><img src="img/sys-crm.webp" alt="מסך הלובי של תיק לקוחות" loading="lazy"></div><div class="sc-b"><b>ניהול לקוחות</b><span>תיק לקוחות לעסק: לקוחות, התקנות, מוצרים וספקים, עם מעקב אחרי חיובים פתוחים, הוצאות ותקבולים.</span></div></article>
+    <article class="sc"><div class="sc-img"><img src="img/sys-vol2.webp" alt="לוח הבקרה של מערכת ניהול מתנדבים" loading="lazy"></div><div class="sc-b"><b>ניהול מתנדבים</b><span>לוח בקרה למתנדבים: מתנדבים פעילים, שעות פעילות, דיווחים לאישור, קופת פרויקט והפקת דוחות, עם פורטל נפרד לכל מתנדב.</span></div></article>
+    <article class="sc sc-wide"><div class="sc-img"><img src="img/sys-shabtak.webp" alt="מסך הבקרה של מערכת בקרת הכניסה שבתק" loading="lazy"></div><div class="sc-b"><b>שבתק: מסך בקרה לבקרת כניסה</b><span>כל הדלתות במסך אחד: רואים בזמן אמת איזו דלת פתוחה ואיזו סגורה, פותחים מנעולים וקודנים בלחיצה, וקובעים תוכניות פתיחה לפי שעות. כולל היסטוריה של כל פתיחה.</span></div></article>
+  </div>
+  <div class="btns" style="margin-top:22px"><a class="cta" href="https://wa.me/972585120140?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%A4%D7%AA%D7%9C%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A0%D7%99%D7%94%D7%95%D7%9C" target="_blank" rel="noopener">רוצים מערכת לארגון שלכם?</a></div>
+</div></section>
+<section class="band works" id="works"><div class="wrap">
+  <div class="w-head"><div><h2 class="sec-h">העבודות שלי</h2><p class="lead">מבחר התקנות שביצעתי בבתים, בבניינים ובעסקים.</p></div>
+  <div class="w-ctl"><button type="button" class="wbtn" id="wPrev" aria-label="הקודם">→</button><button type="button" class="wbtn" id="wNext" aria-label="הבא">←</button></div></div>
+  <div class="wfil" id="wFil" role="group" aria-label="סינון עבודות"><button type="button" data-cat="all" aria-pressed="true">הכל</button><button type="button" data-cat="cam" aria-pressed="false">מצלמות אבטחה</button><button type="button" data-cat="alarm" aria-pressed="false">מערכות אזעקה</button><button type="button" data-cat="key" aria-pressed="false">בקרת כניסה</button><button type="button" data-cat="icom" aria-pressed="false">אינטרקום</button><button type="button" data-cat="snd" aria-pressed="false">סאונד</button></div>
+  <div class="wtrack" id="wTrack" tabindex="0" aria-label="גלריית עבודות"></div>
+  <div class="dots" id="wDots"></div>
+  <h3 class="vh">סרטונים מהשטח</h3>
+  <div class="vgrid">
+    <figure class="vc"><video src="vid/v1.mp4" poster="vid/v1.webp" controls playsinline preload="none"></video><figcaption><b>חדר מחשבים: מערכת מקצה לקצה</b><span>מצלמות, קודן וקורא כרטיסים, מנעול אלקטרומגנטי, ארון תקשורת ונקודות רשת</span></figcaption></figure>
+    <figure class="vc"><video src="vid/v2.mp4" poster="vid/v2.webp" controls playsinline preload="none"></video><figcaption><b>חדר מחשבים: לפני ואחרי</b><span>מקודן מכני ישן לדלת חכמה שנשלטת מהנייד</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band status" id="status"><div class="wrap">
+  <img class="bcard" src="img/card.webp" alt="כרטיס הביקור של נפתלי מיגון: נפתלי קמפה, 0585120140">
+  <div>
+    <h2 class="sec-h">שמרו אותי באנשי הקשר</h2>
+    <p class="lead">בסטטוס בוואטסאפ אני מעלה עבודות חדשות, טיפים ועדכונים. כדי לראות אותם צריך לשמור את המספר שלי בטלפון.</p>
+    <ol class="steps"><li>לוחצים על "שמירה באנשי הקשר"</li><li>מאשרים בטלפון את הוספת איש הקשר</li><li>שולחים לי הודעה בוואטסאפ, וזהו</li></ol>
+    <div class="btns"><a class="cta" href="#status" data-vcf>שמירה באנשי הקשר</a><a class="cta ghost" href="https://wa.me/972585120140?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%A4%D7%AA%D7%9C%D7%99%2C%20%D7%A9%D7%9E%D7%A8%D7%AA%D7%99%20%D7%90%D7%95%D7%AA%D7%9A%20%D7%91%D7%90%D7%A0%D7%A9%D7%99%20%D7%94%D7%A7%D7%A9%D7%A8" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a></div>
+    <p class="manual">אפשר גם לשמור ידנית: נפתלי מיגון, 058-512-0140</p>
+  </div>
+</div></section>
+
+<section class="band" id="about2"><div class="wrap why">
+  <img src="img/naftali.webp" alt="נפתלי קמפה, בעל העסק" loading="lazy">
+  <div>
+    <h2 class="sec-h">נעים מאוד, נפתלי קמפה</h2>
+    <p class="lead">אני מתכנן ומתקין את המערכות בעצמי, ונשאר זמין גם אחרי ההתקנה.</p>
+    <div class="why-l">
+      <div><b>יחס אישי</b><span>אתם מדברים ישירות עם מי שמתכנן ומתקין את המערכת.</span></div>
+      <div><b>התאמה מדויקת</b><span>סיור בנכס ותכנון לפי הצורך והתקציב, בלי ציוד מיותר.</span></div>
+      <div><b>הדרכה וזמינות</b><span>הדרכה על המערכת והאפליקציה, ומענה מהיר גם אחרי ההתקנה.</span></div>
+    </div>
+    <div class="btns" style="margin-top:20px"><a class="cta" href="#contact">לקבלת הצעת מחיר</a><a class="cta ghost" href="#status" data-vcf>שמירה באנשי הקשר</a></div>
+  </div>
+</div></section>
+<section class="contact band" id="contact"><div class="wrap">
+  <div>
+    <h2 class="sec-h">הצעת מחיר בכמה שאלות</h2>
+    <p style="color:var(--mute)">ענו על כמה שאלות קצרות על הנכס, המצלמות והראוטר, ואחזור אליכם עם הצעה מותאמת. זה לוקח פחות משתי דקות.</p>
+    <div class="info">
+      <div><b>📞 <a href="tel:0585120140" style="text-decoration:none">058-512-0140</a></b><span>טלפון</span></div>
+      <div><b>💬 <a href="https://wa.me/972585120140" target="_blank" rel="noopener" style="text-decoration:none">וואטסאפ 058-512-0140</a></b><span>מענה מהיר</span></div>
+      <div><b>✉️ <a href="mailto:naftali.cctv@gmail.com" style="text-decoration:none">naftali.cctv@gmail.com</a></b><span>אימייל</span></div>
+      <div><b>👤 <a href="#status" data-vcf style="text-decoration:none">שמירה באנשי הקשר</a></b><span>כדי לראות את הסטטוס בוואטסאפ</span></div>
+    </div>
+  </div>
+  <div class="wiz" id="wiz">
+    <div class="wz-top"><span id="wzStep"></span><span id="wzName"></span></div>
+    <div class="wz-bar"><i id="wzBar"></i></div>
+    <div id="wzBody"></div>
+    <div class="wz-err" id="wzErr" hidden></div>
+    <div class="wz-nav"><button type="button" class="cta" id="wzNext">המשך</button><button type="button" class="wz-back" id="wzBack">חזרה</button></div>
+  </div>
+</div></section>
+<div id="support">
+<section class="help band" id="help"><div class="wrap">
+  <div><h2>לא מצליחים להתחבר למצלמות מהנייד?</h2><p>אעזור לכם להתקין את האפליקציה ולהגדיר צפייה מרחוק, גם בשליטה מרחוק על המחשב.</p></div>
+  <div class="btns"><a class="cta" href="#contact">לתמיכה טכנית</a><a class="cta ghost" data-rd href="#remote">הורדת תוכנת שליטה מרחוק</a></div>
+</div></section>
+<section class="band rdsec" id="remote"><div class="wrap">
+  <h2 class="sec-h">תוכנת שליטה מרחוק</h2>
+  <p class="lead">כדי שאוכל לעזור לכם מרחוק, מורידים את התוכנה, מתקינים, ושולחים לי את המספר והסיסמה שמופיעים בה.</p>
+  <div class="rd-main" id="rdMain" hidden>
+    <div><small>זיהינו שאתם מ<span id="rdDev"></span></small><b id="rdTitle"></b><p id="rdNote"></p></div>
+    <a class="cta" id="rdBtn" href="#"></a>
+  </div>
+  <h3 class="rd-h">כל הגרסאות</h3>
+  <div class="rd-list">
+    <a class="rd-it" href="https://github.com/nf5120140-ai/remotedesk/releases/latest/download/RemoteDesk-Setup.exe" data-k="win"><b>💻 מחשב Windows</b><span>התקנה מלאה, מומלץ</span></a>
+    <a class="rd-it" href="https://github.com/nf5120140-ai/remotedesk/releases/latest/download/RemoteDesk.exe" data-k="lite"><b>⚡ גרסה קלה למחשב</b><span>בלי התקנה, מריצים ישר</span></a>
+    <a class="rd-it" href="https://github.com/nf5120140-ai/remotedesk/releases/latest/download/RemoteDesk-Android.apk" data-k="android"><b>📱 טלפון אנדרואיד</b><span>אפליקציה להתקנה בטלפון</span></a>
+    <a class="rd-it" href="https://github.com/nf5120140-ai/remotedesk/releases/latest/download/RemoteDesk-Win7-Setup.exe" data-k="win7"><b>🖥️ Windows 7</b><span>למחשבים ישנים</span></a>
+  </div>
+</div></section>
+<section class="band" id="about" style="padding-bottom:0"><div class="wrap">
+  <h2 class="sec-h" style="font-size:clamp(22px,2.6vw,28px)">תוכנות להורדה למצלמות ואזעקות</h2>
+  <p style="color:var(--mute);margin:8px 0 0">כל תוכנות הצפייה, האפליקציות וכלי הסריקה של המותגים שאני עובד איתם, במקום אחד. בחרו מותג או חפשו תוכנה.</p>
+</div></section>
+<section class="tools band" id="downloads"><div class="wrap">
+  <div class="search">
+    <input id="q" type="search" placeholder="חפשו תוכנה, מותג או סוג (למשל: iVMS, אפליקציה, Dahua)" aria-label="חיפוש תוכנה">
+    <span class="count" id="count"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="brands" id="brandNav"></div>
+</div></section>
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <div id="list"></div>
+  <div class="empty" id="empty" hidden>לא נמצאו תוצאות. נסו חיפוש אחר.</div>
+  <p class="note">* כל הקישורים מובילים לאתר היצרן או לחנות האפליקציות הרשמית, והגרסאות שם מתעדכנות מעת לעת. תוכנות מתקינים למערכות אזעקה דורשות הרשאת סוחר או מתקין. נפתלי מיגון אינו אחראי לנזק שייגרם משימוש לא נכון בתוכנות. לעזרה בהתקנה – צרו קשר.</p>
+</div></section>
+</div>
+
+</main>
+<footer class="band"><div class="wrap">
+  <div><h3>נפתלי מיגון</h3>תכנון, התקנה ושירות למערכות אבטחה ומתח נמוך לבית, לבניין ולעסק.</div>
+  <div><h3>ניווט</h3><a href="#top">עמוד הבית</a><a href="#services">מה אני מתקין</a><a href="#works">עבודות</a><a href="#contact">הצעת מחיר</a></div>
+  <div><h3>שירות ותמיכה</h3><a href="#downloads">תוכנות להורדה</a><a href="#remote">תוכנת שליטה מרחוק</a><a href="#help">צפייה מהנייד</a></div>
+  <div><h3>יצירת קשר</h3>058-512-0140<br>naftali.cctv@gmail.com</div>
+  <div class="copy"><span>© 2026 נפתלי מיגון. כל הזכויות שמורות.</span><span><button type="button" class="linkbtn" data-a11y-st>הצהרת נגישות</button> · תקנון</span></div>
+</div></footer>
+
+<button type="button" class="a11y-btn" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPan"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M19 8.5c0 .6-.4 1-1 1.1l-4 .6V14l2 6.3c.2.6-.1 1.1-.6 1.3-.5.2-1.1-.1-1.3-.6L12 15.5 9.9 21c-.2.5-.8.8-1.3.6-.5-.2-.8-.7-.6-1.3L10 14v-3.8l-4-.6c-.6-.1-1-.5-1-1.1 0-.6.5-1.1 1.1-1L12 8.3l5.9-.8c.6-.1 1.1.4 1.1 1z"/></svg></button>
+<div class="a11y-pan" id="a11yPan" role="dialog" aria-label="אפשרויות נגישות" hidden>
+  <h2>נגישות <button type="button" id="a11yClose" aria-label="סגירת תפריט הנגישות">×</button></h2>
+  <div class="a11y-grid">
+    <button type="button" data-z="1"><span>א+</span>הגדלת טקסט</button>
+    <button type="button" data-z="-1"><span>א−</span>הקטנת טקסט</button>
+    <button type="button" data-t="contrast" aria-pressed="false"><span>◐</span>ניגודיות גבוהה</button>
+    <button type="button" data-t="gray" aria-pressed="false"><span>▨</span>גווני אפור</button>
+    <button type="button" data-t="links" aria-pressed="false"><span>🔗</span>הדגשת קישורים</button>
+    <button type="button" data-t="font" aria-pressed="false"><span>Aa</span>גופן קריא</button>
+    <button type="button" data-t="still" aria-pressed="false"><span>⏸</span>עצירת אנימציות</button>
+    <button type="button" data-t="cursor" aria-pressed="false"><span>➤</span>סמן גדול</button>
+  </div>
+  <div class="a11y-foot"><button type="button" class="rst" id="a11yReset">איפוס הגדרות</button><button type="button" data-a11y-st>הצהרת נגישות</button></div>
+</div>
+<dialog class="a11y-st" id="a11ySt" aria-labelledby="a11yStH">
+  <button type="button" class="x" id="a11yStX">סגירה</button>
+  <h2 id="a11yStH">הצהרת נגישות</h2>
+  <p>נפתלי מיגון רואה חשיבות במתן שירות שוויוני לכל הלקוחות, ופועל כדי שהאתר יהיה נגיש ונוח לשימוש גם לאנשים עם מוגבלות.</p>
+  <h3>מה נעשה באתר</h3>
+  <ul>
+    <li>האתר נבנה בהתאם להנחיות התקן הישראלי 5568 ולהנחיות WCAG 2.1 ברמה AA, ככל שניתן.</li>
+    <li>האתר מותאם לצפייה במחשב ובטלפון, ותומך בהגדלת תצוגה.</li>
+    <li>אפשר לנווט באתר במקלדת בלבד (Tab, Enter, חיצים), וקיים קישור "דלג לתוכן הראשי".</li>
+    <li>לתמונות נוסף טקסט חלופי, ולכפתורים יש תיאור לקוראי מסך.</li>
+    <li>תפריט נגישות (הכפתור הכחול בפינת המסך): הגדלת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא, עצירת אנימציות וסמן גדול.</li>
+    <li>הגלריה המתחלפת נעצרת כשמעבירים עליה עכבר, נוגעים בה או עוברים אליה במקלדת, ואפשר לעצור אותה לגמרי בתפריט הנגישות.</li>
+  </ul>
+  <h3>מגבלות ידועות</h3>
+  <p>ייתכן שחלקים מסוימים באתר, כמו סרטונים ותוכנות של יצרנים חיצוניים, אינם נגישים במלואם. אני ממשיך לשפר את נגישות האתר.</p>
+  <h3>נתקלתם בבעיה?</h3>
+  <p>אם נתקלתם בקושי בגלישה באתר, אשמח לשמוע ולתקן:<br>
+  רכז הנגישות: נפתלי קמפה<br>
+  טלפון: <a href="tel:0585120140">058-512-0140</a><br>
+  דוא"ל: <a href="mailto:naftali.cctv@gmail.com">naftali.cctv@gmail.com</a></p>
+  <p>עדכון אחרון של ההצהרה: דצמבר 2026</p>
+</dialog>
+<script>
+(()=>{
+const H=document.documentElement,K='naftali-a11y',T=['contrast','gray','links','font','still','cursor'];
+let st={z:0};try{st=JSON.parse(localStorage.getItem(K))||{z:0}}catch(e){}
+const pan=document.getElementById('a11yPan'),btn=document.getElementById('a11yBtn');
+const apply=()=>{['a11y-z1','a11y-z2','a11y-z3'].forEach(c=>H.classList.remove(c));if(st.z>0)H.classList.add('a11y-z'+st.z);
+ T.forEach(t=>{H.classList.toggle('a11y-'+t,!!st[t]);const b=pan.querySelector(`[data-t="${t}"]`);if(b)b.setAttribute('aria-pressed',!!st[t])});
+ window.__a11yStill=!!st.still;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+apply();
+const open=o=>{pan.hidden=!o;btn.setAttribute('aria-expanded',o);if(o)pan.querySelector('button[data-z]').focus()};
+btn.onclick=()=>open(pan.hidden);
+document.getElementById('a11yClose').onclick=()=>{open(false);btn.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pan.hidden){open(false);btn.focus()}});
+pan.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.z){st.z=Math.max(0,Math.min(3,(st.z||0)+ +b.dataset.z));apply()}
+ else if(b.dataset.t){st[b.dataset.t]=!st[b.dataset.t];apply()}});
+document.getElementById('a11yReset').onclick=()=>{st={z:0};apply()};
+const dlg=document.getElementById('a11ySt');
+document.querySelectorAll('[data-a11y-st]').forEach(b=>b.addEventListener('click',()=>{open(false);if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}));
+document.getElementById('a11yStX').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
+})();
+</script>
+<a class="wa" href="https://wa.me/972585120140" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+</div>
+
+<script>
+{
+const M={hik:'https://www.hikvision.com/en/support/download/software/',dahua:'https://www.dahuasecurity.com/support/downloadCenter',prov:'https://www.provision-isr.com',unv:'https://www.uniview.com',han:'https://www.hanwhavision.com',axis:'https://www.axis.com/support/tools',tp:'https://www.tp-link.com',reo:'https://reolink.com/software-and-manual/',ez:'https://www.ezviz.com',tia:'https://en.tiandy.com',gv:'https://www.geovision.com.tw',edi:'https://www.edimax.com',ajax:'https://ajax.systems/software/',risco:'https://www.riscogroup.com',pima:'https://www.pima-alarms.com',par:'https://www.paradox.com',vicom:'#contact',nir:'https://www.nirsoft.net'};
+const T={vms:['תוכנת ניהול','t-vms'],scan:['כלי סריקה','t-scan'],app:['אפליקציה','t-app'],play:['נגן / המרה','t-play'],pro:['תוכנת מתקינים','t-pro'],view:['תוכנת צפייה','t-vms'],util:['כלי עזר','t-util']};
+const B=[
+['VICOM','מצלמות חכמות בטכנולוגיית AI','cam','vicom',[['VICOM VMS','vms','v26.6','תוכנת ניהול וצפייה ראשית למחשב, Windows ו-Mac.'],['VICOM Search Tool','scan','v20.2','סריקת מצלמות ברשת והגדרת כתובות IP.'],['V247','app','','האפליקציה הרשמית לצפייה מהנייד במצלמות ובמקליטי VICOM.']]],
+['Hikvision','ממערכות המצלמות הנפוצות בעולם','cam','hik',[['iVMS-4200','vms','V3.14','תוכנת VMS ראשית לניהול וצפייה במצלמות ומקליטים.'],['SADP / HiTools','scan','V3.1.4','איתור התקנים ברשת, הפעלה, איפוס סיסמה והגדרת IP.'],['VSPlayer','play','V7.5.3','נגן להקלטות ולקבצי וידאו של Hikvision.'],['Format Convert','play','','המרת קבצי הקלטה ל-MP4 (פותר בעיות קול).'],['Hik-Connect','app','','צפייה מרחוק מהנייד דרך ענן P2P.'],['Hik-Partner Pro','app','','פלטפורמת ניהול אתרים למתקינים.']]],
+['Dahua','מהמובילות העולמיות במצלמות ומקליטים','cam','dahua',[['SmartPSS Lite','vms','1.003','תוכנת ניהול וצפייה למחשב, להתקנות קטנות ובינוניות.'],['DSS Express','vms','V8.8','פלטפורמת VMS חינמית עד 64 ערוצים, להתקנות גדולות.'],['ConfigTool','scan','V5','איתור התקנים, הגדרה קבוצתית, שדרוג קושחה ואיפוס סיסמה.'],['Smart Player','play','4.003','נגן לקבצי הקלטה .dav של Dahua.'],['DMSS','app','','האפליקציה הרשמית לצפייה מהנייד (מחליפה gDMSS/iDMSS).']]],
+['Provision-ISR','מהמותגים המובילים בישראל','cam','prov',[['Ossia VMS','vms','v2.1.4','תוכנת VMS לצפייה והקלטה, חינמית עד 256 ערוצים.'],['IP Manager','scan','v1.1','איתור התקנים ברשת, הגדרה קבוצתית וקישור לענן.'],['Provision Cam 2','app','','אפליקציית הצפייה הנוכחית של Provision.']]],
+['Uniview (UNV)','מהמותגים הצומחים במהירות','cam','unv',[['EZStation 3.0','vms','3.18','צפייה חיה, הקלטה, צפייה לאחור והתראות.'],['EZTools 3.0','scan','3.5.6','איתור התקנים, הגדרה ושדרוג קושחה קבוצתי.'],['EZPlayer','play','','נגן הקלטות כולל פתיחת עיוות (fisheye).'],['EZView','app','','צפייה מרחוק מהנייד דרך ענן EZCloud.']]],
+['Hanwha Vision (Wisenet)','לשעבר Samsung, איכות פרימיום','cam','han',[['Wisenet WAVE','vms','6.0.5','פלטפורמת VMS מתקדמת (שרת + קליינט).'],['Wisenet Viewer','view','','צופה קל למצלמות ומקליטים.'],['Device Manager','scan','2.10','איתור התקנים, הגדרת IP ושדרוג קושחה.'],['WAVE Mobile','app','','צפייה מהנייד בפלטפורמת WAVE.']]],
+['Axis','מובילה עולמית במצלמות IP מקצועיות','cam','axis',[['Camera Station Pro','vms','6.16','פלטפורמת VMS מקצועית (קליינט + שרת).'],['Device Manager','scan','5.34','ניהול קבוצתי, איתור והגדרה של התקני Axis.'],['AXIS IP Utility','scan','5.3','כלי קל לאיתור כתובת ה-IP של המצלמה.'],['Camera Station App','app','','צפייה מהנייד בפלטפורמת Axis.']]],
+['TP-Link VIGI','פתרון אבטחה משתלם וקל','cam','tp',[['VIGI VMS','vms','1.8.96','פלטפורמת VMS לריבוי אתרים.'],['VIGI Security Manager','vms','','תוכנת VMS חינמית מקומית לאתר בודד.'],['VIGI App','app','','הגדרה וצפייה מהנייד.']]],
+['Reolink','מצלמות ביתיות ועסקיות פשוטות','cam','reo',[['Reolink Client','view','8.20.5','תוכנת צפייה וניהול למחשב.'],['Reolink App','app','','הגדרה וצפייה מהנייד.']]],
+['EZVIZ','מצלמות חכמות לבית','cam','ez',[['EZVIZ Studio','view','','תוכנת צפייה וניהול למחשב.'],['EZVIZ App','app','','הגדרה וצפייה מהנייד.']]],
+['Tiandy','מצלמות AI מתקדמות','cam','tia',[['Easy7 VMS','vms','V8.16','תוכנת VMS לניהול עד 512 ערוצים.'],['Search Config Tool','scan','V2.0','איתור והגדרת התקנים ברשת.'],['EasyLive Plus','app','','צפייה מהנייד.']]],
+['GeoVision','פתרונות אבטחה ותיקים','cam','gv',[['GV-VMS V20','vms','V20','תוכנת VMS והקלטה, עד 256 ערוצי IP.'],['GV-IP Device Utility','scan','9.0.7','איתור התקנים, הגדרת IP ושדרוג קושחה.'],['GV-Eye','app','','צפייה מרחוק מהנייד.']]],
+['Edimax','מצלמות רשת לבית ולמשרד','cam','edi',[['EdiView32','view','','צופה ומקליט למחשב, עד 32 ערוצים.'],['EdiLife','app','','הגדרה וצפייה מהנייד.']]],
+['Ajax Systems','מערכות האזעקה האלחוטיות המובילות','alarm','ajax',[['Ajax PRO Desktop','pro','','תוכנת הקמה והגדרה למתקינים (חינמית).'],['Ajax Desktop','view','','מרכז שליטה למשתמש הקצה, כולל וידאו.'],['Ajax Security System','app','','שליטה ובקרה מהנייד למשתמש הקצה.'],['Ajax PRO: Tool for Engineers','app','','אפליקציית ההקמה למתקינים.']]],
+['RISCO','מערכות אזעקה מתקדמות, תוצרת ישראל','alarm','risco',[['Configuration Software','pro','CS 4.x','תכנות ProSYS Plus, LightSYS ו-Agility. דורש התחברות מתקין.'],['iRISCO','app','','אזעקה, וידאו ובית חכם מהנייד.']]],
+['PIMA','יצרנית אזעקות ישראלית מובילה','alarm','pima',[['FORCE Manager / COMAX','pro','','תכנות רכזות FORCE, Hunter-Pro ו-Captain. דורש הרשמה.'],['PIMAlink 3.0','app','','שליטה מהנייד במערכות FORCE וצפייה במצלמות.']]],
+['Paradox','מערכות אזעקה אמינות לבית ולעסק','alarm','par',[['BabyWare','pro','5.6.68','תכנות וקושחה לרכזות EVO, SP, MG ו-EVOHD. דורש חשבון Paradox.'],['Insite Gold','app','','אפליקציית משתמש הקצה הנוכחית.']]],
+['כלים שימושיים','כלי עזר כלליים להתקנה ולתחזוקה','tools','nir',[['WNetWatcher','util','','סריקת כתובות IP והתקנים המחוברים לרשת המקומית.'],['קודק H.264','util','','קודק לצפייה בהקלטות בפורמט H.264.'],['מחשבון אחסון Hikvision','util','','חישוב נפח דיסק ורוחב פס נדרשים.','hik'],['מחשבון אחסון Dahua','util','','חישוב נפח דיסק ורוחב פס נדרשים.','dahua']]]
+];
+const CATS=[['all','הכל'],['cam','מצלמות אבטחה'],['alarm','מערכות אזעקה'],['tools','כלים שימושיים']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=i=>'b'+i;
+let cat='all';
+const q=document.getElementById('q'),list=document.getElementById('list'),chips=document.getElementById('chips');
+(document.getElementById('nSoft')||{}).textContent=B.reduce((a,b)=>a+b[4].length,0);
+(document.getElementById('nBrand')||{}).textContent=B.length-1;
+chips.innerHTML=CATS.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+q.addEventListener('input',render);
+function render(){
+  const t=q.value.trim().toLowerCase();let n=0;const shown=[];
+  list.innerHTML=B.map((b,i)=>{
+    if(cat!=='all'&&b[2]!==cat)return'';
+    const items=b[4].filter(s=>!t||(b[0]+' '+s.join(' ')+' '+T[s[1]][0]).toLowerCase().includes(t));
+    if(!items.length)return'';n+=items.length;shown.push(i);
+    return`<div class="brand" id="${slug(i)}"><h2>${esc(b[0])}<small>${esc(b[1])}</small></h2><div class="grid">${items.map(s=>{const u=M[s[4]||b[3]];const ext=u.startsWith('http');return`<div class="card"><h3>${esc(s[0])}</h3><div class="meta"><span class="tag ${T[s[1]][1]}">${T[s[1]][0]}</span>${s[2]?`<span class="ver">${esc(s[2])}</span>`:''}</div><p>${esc(s[3])}</p><a class="dl" href="${u}" ${ext?'target="_blank" rel="noopener"':''}>${ext?'להורדה מהיצרן ↗':'לקבלת התוכנה ←'}</a></div>`}).join('')}</div></div>`;
+  }).join('');
+  document.getElementById('empty').hidden=n>0;
+  document.getElementById('count').textContent=n+' תוצאות';
+  document.getElementById('brandNav').innerHTML='קפיצה למותג: '+shown.map(i=>`<a href="#${slug(i)}">${esc(B[i][0])}</a>`).join('');
+}
+render();
+}
+</script>
+<script>
+{
+const W='972585120140';
+const st={name:'',phone:'',city:'',street:'',prop:'',svc:[],areas:{},areaOther:'',router:'',dist:'',floors:'',net:'',days:'',feat:[],exist:'',alarmRooms:'',doors:'',when:'',callTime:'',notes:''};
+const AREAS=[['entry','כניסה ראשית / דלת'],['front','חזית / רחוב'],['yard','חצר'],['park','חניה'],['side','שביל צדדי'],['back','אחורי הנכס'],['lobby','לובי / חדר מדרגות'],['elev','מעלית'],['inside','בתוך הבית / סלון'],['counter','קופה / דלפק'],['store','מחסן'],['fence','היקף המגרש / גדר']];
+const PROPS=['בית פרטי','דירה','בניין משותף / ועד בית','חנות / עסק','משרד','מחסן / מפעל','אתר בנייה','מוסד / בית כנסת'];
+const SVCS=['מצלמות אבטחה','מערכת אזעקה','בקרת כניסה / קודן','אינטרקום','סאונד / כריזה','רשת ו-WiFi'];
+const ROUTER=['בסלון','בחדר עבודה / משרד','בארון תקשורת','במחסן / מרתף','עדיין אין ראוטר','לא יודע'];
+const DIST=['עד 20 מטר','20–50 מטר','50–100 מטר','יותר מ-100 מטר','לא יודע'];
+const NET=['יש אינטרנט קווי','אינטרנט סלולרי בלבד','אין אינטרנט'];
+const DAYS=['7 ימים','14 ימים','30 ימים','לא משנה לי'];
+const FEAT=['ראיית לילה בצבע','זיהוי אדם ורכב','הקלטת שמע','צפייה מהנייד','זיהוי לוחיות רישוי','התראה לנייד'];
+const EXIST=['התקנה חדשה','החלפת מערכת קיימת','הרחבת מערכת קיימת'];
+const WHEN=['בהקדם','בחודש הקרוב','רק בודק מחירים'];
+const CALL=['בוקר','צהריים','ערב','לא משנה'];
+const cams=()=>st.svc.includes('מצלמות אבטחה');
+const total=()=>Object.values(st.areas).reduce((a,b)=>a+b,0);
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const one=(k,arr)=>`<div class="opts" data-one="${k}">${arr.map(v=>`<button type="button" class="opt" aria-pressed="${st[k]===v}" data-v="${e(v)}">${e(v)}</button>`).join('')}</div>`;
+const many=(k,arr)=>`<div class="opts" data-many="${k}">${arr.map(v=>`<button type="button" class="opt" aria-pressed="${st[k].includes(v)}" data-v="${e(v)}">${e(v)}</button>`).join('')}</div>`;
+const inp=(k,l,t='text',full)=>`<label${full?' class="full"':''}>${l}<input id="w_${k}" data-k="${k}" type="${t}" value="${e(st[k])}"></label>`;
+const STEPS=[
+ {id:'who',t:'נעים להכיר',s:'כדי שאוכל לחזור אליכם ולתאם סיור בנכס.',show:()=>1,
+  html:()=>`<div class="wz-fields">${inp('name','שם מלא *')}${inp('phone','טלפון *','tel')}${inp('city','עיר / יישוב *')}${inp('street','רחוב ומספר בית')}</div>`,
+  ok:()=>!st.name.trim()?'נא למלא שם':!/^[0-9+\- ]{9,}$/.test(st.phone.trim())?'נא למלא מספר טלפון תקין':!st.city.trim()?'נא למלא עיר':''},
+ {id:'prop',t:'איזה נכס צריך לאבטח?',s:'בחרו את האפשרות המתאימה ביותר.',show:()=>1,html:()=>one('prop',PROPS),ok:()=>st.prop?'':'נא לבחור סוג נכס'},
+ {id:'svc',t:'מה מעניין אתכם?',s:'אפשר לבחור כמה אפשרויות.',show:()=>1,html:()=>many('svc',SVCS),ok:()=>st.svc.length?'':'נא לבחור לפחות שירות אחד'},
+ {id:'areas',t:'איפה המצלמות צריכות לצלם?',s:'סמנו כמה מצלמות בכל אזור. אם לא בטוחים, סמנו בערך ונדייק בסיור.',show:cams,
+  html:()=>`<div class="areas">${AREAS.map(([k,l])=>{const n=st.areas[k]||0;return`<div class="area${n?' on':''}"><span>${l}</span><span class="stp" data-a="${k}"><button type="button" data-d="-1" aria-label="פחות">−</button><b>${n}</b><button type="button" data-d="1" aria-label="יותר">+</button></span></div>`}).join('')}</div>
+  <div class="wz-fields" style="margin-top:12px">${inp('areaOther','אזור נוסף או הערה','text',1)}</div>
+  <div class="total"><span>סה״כ מצלמות</span><b id="wzTot">${total()}</b></div>`,
+  ok:()=>total()?'':'נא לסמן לפחות מצלמה אחת'},
+ {id:'router',t:'איפה נמצא הראוטר?',s:'למקליט יש להגיע כבל רשת מהראוטר, וזה משפיע על התכנון.',show:cams,
+  html:()=>`<div class="wz-q">מיקום הראוטר</div>${one('router',ROUTER)}<div class="wz-q">מרחק משוער מהראוטר למצלמה הרחוקה</div>${one('dist',DIST)}<div class="wz-q">חיבור לאינטרנט</div>${one('net',NET)}<div class="wz-fields" style="margin-top:12px"><label>מספר קומות בנכס<select id="w_floors" data-k="floors">${['','1','2','3','4','5 ומעלה'].map(v=>`<option${st.floors===v?' selected':''} value="${v}">${v||'בחרו'}</option>`).join('')}</select></label></div>`,
+  ok:()=>st.router?'':'נא לבחור את מיקום הראוטר'},
+ {id:'feat',t:'מה חשוב לכם במצלמות?',s:'כך נדע איזה ציוד להציע.',show:cams,
+  html:()=>`<div class="wz-q">כמה ימים לשמור הקלטות?</div>${one('days',DAYS)}<div class="wz-q">יכולות רצויות</div>${many('feat',FEAT)}<div class="wz-q">סוג העבודה</div>${one('exist',EXIST)}`,ok:()=>''},
+ {id:'other',t:'עוד כמה פרטים',s:'על שאר השירותים שבחרתם.',show:()=>st.svc.some(v=>v!=='מצלמות אבטחה'),
+  html:()=>`<div class="wz-fields">${st.svc.includes('מערכת אזעקה')?inp('alarmRooms','כמה חדרים / פתחים להגן באזעקה?','text',1):''}${st.svc.some(v=>/כניסה|אינטרקום/.test(v))?inp('doors','כמה דלתות / כניסות?','text',1):''}</div>${cams()?'':`<div class="wz-q">סוג העבודה</div>${one('exist',EXIST)}`}`,ok:()=>''},
+ {id:'end',t:'כמעט סיימנו',s:'מתי נוח לכם?',show:()=>1,
+  html:()=>`<div class="wz-q">מתי תרצו להתקין?</div>${one('when',WHEN)}<div class="wz-q">שעה נוחה לשיחה</div>${one('callTime',CALL)}<div class="wz-fields" style="margin-top:12px"><label class="full">הערות נוספות<textarea id="w_notes" data-k="notes" rows="3">${e(st.notes)}</textarea></label></div>`,ok:()=>''},
+ {id:'sum',t:'סיכום הבקשה',s:'בדקו שהכול נכון ושלחו לי בוואטסאפ. אפשר לצרף אחר כך תמונות של המקום באותה שיחה.',show:()=>1,html:()=>`<div class="sum">${rows().map(([a,b])=>`<div><span>${e(a)}</span><b>${e(b)}</b></div>`).join('')}</div><div class="done-btns"><a class="cta" target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(text())}">שליחה בוואטסאפ</a><button type="button" class="cta ghost" id="wzCopy">העתקת הסיכום</button></div><div id="wzCopied" class="wz-sub" style="margin-top:8px"></div>`,ok:()=>''}
+];
+function rows(){
+  const r=[['שם',st.name],['טלפון',st.phone],['כתובת',[st.street,st.city].filter(Boolean).join(', ')],['סוג נכס',st.prop],['שירותים',st.svc.join(', ')]];
+  if(cams()){r.push(['מצלמות',total()+' סה״כ: '+AREAS.filter(([k])=>st.areas[k]).map(([k,l])=>l+' '+st.areas[k]).join(', ')+(st.areaOther?', '+st.areaOther:'')]);
+    r.push(['ראוטר',[st.router,st.dist&&'מרחק '+st.dist,st.net,st.floors&&'קומות: '+st.floors].filter(Boolean).join(' · ')]);
+    if(st.days||st.feat.length)r.push(['דרישות',[st.days&&'הקלטה '+st.days,...st.feat].filter(Boolean).join(', ')]);}
+  if(st.alarmRooms)r.push(['אזעקה',st.alarmRooms]);if(st.doors)r.push(['דלתות',st.doors]);
+  if(st.exist)r.push(['סוג עבודה',st.exist]);if(st.when)r.push(['מועד',st.when]);if(st.callTime)r.push(['שעה לשיחה',st.callTime]);if(st.notes)r.push(['הערות',st.notes]);
+  return r.filter(x=>x[1]);
+}
+const text=()=>'בקשה להצעת מחיר מהאתר\n'+rows().map(([a,b])=>a+': '+b).join('\n');
+let cur=0;
+const body=document.getElementById('wzBody'),err=document.getElementById('wzErr'),next=document.getElementById('wzNext'),back=document.getElementById('wzBack');
+const vis=()=>STEPS.filter(s=>s.show());
+function draw(){
+  const v=vis();cur=Math.min(cur,v.length-1);const s=v[cur];
+  document.getElementById('wzStep').innerHTML=`שלב <b>${cur+1}</b> מתוך ${v.length}`;
+  document.getElementById('wzName').textContent=st.name?'שלום '+st.name.split(' ')[0]:'';
+  document.getElementById('wzBar').style.width=((cur+1)/v.length*100)+'%';
+  body.innerHTML=`<h3>${s.t}</h3><p class="wz-sub">${s.s}</p>${s.html()}`;
+  err.hidden=true;back.hidden=cur===0;next.hidden=s.id==='sum';
+  next.textContent=cur===v.length-2?'לסיכום':'המשך';
+}
+body.addEventListener('input',ev=>{const k=ev.target.dataset.k;if(k)st[k]=ev.target.value});
+body.addEventListener('change',ev=>{const k=ev.target.dataset.k;if(k)st[k]=ev.target.value});
+body.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  const o=b.closest('[data-one]'),m=b.closest('[data-many]'),a=b.closest('[data-a]');
+  if(o){const k=o.dataset.one;st[k]=st[k]===b.dataset.v?'':b.dataset.v;o.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',st[k]===x.dataset.v))}
+  else if(m){const k=m.dataset.many,v=b.dataset.v;st[k]=st[k].includes(v)?st[k].filter(x=>x!==v):[...st[k],v];b.setAttribute('aria-pressed',st[k].includes(v))}
+  else if(a){const k=a.dataset.a;st.areas[k]=Math.max(0,Math.min(32,(st.areas[k]||0)+ +b.dataset.d));a.querySelector('b').textContent=st.areas[k];a.closest('.area').classList.toggle('on',st.areas[k]>0);document.getElementById('wzTot').textContent=total()}
+  else if(b.id==='wzCopy'){const out=document.getElementById('wzCopied');try{navigator.clipboard.writeText(text()).then(()=>out.textContent='הסיכום הועתק.',()=>out.textContent='לא ניתן להעתיק כאן, אפשר לסמן את הטקסט ולהעתיק ידנית.')}catch(x){out.textContent='לא ניתן להעתיק כאן.'}}
+});
+next.addEventListener('click',()=>{const m=vis()[cur].ok();if(m){err.textContent=m;err.hidden=false;return}cur++;draw();document.getElementById('wiz').scrollIntoView({block:'start',behavior:'smooth'})});
+back.addEventListener('click',()=>{cur=Math.max(0,cur-1);draw()});
+document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>document.getElementById('w_name')?.focus({preventScroll:true}),400)));
+draw();
+}
+</script>
+<script>
+{
+const P=[['img/i-mon1.webp|50% 48%','אינטרקום','מסך אינטרקום צבעוני','מסך VisionNet עם תמונה ברורה מהכניסה, פתיחת דלת ושיחה בלחיצה'],['img/i-mon2.webp|44% 38%','אינטרקום','מסך ליד דלת הכניסה','המסך מותקן ליד הדלת, כך שרואים מי בחוץ לפני שפותחים'],['img/i-mon3.webp|35% 45%','אינטרקום','התקנה נקייה על הקיר','מסך VisionNet צמוד לקיר, עם החיווט בתוך תעלה'],['img/i-handset.webp|40% 45%','אינטרקום','שפופרת אינטרקום קולי','שפופרת TADOR עם לחצנים לפתיחת שתי דלתות'],['img/p-cab.webp|55% 45%','חנות סלולר','ארון תקשורת ומצלמה ממונעת','ארון תקשורת סגור בפינת החנות, ולידו מצלמת Provision-ISR על זרוע קיר'],['img/p-rack.webp|50% 45%','חנות סלולר','ארון מסודר מבפנים','מקליט Provision-ISR, מתג PoE של IP-COM, פאנל מסומן, שקעי חשמל ואל־פסק'],['img/p-dome.webp|45% 45%','חנות סלולר','מצלמת כיפה עם ראיית לילה צבעונית','כל מצלמה מסומנת במספר, כך שקל לזהות אותה במקליט'],['img/p-jacks.webp|50% 50%','חנות סלולר','נקודות רשת CAT6A לדלפק','שקעי רשת מסומנים לכל עמדה בדלפק'],['img/i-panel.webp|28% 64%','אינטרקום','פנל אינטרקום עם קודן','פנל נירוסטה עם מצלמה ומקלדת קוד ליד השער, וחיווט מוגן בצינור עד המנעול'],['img/c-face.webp|55% 58%','בקרת כניסה','עמדת זיהוי פנים','עמדת Hikvision עם זיהוי פנים, טביעת אצבע וכרטיס, מותקנת על משקוף הפח'],['img/c-door.webp|42% 40%','בקרת כניסה','כניסה עם עמדת זיהוי','דלת כניסה שנפתחת בזיהוי פנים, בלי מפתחות'],['img/c-mag.webp|50% 38%','בקרת כניסה','מנעול אלקטרומגנטי','מנעול מגנטי בראש הדלת, עם קופסת חיבורים ותעלה מסודרת'],['img/c-keypad.webp|72% 55%','בקרת כניסה','קודן לחדר עובדים','קודן מואר עם קורא כרטיסים ליד הדלת, כניסה לבעלי הרשאה בלבד'],['img/c-entry.webp|68% 40%','בקרת כניסה','קודן בכניסה למבנה','קודן מואר ליד דלת הפלדה, עם תאורת הצפה מעל הכניסה'],['img/a-amp.webp|50% 50%','מערכת שמע','מגבר אזורים','מגבר דיגיטלי ל-4 אזורים עם בלוטות׳, שליטה נפרדת בעוצמה לכל חדר'],['img/a-spk1.webp|50% 45%','מערכת שמע','רמקול שקוע בתקרה','רמקול תקרה עגול, צמוד לתקרה וכמעט בלתי נראה'],['img/a-spk2.webp|35% 40%','מערכת שמע','מוזיקה עוצמתית בפיזור מקסימלי','רמקולים שקועים בתקרה, פיזור אחיד של הצליל בכל החלל'],['img/h-dome.webp|30% 40%','חיידר, ירושלים','מצלמת Provision-ISR בכניסה','מצלמת כיפה על קיר האבן, עם צינור מסודר עד המצלמה'],['img/h-screen.webp|30% 40%','חיידר, ירושלים','עמדת צפייה במשרד','מסך עם תצוגה של כל המצלמות במבנה'],['img/h-rack.webp|50% 40%','חיידר, ירושלים','ארון תקשורת מסודר','פאנלים CAT6A ומתגי Cisco, כל כבל מסומן'],['img/h-door.webp|45% 25%','חיידר, ירושלים','מצלמה מעל דלת','מצלמת כיפה בתקרה, צופה על הכניסה למבנה'],['img/h-wall.webp|50% 35%','חיידר, ירושלים','מצלמות בחזית המבנה','מצלמת כיפה ומצלמה צינורית בפינת הבניין'],['img/h-bullet.webp|40% 30%','חיידר, ירושלים','מצלמה על השער','מצלמה צינורית וקופסת חיבורים מוגנת על עמוד השער'],['img/k-rack.webp|50% 45%','מעון ילדים','ארון תקשורת מסודר','פאנל CAT6A, מתג PoE, מקליט Provision-ISR ואל־פסק לגיבוי חשמל'],['img/k-yard.webp|30% 40%','מעון ילדים','מצלמה על חצר המשחקים','מצלמת כיפה על קיר המבנה, מכסה את החצר והשער'],['img/k-night.webp|30% 50%','מעון ילדים','החצר בשעות החשכה','המצלמה ממשיכה לשמור על החצר והכניסה גם בלילה'],['img/k-stairs.webp|40% 30%','מעון ילדים','מצלמה בחדר המדרגות','מצלמת כיפה בפינת התקרה, עם תעלה בצבע הקיר'],['img/s-clean.webp|50% 45%','מצלמות אבטחה','התקנה נקייה בסככת אלומיניום','מצלמת כיפה שחורה על זרוע, בהתאמה לצבע הסככה של הסופר'],['img/s-arm.webp|50% 50%','מצלמות אבטחה','בלי כבלים גלויים','הזרוע מחוברת לקורת הסככה, והחיווט מוסתר'],['img/s-two.webp|30% 50%','מצלמות אבטחה','מצלמות לאורך הסככה','מכסות את המדרכה והכניסה לסופר'],['img/s-street.webp|45% 50%','מצלמות אבטחה','צפייה על הרחוב','המצלמה צופה על המדרכה, מעבר החצייה והכניסה לחנות'],['img/m-dome.webp|38% 50%','מצלמות אבטחה','מצלמת כיפה בחנות בקניון','מצלמת Provision-ISR על קיר השיש, מול הכניסה לחנות'],['img/m-sign.webp|12% 60%','מצלמות אבטחה','מצלמה על שלט החנות','מצלמת כיפה בפינת השלט, צופה על המעבר בקניון'],['img/m-box.webp|42% 55%','מצלמות אבטחה','ארון ציוד ומקליט','ארון תקשורת עם המקליט, מעל תקרת הדלפק'],['img/m-nvr.webp|62% 50%','מצלמות אבטחה','הציוד לפני ההתקנה','מקליט NVR של Provision-ISR ל-8 ערוצים, מצלמות כיפה וקופסאות חיבור'],['img/w-panel.webp|50% 40%','מערכת אזעקה','רכזת PIMA FORCE','חיווט מסודר של הרכזת בארון, עם סוללת גיבוי'],['img/w-keypad.webp|50% 75%','מערכת אזעקה','לוח מקשים וגלאי','לוח מקשים PIMA עם מסך, וגלאי נפח בתעלה מסודרת'],['img/w-siren.webp|50% 25%','מערכת אזעקה','סירנה חיצונית','סירנה עם נצנץ על חזית המבנה'],['img/w-detectors.webp|50% 50%','מערכת אזעקה','גלאי רעידות וגלאי נפח','גלאי SesMo נגד פריצה דרך הקיר, וגלאי תנועה']];
+const J=[];
+const BG={cam:['#7d0f14','#b3121b'],icom:['#3a2a2a','#5e4545'],alarm:['#8a6420','#c9a25a'],key:['#2d3a4a','#4a5d74'],snd:['#4a1f3a','#7a3460'],net:['#1f3a35','#2f6b5f']};
+const OBJ={
+cam:'<rect x="150" y="70" width="16" height="70" fill="#d9d2cc"/><g transform="translate(160 110) rotate(18)"><rect x="0" y="-22" width="120" height="44" rx="12" fill="#f1ebe4"/><rect x="108" y="-17" width="26" height="34" rx="6" fill="#1f1416"/><circle cx="121" cy="0" r="8" fill="#c9a25a"/><rect x="10" y="-30" width="96" height="10" rx="4" fill="#d9d2cc"/></g><path d="M300 150 L420 300 L230 300 Z" fill="#fff" opacity=".12"/>',
+icom:'<rect x="150" y="40" width="100" height="200" rx="12" fill="#d9d2cc"/><rect x="164" y="56" width="72" height="54" rx="6" fill="#1f1416"/><circle cx="200" cy="83" r="12" fill="#4a3a3a"/><circle cx="200" cy="83" r="5" fill="#c9a25a"/>'+[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${168+c*24}" y="${126+r*24}" width="16" height="16" rx="3" fill="#f1ebe4"/>`).join('')).join('')+'<rect x="172" y="204" width="56" height="16" rx="4" fill="#b3121b"/>',
+alarm:'<path d="M200 50a70 70 0 0 1 70 70v70H130v-70a70 70 0 0 1 70-70z" fill="#b3121b"/><path d="M200 50a70 70 0 0 1 70 70v70h-40v-70a70 70 0 0 0-30-57z" fill="#7d0f14"/><rect x="110" y="190" width="180" height="24" rx="6" fill="#f1ebe4"/><g stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"><path d="M90 90l-24-14M310 90l24-14M86 130H58M314 130h28"/></g>',
+key:'<rect x="140" y="40" width="120" height="210" rx="14" fill="#1f1416"/>'+[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${158+c*30}" y="${60+r*34}" width="24" height="26" rx="4" fill="#d9d2cc"/>`).join('')).join('')+'<circle cx="200" cy="218" r="14" fill="none" stroke="#4fc1c6" stroke-width="4"/>',
+snd:'<rect x="120" y="50" width="90" height="190" rx="10" fill="#1f1416"/><circle cx="165" cy="100" r="26" fill="#3a2a2a"/><circle cx="165" cy="100" r="10" fill="#c9a25a"/><circle cx="165" cy="180" r="40" fill="#3a2a2a"/><circle cx="165" cy="180" r="16" fill="#c9a25a"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6"><path d="M240 120a50 50 0 0 1 0 60M262 100a80 80 0 0 1 0 100"/></g>',
+net:'<rect x="110" y="40" width="180" height="220" rx="8" fill="#1f1416"/>'+[0,1,2,3].map(r=>`<rect x="124" y="${56+r*48}" width="152" height="36" rx="4" fill="#3a2a2a"/>`+[0,1,2,3,4,5].map(c=>`<rect x="${134+c*22}" y="${68+r*48}" width="14" height="12" rx="2" fill="${(r+c)%3?'#4fc1c6':'#c9a25a'}"/>`).join('')).join('')};
+const tr=document.getElementById('wTrack'),dots=document.getElementById('wDots');
+const catOf=src=>({a:"snd",w:"alarm",i:"icom",c:"key"})[src.split("/").pop()[0]]||"cam";
+tr.innerHTML=P.map(([src,tag,t,d])=>`<div class="wk" data-cat="${catOf(src)}"><img src="${src.split('|')[0]}" style="object-position:${src.split('|')[1]}" alt="${t}" loading="lazy"><div><i>${tag}</i><b>${t}</b><span>${d}</span></div></div>`).join('')+J.map(([k,t,pl,d])=>`<div data-cat="${k}" class="wk"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${BG[k][1]}"/><stop offset="1" stop-color="${BG[k][0]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${k})"/><rect y="250" width="400" height="50" fill="#000" opacity=".18"/>${OBJ[k]}</svg><div><i class="ill">איור</i><b>${t}</b><span>${d}</span></div></div>`).join('');
+const all=[...tr.children];let cards=all;
+const drawDots=()=>{dots.innerHTML=cards.map((_,i)=>`<button type="button" aria-label="עבודה ${i+1}"></button>`).join('')};drawDots();
+let idx=0,paused=false;
+const go=i=>{idx=(i+cards.length)%cards.length;tr.scrollTo({left:cards[idx].offsetLeft-tr.offsetLeft-(tr.clientWidth-cards[idx].offsetWidth)*0,behavior:'smooth'});cards[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});mark()};
+const mark=()=>[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===idx));
+tr.addEventListener('scroll',()=>{const r=tr.getBoundingClientRect();let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().right-r.right);if(d<bd){bd=d;best=i}});idx=best;mark()},{passive:true});
+document.getElementById('wNext').onclick=()=>go(idx+1);
+document.getElementById('wPrev').onclick=()=>go(idx-1);
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))});
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(idx+1);if(e.key==='ArrowRight')go(idx-1)});
+['mouseenter','touchstart','focusin'].forEach(ev=>tr.addEventListener(ev,()=>paused=true,{passive:true}));
+tr.addEventListener('mouseleave',()=>paused=false);
+mark();
+const fil=document.getElementById('wFil');
+const show=cat=>{all.forEach(c=>c.hidden=cat!=='all'&&c.dataset.cat!==cat);cards=all.filter(c=>!c.hidden);if(!cards.length){all.forEach(c=>c.hidden=false);cards=all;cat='all'}
+ [...fil.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));drawDots();idx=0;tr.scrollLeft=0;mark()};
+fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.cat)});
+document.querySelectorAll('.crumb .cf').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.cat);paused=false;document.getElementById('works').scrollIntoView({behavior:'smooth',block:'start'})}));
+const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm)setInterval(()=>{if(!paused&&!document.hidden&&!window.__a11yStill){const atEnd=tr.scrollWidth-Math.abs(tr.scrollLeft)-tr.clientWidth<8;go(atEnd?0:idx+1)}},3800);
+}
+</script>
+<script>
+{
+const V=['BEGIN:VCARD','VERSION:3.0','N:קמפה;נפתלי;;;','FN:נפתלי מיגון','ORG:נפתלי מיגון - פתרונות מיגון ואבטחה','TEL;TYPE=CELL,VOICE:+972585120140','EMAIL;TYPE=INTERNET:naftali.cctv@gmail.com','NOTE:מצלמות אבטחה, מערכות אזעקה, בקרת כניסה, אינטרקום וסאונד','END:VCARD'].join('\r\n');
+document.querySelectorAll('[data-vcf]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  try{const u=URL.createObjectURL(new Blob([V],{type:'text/vcard;charset=utf-8'}));const t=document.createElement('a');t.href=u;t.download='נפתלי מיגון.vcf';document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(x){}
+  const m=document.querySelector('#status .manual');if(m){m.textContent='אם הקובץ לא נפתח, שמרו ידנית: נפתלי מיגון, 058-512-0140';m.style.fontWeight='700'}
+}));
+}
+</script>
+<script>
+(()=>{
+const B='https://github.com/nf5120140-ai/remotedesk/releases/latest/download/',ua=navigator.userAgent||'';
+const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const D={
+ android:{dev:'טלפון אנדרואיד',t:'אפליקציה לטלפון אנדרואיד',n:'אחרי ההורדה פותחים את הקובץ. אם הטלפון שואל, מאשרים "התקנה ממקורות לא ידועים".',f:'RemoteDesk-Android.apk',btn:'הורדת האפליקציה',top:'📱 הורדת אפליקציית שליטה מרחוק'},
+ win7:{dev:'מחשב Windows 7',t:'תוכנה למחשב Windows 7',n:'מריצים את הקובץ ומאשרים את ההתקנה.',f:'RemoteDesk-Win7-Setup.exe',btn:'הורדה ל-Windows 7',top:'🖥️ הורדת תוכנת שליטה מרחוק'},
+ win:{dev:'מחשב Windows',t:'תוכנה למחשב Windows',n:'מריצים את הקובץ, מאשרים, ומסמנים "התקן כשירות מערכת". לא רוצים להתקין? בחרו בגרסה הקלה למטה.',f:'RemoteDesk-Setup.exe',btn:'הורדה למחשב',top:'🖥️ הורדת תוכנת שליטה מרחוק'},
+ ios:{dev:'אייפון',t:'לאייפון אין כרגע אפליקציה',n:'התקשרו אליי ואעזור לכם בדרך אחרת.',tel:1,btn:'התקשרו 058-512-0140',top:'📞 תמיכה מרחוק'}
+};
+const k=ios?'ios':/Android/i.test(ua)?'android':/Windows NT 6\.1/.test(ua)?'win7':/Windows/.test(ua)?'win':null;
+if(!k)return;const d=D[k];const href=d.tel?'tel:0585120140':B+d.f;
+document.querySelectorAll('[data-rd]').forEach(a=>{a.href=href;if(a.classList.contains('rd'))a.textContent=d.top;});
+const m=document.getElementById('rdMain');
+document.getElementById('rdDev').textContent=d.dev;document.getElementById('rdTitle').textContent=d.t;document.getElementById('rdNote').textContent=d.n;
+const b=document.getElementById('rdBtn');b.href=href;b.textContent=d.btn;m.hidden=false;
+const it=document.querySelector('.rd-it[data-k="'+k+'"]');if(it)it.classList.add('on');
+})();
+</script>
+<script>
+document.querySelectorAll('.vc video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.vc video').forEach(o=>{if(o!==v)o.pause()})));
+</script>
+
+</body>
+</html>
