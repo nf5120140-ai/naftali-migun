@@ -686,8 +686,10 @@ document.getElementById('a11yStX').onclick=()=>dlg.close?dlg.close():dlg.removeA
 
 <script>
 {
-const M={hik:'https://www.hikvision.com/en/support/download/software/',dahua:'https://www.dahuasecurity.com/support/downloadCenter',prov:'https://www.provision-isr.com',unv:'https://www.uniview.com',han:'https://www.hanwhavision.com',axis:'https://www.axis.com/support/tools',tp:'https://www.tp-link.com',reo:'https://reolink.com/software-and-manual/',ez:'https://www.ezviz.com',tia:'https://en.tiandy.com',gv:'https://www.geovision.com.tw',edi:'https://www.edimax.com',ajax:'https://ajax.systems/software/',risco:'https://www.riscogroup.com',pima:'https://www.pima-alarms.com',par:'https://www.paradox.com',vicom:'#contact',nir:'https://www.nirsoft.net'};
+const M={hik:'https://www.hikvision.com/en/support/download/software/',dahua:'https://www.dahuasecurity.com/support/downloadCenter',prov:'https://provision-isr.com/download-tools-2/',unv:'https://www.uniview.com',han:'https://www.hanwhavision.com',axis:'https://www.axis.com/support/tools',tp:'https://www.tp-link.com',reo:'https://reolink.com/software-and-manual/',ez:'https://www.ezviz.com',tia:'https://en.tiandy.com',gv:'https://www.geovision.com.tw',edi:'https://www.edimax.com',ajax:'https://ajax.systems/software/',risco:'https://www.riscogroup.com',pima:'https://www.pima-alarms.com',par:'https://www.paradox.com',vicom:'#contact',nir:'https://www.nirsoft.net'};
 const D={
+'Ossia VMS':'https://provision-isr.com/ossiavms/',
+'IP Manager':'https://provision-isr.com/download-tools-2/',
 'iVMS-4200':'https://www.hikvision.com/us-en/support/download/software/ivms4200-series',
 'SADP / HiTools':'https://www.hikvision.com/en/support/tools/hitools/clc14d7e1a69a237dd/',
 'VSPlayer':'https://www.hikvision.com/en/support/tools/hitools/cl12d9a6776562f03b/',
@@ -712,7 +714,8 @@ const D={
 };
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const SQ={'Reolink App':'Reolink','EZVIZ App':'EZVIZ','VIGI App':'TP-Link VIGI','Camera Station App':'AXIS Camera Station','Insite Gold':'Paradox Insite Gold','WAVE Mobile':'Wisenet WAVE','PIMAlink 3.0':'PIMAlink','EasyLive Plus':'Tiandy EasyLive'};
-const store=n=>(n=SQ[n]||n,isIOS?'https://apps.apple.com/il/search?term='+encodeURIComponent(n):'https://play.google.com/store/search?q='+encodeURIComponent(n)+'&c=apps');
+const APP={'Provision Cam 2':['https://play.google.com/store/apps/details?id=com.provisiontwo.isr','https://apps.apple.com/il/app/provision-cam-2/id1137050413']};
+const store=n=>APP[n]?APP[n][isIOS?1:0]:(n=SQ[n]||n,isIOS?'https://apps.apple.com/il/search?term='+encodeURIComponent(n):'https://play.google.com/store/search?q='+encodeURIComponent(n)+'&c=apps');
 const linkOf=(s,b)=>{if(s[1]==='app'&&b[3]!=='vicom')return[store(s[0]),'app'];return[D[s[0]+'|'+b[3]]||D[s[0]]||M[s[4]||b[3]],'sw']};
 const T={vms:['תוכנת ניהול','t-vms'],scan:['כלי סריקה','t-scan'],app:['אפליקציה','t-app'],play:['נגן / המרה','t-play'],pro:['תוכנת מתקינים','t-pro'],view:['תוכנת צפייה','t-vms'],util:['כלי עזר','t-util']};
 const B=[
