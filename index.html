@@ -619,7 +619,7 @@ async function sendLead(btn){
   const out=document.getElementById('wzSent');btn.disabled=true;btn.textContent='שולח...';out.textContent='';
   const data={_subject:'פנייה חדשה מהאתר: '+st.name,_template:'table',_captcha:'false',_honey:''};rows().forEach(([a,b])=>data[a]=b);
   try{
-    const r=await fetch('https://formsubmit.co/ajax/naftali.cctv@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const r=await fetch('https://formsubmit.co/ajax/108e45e7d4d8686025a4a7688fe1b846',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)==='false')throw 0;
     btn.textContent='הפנייה נשלחה ✓';out.textContent='תודה! קיבלתי את הפנייה ואחזור אליכם בהקדם.';
