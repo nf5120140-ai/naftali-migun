@@ -6,7 +6,7 @@
 <meta name="description" content="נפתלי מיגון – מצלמות אבטחה, מערכות אזעקה, בקרת כניסה, אינטרקום וסאונד. התקנה ושירות. 058-512-0140">
 <meta property="og:title" content="נפתלי מיגון – פתרונות מיגון ואבטחה">
 <meta property="og:description" content="נפתלי מיגון – מצלמות אבטחה, מערכות אזעקה, בקרת כניסה, אינטרקום וסאונד. התקנה ושירות. 058-512-0140">
-<meta property="og:image" content="img/installer.webp">
+<meta property="og:image" content="img/s-clean.webp">
 <link rel="icon" href="img/logo-s.webp">
 <title>נפתלי מיגון</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,7 @@ nav a:hover,nav a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--teal)}
 .wfil button:hover{border-color:#b3121b;color:#b3121b}
 .wfil button[aria-pressed="true"]{background:#b3121b;border-color:#b3121b;color:#fff}
 .wk[hidden]{display:none!important}
-#works{scroll-margin-top:72px}
+
 .hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800}
 .hero p{color:#4a3d3d;font-size:17px;max-width:34em;margin:16px 0 24px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -115,7 +115,7 @@ footer a{display:block;text-decoration:none;padding:3px 0}
 footer a:hover{color:#fff}
 .copy{border-top:1px solid #3a2a2a;margin-top:24px;padding-top:14px;font-size:13px;grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .wa{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#1faa59;display:grid;place-items:center;box-shadow:0 6px 18px #0004;z-index:20}
-@media(max-width:900px){footer .wrap{grid-template-columns:1fr 1fr}nav{display:none}}
+@media(max-width:900px){footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:780px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.fig img{max-width:none;aspect-ratio:4/3}}
 @media(max-width:600px){form{grid-template-columns:1fr}.brands{display:none}.stats b{font-size:22px}footer .wrap{grid-template-columns:1fr}.top .hide{display:none}}
 header.band,.top.band{padding-block:10px}
@@ -196,7 +196,7 @@ header.band,.top.band{padding-block:10px}
 .status .lead{color:#4a3d3d}
 .status .cta.ghost{color:#b3121b;box-shadow:inset 0 0 0 1.5px #b3121b}
 .rdsec .lead{max-width:720px}
-#remote{scroll-margin-top:80px}
+
 .rd-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:22px 24px;border-radius:18px;background:#1f1416;color:#f6f2eb;border:1px solid #c9a25a}
 .rd-main[hidden]{display:none}
 .rd-main small{color:#c9a25a;font-size:14px}.rd-main b{display:block;font:700 22px Rubik,sans-serif;margin:2px 0}.rd-main p{margin:0;color:#d9cfc6;font-size:15px}
@@ -213,7 +213,7 @@ header.band,.top.band{padding-block:10px}
 .vc video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
 .vc figcaption{padding:12px 14px 16px;color:#f6f2eb}.vc b{display:block;font-weight:700}.vc span{font-size:14px;color:#cdbfb6}
 @media(max-width:600px){.vgrid{grid-template-columns:1fr 1fr;gap:10px}.vc figcaption{padding:10px}.vc span{display:none}}
-#systems{scroll-margin-top:80px}
+
 .sysgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
 .sc-wide{grid-column:span 2}.sc-wide .sc-img{aspect-ratio:auto;flex:1;min-height:200px}.sc-wide .sc-img img{position:absolute;inset:0;object-position:top}
 .sc{border-radius:18px;overflow:hidden;background:var(--card,#fff);border:1px solid color-mix(in srgb,currentColor 14%,transparent);display:flex;flex-direction:column}
@@ -294,6 +294,75 @@ html.a11y-links a,html.a11y-links button.cf{text-decoration:underline!important;
 html.a11y-font body,html.a11y-font body *:not(svg):not(svg *){font-family:Arial,"Segoe UI",sans-serif!important;letter-spacing:.02em}
 html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 2l28 16-12 3-6 12z' fill='%23000' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 4 2,auto!important}
+
+.hv{position:relative;aspect-ratio:4/5;width:min(100%,460px);margin-inline:auto;padding:22px}
+.hv::before{content:"";position:absolute;inset:0 0 44px 44px;border:2px solid #c9a25a;border-radius:28px;opacity:.7}
+.hv::after{content:"";position:absolute;width:46%;height:40%;left:0;bottom:0;border-radius:24px;background:linear-gradient(135deg,#b3121b,#7d0f14);opacity:.12}
+.hv-frame{position:relative;z-index:1;height:100%;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(31,20,22,.22);background:#ddd}
+.hv-photo{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.hv .chip{z-index:2}
+.hv-net{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hv-net circle,.hv-net path{fill:none}
+.hv-net .r1{stroke:#c9a25a;stroke-width:1.5;stroke-dasharray:2 9;opacity:.8}
+.hv-net .r2{stroke:#b3121b;stroke-width:2;stroke-dasharray:60 26;opacity:.35;transform-origin:250px 250px;animation:hvspin 40s linear infinite}
+.hv-net .r3{stroke:#c9a25a;stroke-width:1.2;opacity:.55}
+.hv-net .ln{stroke:#8a7a6e;stroke-width:1.6;opacity:.55}
+.hv-net .nd circle{fill:#f6f2eb;stroke:#8a7a6e;stroke-width:2}
+.hv-net .dt circle{fill:#b3121b;animation:hvblink 2.4s ease-in-out infinite}
+.hv-net .dt circle:nth-child(2){animation-delay:.8s;fill:#c9a25a}.hv-net .dt circle:nth-child(3){animation-delay:1.6s}
+.hv-net .sweep{fill:rgba(179,18,27,.08);transform-origin:250px 250px;animation:hvspin 9s linear infinite}
+.hv-logo{position:absolute;left:50%;top:50%;width:48%;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 28px rgba(125,15,20,.28))}
+.chip{position:absolute;display:flex;gap:10px;align-items:center;background:#fffdf9;border:1px solid #e6dccd;border-radius:14px;padding:9px 13px;box-shadow:0 10px 26px rgba(60,30,20,.12);animation:hvfloat 6s ease-in-out infinite}
+.chip i{font-style:normal;font-size:20px;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#f3e9e3}
+.chip b{display:block;font:700 15px Rubik,sans-serif;color:#1f1416}
+.chip span{font-size:12.5px;color:#6b5d58}
+.chip.c1{top:9%;inset-inline-start:-6px}
+.chip.c2{top:44%;inset-inline-end:-6px;animation-delay:-2s}
+.chip.c3{bottom:12%;inset-inline-start:-6px;animation-delay:-4s}
+@keyframes hvspin{to{transform:rotate(360deg)}}
+@keyframes hvblink{50%{opacity:.25}}
+@keyframes hvfloat{50%{transform:translateY(-8px)}}
+@media(max-width:900px){.hv{width:min(100%,400px)}.chip{padding:7px 10px;gap:8px}.chip i{width:32px;height:32px;font-size:17px}.chip b{font-size:13.5px}.chip span{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.hv *{animation:none!important}}
+html.a11y-still .hv *{animation:none!important}
+
+html{scroll-padding-top:var(--hdr,72px)}
+@media(max-width:900px){
+ header .wrap{gap:8px 12px}
+ header nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ header nav::-webkit-scrollbar{display:none}
+ header nav a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;background:#f1e9df;box-shadow:none!important}
+ header nav a.on{background:#b3121b;color:#fff}
+}
+
+.eyb{display:flex;align-items:center;gap:10px;color:#b3121b;font:700 13.5px Rubik,sans-serif;letter-spacing:.06em;margin:0 0 6px}
+.eyb::before{content:"";width:28px;height:2px;background:#c9a25a}
+em.gd{font-style:normal;background:linear-gradient(90deg,#b8892f,#d9b264);-webkit-background-clip:text;background-clip:text;color:transparent}
+.why4{padding-block:clamp(18px,3vw,30px);background:#fbf8f3;border-bottom:1px solid #e6dccd}
+.why4 .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.w4{display:flex;gap:12px;align-items:flex-start;background:#fffdf9;border:1px solid #ecdcd0;border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(80,50,30,.06)}
+.w4 i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#b3121b,#7d0f14)}
+.w4 svg{width:22px;height:22px;fill:none;stroke:#f3d9a0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.w4 b{display:block;font:700 16.5px Rubik,sans-serif}
+.w4 span{font-size:14px;color:#6b5d58}
+.brandsx{padding-block:22px 26px;background:#fffdf9;border-block:1px solid #e6dccd;overflow:hidden}
+.bx-h{text-align:center;font:700 16px Rubik,sans-serif;color:#6b5d58;margin:0 0 14px}
+.bx{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.bx-t{display:flex;gap:14px;width:max-content;animation:bxmove 38s linear infinite}
+.bx-t span{flex:none;min-width:150px;text-align:center;padding:14px 22px;border:1px solid #e6dccd;border-radius:14px;background:#fff;font:800 19px Rubik,sans-serif;color:#2b2224;letter-spacing:.02em}
+.bx:hover .bx-t{animation-play-state:paused}
+@keyframes bxmove{to{transform:translateX(50%)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fq{display:grid;gap:10px;margin-top:22px;max-width:860px}
+.fq details{background:#fffdf9;border:1px solid #e6dccd;border-radius:14px;padding:0 18px}
+.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;font:700 17px Rubik,sans-serif;padding:16px 0}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";font-size:24px;color:#b3121b;transition:transform .2s}
+.fq details[open] summary::after{transform:rotate(45deg)}
+.fq details p{margin:0 0 16px;color:#4a3d3d}
+@media(max-width:900px){.why4 .wrap{grid-template-columns:1fr 1fr;gap:10px}.w4{padding:12px;gap:10px;flex-direction:column}.w4 i{width:38px;height:38px}.w4 b{font-size:15px}.w4 span{font-size:13px}.bx-t span{min-width:120px;font-size:16px;padding:11px 16px}}
+html.a11y-still .bx-t{animation:none}
+@media(prefers-reduced-motion:reduce){.bx-t{animation:none}}
 </style>
 
 </head>
@@ -317,10 +386,11 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
     <a href="#systems">מערכות</a>
     <a href="#about2">אודות</a>
     <a href="#status">סטטוס</a>
-    <a href="#contact">הצעת מחיר</a>
+    <a href="#faq">שאלות</a>
+    <a href="#contact">ייעוץ ללא עלות</a>
     <a href="#help">תמיכה ותוכנות</a>
   </nav>
-  <a class="cta" href="#contact">הצעת מחיר</a>
+  <a class="cta" href="#contact">ייעוץ ללא עלות</a>
 </div></header>
 
 <main id="main" tabindex="-1">
@@ -329,11 +399,23 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
     <div class="crumb"><button type="button" class="cf" data-cat="cam">מצלמות אבטחה</button> <i>◆</i> <button type="button" class="cf" data-cat="alarm">מערכות אזעקה</button> <i>◆</i> <button type="button" class="cf" data-cat="key">בקרת כניסה</button> <i>◆</i> <button type="button" class="cf" data-cat="icom">אינטרקום</button> <i>◆</i> <button type="button" class="cf" data-cat="snd">סאונד</button></div>
     <h1>פתרונות מיגון ואבטחה לבית, לבניין ולעסק</h1>
     <p>נפתלי מיגון מתכנן, מתקין ומתחזק מצלמות אבטחה, מערכות אזעקה, בקרת כניסה, אינטרקום וסאונד, עם ליווי אישי מהייעוץ ועד הצפייה מהנייד.</p>
-    <div class="btns"><a class="cta" href="#contact">לקבלת הצעת מחיר</a><a class="cta ghost" href="#works">לעבודות שלי</a></div>
+    <div class="btns"><a class="cta" href="#contact">לייעוץ ללא עלות</a><a class="cta ghost" href="#works">לעבודות שלי</a></div>
     <div class="stats"><div><b>סיור</b><span>ותכנון בנכס</span></div><div><b>התקנה</b><span>נקייה ומקצועית</span></div><div><b>שירות</b><span>גם אחרי ההתקנה</span></div></div>
   </div>
-  <div class="fig"><img src="img/installer.webp" alt="נפתלי מתקין מצלמת כיפה על קיר אבן" fetchpriority="high"></div>
+  <div class="hv">
+    <div class="hv-frame"><img class="hv-photo" src="img/s-clean.webp" alt="מצלמת כיפה שהתקנתי בסככת אלומיניום של סופרמרקט" fetchpriority="high" width="900" height="1200"></div>
+    <div class="chip c1" aria-hidden="true"><i>📹</i><div><b>המצלמות פעילות</b><span>הקלטה רציפה 24/7</span></div></div>
+    <div class="chip c2" aria-hidden="true"><i>🛡️</i><div><b>האזעקה דרוכה</b><span>כל האזורים תקינים</span></div></div>
+    <div class="chip c3" aria-hidden="true"><i>📱</i><div><b>צפייה מהנייד</b><span>מכל מקום, בכל שעה</span></div></div>
+  </div>
 </div></section>
+<section class="band why4" aria-label="למה נפתלי מיגון"><div class="wrap">
+  <div class="w4"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></i><div><b>עבודה מקצועית</b><span>התקנה נקייה ומסודרת, בלי כבלים גלויים</span></div></div>
+  <div class="w4"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>זמינות</b><span>מענה מהיר ושירות אישי</span></div></div>
+  <div class="w4"><i><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></i><div><b>פתרון כולל</b><span>מצלמות, אזעקה, אינטרקום ורשת מגורם אחד</span></div></div>
+  <div class="w4"><i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i><div><b>ליווי אחרי ההתקנה</b><span>עזרה בצפייה מהנייד ותמיכה מרחוק</span></div></div>
+</div></section>
+
 
 
 
@@ -343,7 +425,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 
 
 <section class="band" id="services"><div class="wrap">
-  <h2 class="sec-h">מה אני מתקין</h2>
+  <p class="eyb">מה אני עושה</p><h2 class="sec-h">כל מערכות המיגון <em class="gd">במקום אחד</em></h2>
   <p class="lead">כל מערכות המיגון והמתח הנמוך מגורם אחד: תכנון, התקנה, הדרכה ושירות.</p>
   <div class="svc2">
     <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="16" width="30" height="16" rx="4"/><rect x="36" y="19" width="8" height="10" rx="2"/><path d="M14 32v8h-6"/><circle cx="30" cy="24" r="3"/></svg><div><b>מצלמות אבטחה</b><small>לבית, לבניין ולעסק</small><ul><li>מצלמות IP ואנלוגיות</li><li>מקליטים NVR / DVR</li><li>צפייה חיה מהנייד</li><li>ראיית לילה וזיהוי אדם ורכב</li></ul></div></div>
@@ -353,11 +435,16 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
     <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h8l10-8v28l-10-8H8z"/><path d="M32 16a10 10 0 0 1 0 16M37 11a16 16 0 0 1 0 26"/></svg><div><b>סאונד וכריזה</b><small>לעסקים ומוסדות</small><ul><li>רמקולים ומגברים</li><li>כריזה לבתי כנסת ואולמות</li><li>מוזיקת רקע לעסק</li><li>מיקרופונים</li></ul></div></div>
     <div class="s2"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="36" height="12" rx="3"/><path d="M14 32h2M20 32h2M26 32h2"/><path d="M16 18a12 12 0 0 1 16 0M20 22a6 6 0 0 1 8 0"/></svg><div><b>רשת ותקשורת</b><small>תשתית לכל המערכות</small><ul><li>ארונות תקשורת</li><li>מתגים וראוטרים</li><li>WiFi בכל הנכס</li><li>שדרוג מערכות קיימות</li></ul></div></div>
   </div>
-  <div class="btns" style="margin-top:22px"><a class="cta" href="#contact">לקבלת הצעת מחיר</a></div>
+  <div class="btns" style="margin-top:22px"><a class="cta" href="#contact">לייעוץ ללא עלות</a></div>
 </div></section>
+<section class="band brandsx" aria-label="מותגים"><div class="wrap"><p class="bx-h">עובד עם ציוד איכותי מהיצרנים המובילים</p></div>
+  <div class="bx" aria-hidden="true"><div class="bx-t"><span>Provision-ISR</span><span>Hikvision</span><span>PIMA</span><span>VisionNet</span><span>TADOR</span><span>Cisco</span><span>IP-COM</span><span>Tenda</span><span>Dahua</span><span>Ajax</span><span>Provision-ISR</span><span>Hikvision</span><span>PIMA</span><span>VisionNet</span><span>TADOR</span><span>Cisco</span><span>IP-COM</span><span>Tenda</span><span>Dahua</span><span>Ajax</span></div></div>
+  <p class="sr-only">Provision-ISR, Hikvision, PIMA, VisionNet, TADOR, Cisco, IP-COM, Tenda, Dahua, Ajax</p>
+</section>
+
 
 <section class="band sys" id="systems"><div class="wrap">
-  <h2 class="sec-h">מערכות ואוטומציה</h2>
+  <p class="eyb">מעבר למיגון</p><h2 class="sec-h">מערכות <em class="gd">ואוטומציה</em></h2>
   <p class="lead">מעבר למיגון, אני מפתח מערכות ניהול לארגונים ולעסקים: אפליקציות שעובדות בנייד ובמחשב, מסתנכרנות בין מכשירים וחוסכות עבודה ידנית.</p>
   <div class="sysgrid">
     <article class="sc"><div class="sc-img"><img src="img/sys-yeshivus2.webp" alt="לוח הבקרה של ישיבוס" loading="lazy"></div><div class="sc-b"><b>ישיבוס</b><span>ניהול חכם לישיבה: משימות, תזכורות, מחסן, הזמנות ומוצרים בחוסר, הכול בלוח בקרה אחד.</span></div></article>
@@ -369,7 +456,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
   <div class="btns" style="margin-top:22px"><a class="cta" href="https://wa.me/972585120140?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%A4%D7%AA%D7%9C%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A0%D7%99%D7%94%D7%95%D7%9C" target="_blank" rel="noopener">רוצים מערכת לארגון שלכם?</a></div>
 </div></section>
 <section class="band works" id="works"><div class="wrap">
-  <div class="w-head"><div><h2 class="sec-h">העבודות שלי</h2><p class="lead">מבחר התקנות שביצעתי בבתים, בבניינים ובעסקים.</p></div>
+  <div class="w-head"><div><p class="eyb">מהשטח</p><h2 class="sec-h">העבודות <em class="gd">שלי</em></h2><p class="lead">מבחר התקנות שביצעתי בבתים, בבניינים ובעסקים.</p></div>
   <div class="w-ctl"><button type="button" class="wbtn" id="wPrev" aria-label="הקודם">→</button><button type="button" class="wbtn" id="wNext" aria-label="הבא">←</button></div></div>
   <div class="wfil" id="wFil" role="group" aria-label="סינון עבודות"><button type="button" data-cat="all" aria-pressed="true">הכל</button><button type="button" data-cat="cam" aria-pressed="false">מצלמות אבטחה</button><button type="button" data-cat="alarm" aria-pressed="false">מערכות אזעקה</button><button type="button" data-cat="key" aria-pressed="false">בקרת כניסה</button><button type="button" data-cat="icom" aria-pressed="false">אינטרקום</button><button type="button" data-cat="snd" aria-pressed="false">סאונד</button></div>
   <div class="wtrack" id="wTrack" tabindex="0" aria-label="גלריית עבודות"></div>
@@ -402,13 +489,17 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
       <div><b>התאמה מדויקת</b><span>סיור בנכס ותכנון לפי הצורך והתקציב, בלי ציוד מיותר.</span></div>
       <div><b>הדרכה וזמינות</b><span>הדרכה על המערכת והאפליקציה, ומענה מהיר גם אחרי ההתקנה.</span></div>
     </div>
-    <div class="btns" style="margin-top:20px"><a class="cta" href="#contact">לקבלת הצעת מחיר</a><a class="cta ghost" href="#status" data-vcf>שמירה באנשי הקשר</a></div>
+    <div class="btns" style="margin-top:20px"><a class="cta" href="#contact">לייעוץ ללא עלות</a><a class="cta ghost" href="#status" data-vcf>שמירה באנשי הקשר</a></div>
   </div>
+</div></section>
+<section class="band faq" id="faq"><div class="wrap">
+  <p class="eyb">שאלות ותשובות</p><h2 class="sec-h">כל מה שרציתם <em class="gd">לשאול</em></h2>
+  <div class="fq"><details><summary>אילו מערכות אתה מתקין?</summary><p>מצלמות אבטחה, מערכות אזעקה, בקרת כניסה וקודנים, אינטרקום, סאונד וכריזה, ותשתיות רשת ותקשורת. לבית, לבניין, לעסק ולמוסד.</p></details><details><summary>כמה עולה התקנה?</summary><p>המחיר תלוי במספר המצלמות, במרחקים ובסוג הציוד. אחרי שתענו על השאלון הקצר או אחרי סיור בנכס, אתן הצעת מחיר מסודרת, ללא עלות וללא התחייבות.</p></details><details><summary>אפשר לצפות במצלמות מהנייד?</summary><p>כן. אני מגדיר את האפליקציה בטלפון שלכם ומראה איך צופים בשידור חי ובהקלטות, מכל מקום.</p></details><details><summary>מה צריך כדי לצפות מרחוק?</summary><p>חיבור אינטרנט במקום. אם אין אינטרנט קווי, אפשר לבדוק יחד פתרון סלולרי.</p></details><details><summary>יש לי כבר מערכת. אפשר לשדרג או להרחיב אותה?</summary><p>כן. אני בודק מה קיים, מה אפשר להשאיר ומה כדאי להחליף, כדי לא לבזבז ציוד שעובד.</p></details><details><summary>מה קורה אם יש תקלה אחרי ההתקנה?</summary><p>אפשר לפנות אליי בטלפון או בוואטסאפ. הרבה תקלות אני פותר מרחוק דרך תוכנת השליטה, ואם צריך, אני מגיע למקום.</p></details></div>
 </div></section>
 <section class="contact band" id="contact"><div class="wrap">
   <div>
-    <h2 class="sec-h">הצעת מחיר בכמה שאלות</h2>
-    <p style="color:var(--mute)">ענו על כמה שאלות קצרות על הנכס, המצלמות והראוטר, ואחזור אליכם עם הצעה מותאמת. זה לוקח פחות משתי דקות.</p>
+    <h2 class="sec-h">ייעוץ <em class="gd">ללא עלות</em></h2>
+    <p style="color:var(--mute)">ענו על 4 שאלות קצרות ואחזור אליכם לייעוץ והצעת מחיר מותאמת, בלי התחייבות. זה לוקח פחות מדקה.</p>
     <div class="info">
       <div><b>📞 <a href="tel:0585120140" style="text-decoration:none">058-512-0140</a></b><span>טלפון</span></div>
       <div><b>💬 <a href="https://wa.me/972585120140" target="_blank" rel="noopener" style="text-decoration:none">וואטסאפ 058-512-0140</a></b><span>מענה מהיר</span></div>
@@ -466,7 +557,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 </main>
 <footer class="band"><div class="wrap">
   <div><h3>נפתלי מיגון</h3>תכנון, התקנה ושירות למערכות אבטחה ומתח נמוך לבית, לבניין ולעסק.</div>
-  <div><h3>ניווט</h3><a href="#top">עמוד הבית</a><a href="#services">מה אני מתקין</a><a href="#works">עבודות</a><a href="#contact">הצעת מחיר</a></div>
+  <div><h3>ניווט</h3><a href="#top">עמוד הבית</a><a href="#services">מה אני מתקין</a><a href="#works">עבודות</a><a href="#contact">ייעוץ ללא עלות</a></div>
   <div><h3>שירות ותמיכה</h3><a href="#downloads">תוכנות להורדה</a><a href="#remote">תוכנת שליטה מרחוק</a><a href="#help">צפייה מהנייד</a></div>
   <div><h3>יצירת קשר</h3>058-512-0140<br>naftali.cctv@gmail.com</div>
   <div class="copy"><span>© 2026 נפתלי מיגון. כל הזכויות שמורות.</span><span><button type="button" class="linkbtn" data-a11y-st>הצהרת נגישות</button> · תקנון</span></div>
@@ -671,7 +762,7 @@ tr.innerHTML=P.map(([src,tag,t,d])=>`<div class="wk" data-cat="${catOf(src)}"><i
 const all=[...tr.children];let cards=all;
 const drawDots=()=>{dots.innerHTML=cards.map((_,i)=>`<button type="button" aria-label="עבודה ${i+1}"></button>`).join('')};drawDots();
 let idx=0,paused=false;
-const go=i=>{idx=(i+cards.length)%cards.length;tr.scrollTo({left:cards[idx].offsetLeft-tr.offsetLeft-(tr.clientWidth-cards[idx].offsetWidth)*0,behavior:'smooth'});cards[idx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});mark()};
+const go=i=>{idx=(i+cards.length)%cards.length;const d=cards[idx].getBoundingClientRect().right-tr.getBoundingClientRect().right;tr.scrollBy({left:d,behavior:'smooth'});mark()};let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting}).observe(tr);
 const mark=()=>[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===idx));
 tr.addEventListener('scroll',()=>{const r=tr.getBoundingClientRect();let best=0,bd=1e9;cards.forEach((c,i)=>{const d=Math.abs(c.getBoundingClientRect().right-r.right);if(d<bd){bd=d;best=i}});idx=best;mark()},{passive:true});
 document.getElementById('wNext').onclick=()=>go(idx+1);
@@ -687,7 +778,7 @@ const show=cat=>{all.forEach(c=>c.hidden=cat!=='all'&&c.dataset.cat!==cat);cards
 fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.cat)});
 document.querySelectorAll('.crumb .cf').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.cat);paused=false;document.getElementById('works').scrollIntoView({behavior:'smooth',block:'start'})}));
 const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!rm)setInterval(()=>{if(!paused&&!document.hidden&&!window.__a11yStill){const atEnd=tr.scrollWidth-Math.abs(tr.scrollLeft)-tr.clientWidth<8;go(atEnd?0:idx+1)}},3800);
+if(!rm)setInterval(()=>{if(!paused&&inView&&!document.hidden&&!window.__a11yStill){const atEnd=tr.scrollWidth-Math.abs(tr.scrollLeft)-tr.clientWidth<8;go(atEnd?0:idx+1)}},3800);
 }
 </script>
 <script>
@@ -722,6 +813,19 @@ const it=document.querySelector('.rd-it[data-k="'+k+'"]');if(it)it.classList.add
 <script>
 document.querySelectorAll('.vc video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.vc video').forEach(o=>{if(o!==v)o.pause()})));
 </script>
+<script>
+{
+const hdr=document.querySelector('header'),links=[...document.querySelectorAll('header nav a')];
+const setH=()=>document.documentElement.style.setProperty('--hdr',hdr.offsetHeight+8+'px');setH();addEventListener('resize',setH);
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let lock=0;
+links.forEach(a=>a.addEventListener('click',()=>{links.forEach(x=>x.classList.toggle('on',x===a));lock=Date.now();const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'auto'})}));
+const spy=()=>{if(Date.now()-lock<900)return;const y=hdr.offsetHeight+40;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s}
+  links.forEach(a=>{const on=a.getAttribute('href')==='#'+cur.id;if(on&&!a.classList.contains('on')){a.classList.add('on');const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2})}else if(!on)a.classList.remove('on')})};
+addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
+}
+</script>
+
 
 </body>
 </html>
