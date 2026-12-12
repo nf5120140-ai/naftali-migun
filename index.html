@@ -687,6 +687,33 @@ document.getElementById('a11yStX').onclick=()=>dlg.close?dlg.close():dlg.removeA
 <script>
 {
 const M={hik:'https://www.hikvision.com/en/support/download/software/',dahua:'https://www.dahuasecurity.com/support/downloadCenter',prov:'https://www.provision-isr.com',unv:'https://www.uniview.com',han:'https://www.hanwhavision.com',axis:'https://www.axis.com/support/tools',tp:'https://www.tp-link.com',reo:'https://reolink.com/software-and-manual/',ez:'https://www.ezviz.com',tia:'https://en.tiandy.com',gv:'https://www.geovision.com.tw',edi:'https://www.edimax.com',ajax:'https://ajax.systems/software/',risco:'https://www.riscogroup.com',pima:'https://www.pima-alarms.com',par:'https://www.paradox.com',vicom:'#contact',nir:'https://www.nirsoft.net'};
+const D={
+'iVMS-4200':'https://www.hikvision.com/us-en/support/download/software/ivms4200-series',
+'SADP / HiTools':'https://www.hikvision.com/en/support/tools/hitools/clc14d7e1a69a237dd/',
+'VSPlayer':'https://www.hikvision.com/en/support/tools/hitools/cl12d9a6776562f03b/',
+'Format Convert':'https://www.hikvision.com/en/support/tools/hitools/',
+'DSS Express':'https://www.dahuasecurity.com/products/software/software-products/dss-express',
+'EZTools 3.0':'https://www.uniview.com/Support/Download_Center/Tool/202404/990130_168459_0.htm',
+'Wisenet WAVE':'https://hanwhavisionamerica.com/product/wisenet-wave/',
+'Wisenet Viewer':'https://www.hanwhavision.com/en/support/tools/',
+'Device Manager|han':'https://hanwhavisionamerica.com/resources/tools/wisenet-device-manager/',
+'Camera Station Pro':'https://www.axis.com/products/axis-camera-station-pro/support',
+'Device Manager|axis':'https://www.axis.com/products/axis-device-manager/support',
+'AXIS IP Utility':'https://www.axis.com/support/tools/axis-ip-utility',
+'VIGI VMS':'https://www.tp-link.com/support/download/vigi-vms/',
+'VIGI Security Manager':'https://www.tp-link.com/support/download/vigi-security-manager/',
+'Reolink Client':'https://reolink.com/software-and-manual/',
+'EZVIZ Studio':'https://www.ezviz.com/p/cloud-service',
+'GV-VMS V20':'https://www.geovision.com.tw/product/GV-VMS',
+'Ajax PRO Desktop':'https://ajax.systems/pro-desktop/',
+'BabyWare':'https://www.paradox.com/Download/Babyware.asp?CATID=199',
+'WNetWatcher':'https://www.nirsoft.net/utils/wireless_network_watcher.html',
+'מחשבון אחסון Hikvision':'https://tools.hikvision.com/calculatorTool/index.html'
+};
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const SQ={'Reolink App':'Reolink','EZVIZ App':'EZVIZ','VIGI App':'TP-Link VIGI','Camera Station App':'AXIS Camera Station','Insite Gold':'Paradox Insite Gold','WAVE Mobile':'Wisenet WAVE','PIMAlink 3.0':'PIMAlink','EasyLive Plus':'Tiandy EasyLive'};
+const store=n=>(n=SQ[n]||n,isIOS?'https://apps.apple.com/il/search?term='+encodeURIComponent(n):'https://play.google.com/store/search?q='+encodeURIComponent(n)+'&c=apps');
+const linkOf=(s,b)=>{if(s[1]==='app'&&b[3]!=='vicom')return[store(s[0]),'app'];return[D[s[0]+'|'+b[3]]||D[s[0]]||M[s[4]||b[3]],'sw']};
 const T={vms:['תוכנת ניהול','t-vms'],scan:['כלי סריקה','t-scan'],app:['אפליקציה','t-app'],play:['נגן / המרה','t-play'],pro:['תוכנת מתקינים','t-pro'],view:['תוכנת צפייה','t-vms'],util:['כלי עזר','t-util']};
 const B=[
 ['VICOM','מצלמות חכמות בטכנולוגיית AI','cam','vicom',[['VICOM VMS','vms','v26.6','תוכנת ניהול וצפייה ראשית למחשב, Windows ו-Mac.'],['VICOM Search Tool','scan','v20.2','סריקת מצלמות ברשת והגדרת כתובות IP.'],['V247','app','','האפליקציה הרשמית לצפייה מהנייד במצלמות ובמקליטי VICOM.']]],
@@ -706,7 +733,7 @@ const B=[
 ['RISCO','מערכות אזעקה מתקדמות, תוצרת ישראל','alarm','risco',[['Configuration Software','pro','CS 4.x','תכנות ProSYS Plus, LightSYS ו-Agility. דורש התחברות מתקין.'],['iRISCO','app','','אזעקה, וידאו ובית חכם מהנייד.']]],
 ['PIMA','יצרנית אזעקות ישראלית מובילה','alarm','pima',[['FORCE Manager / COMAX','pro','','תכנות רכזות FORCE, Hunter-Pro ו-Captain. דורש הרשמה.'],['PIMAlink 3.0','app','','שליטה מהנייד במערכות FORCE וצפייה במצלמות.']]],
 ['Paradox','מערכות אזעקה אמינות לבית ולעסק','alarm','par',[['BabyWare','pro','5.6.68','תכנות וקושחה לרכזות EVO, SP, MG ו-EVOHD. דורש חשבון Paradox.'],['Insite Gold','app','','אפליקציית משתמש הקצה הנוכחית.']]],
-['כלים שימושיים','כלי עזר כלליים להתקנה ולתחזוקה','tools','nir',[['WNetWatcher','util','','סריקת כתובות IP והתקנים המחוברים לרשת המקומית.'],['קודק H.264','util','','קודק לצפייה בהקלטות בפורמט H.264.'],['מחשבון אחסון Hikvision','util','','חישוב נפח דיסק ורוחב פס נדרשים.','hik'],['מחשבון אחסון Dahua','util','','חישוב נפח דיסק ורוחב פס נדרשים.','dahua']]]
+['כלים שימושיים','כלי עזר כלליים להתקנה ולתחזוקה','tools','nir',[['WNetWatcher','util','','סריקת כתובות IP והתקנים המחוברים לרשת המקומית.'],['מחשבון אחסון Hikvision','util','','חישוב נפח דיסק ורוחב פס נדרשים.','hik'],['מחשבון אחסון Dahua','util','','חישוב נפח דיסק ורוחב פס נדרשים.','dahua']]]
 ];
 const CATS=[['all','הכל'],['cam','מצלמות אבטחה'],['alarm','מערכות אזעקה'],['tools','כלים שימושיים']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -724,7 +751,7 @@ function render(){
     if(cat!=='all'&&b[2]!==cat)return'';
     const items=b[4].filter(s=>!t||(b[0]+' '+s.join(' ')+' '+T[s[1]][0]).toLowerCase().includes(t));
     if(!items.length)return'';n+=items.length;shown.push(i);
-    return`<div class="brand" id="${slug(i)}"><h2>${esc(b[0])}<small>${esc(b[1])}</small></h2><div class="grid">${items.map(s=>{const u=M[s[4]||b[3]];const ext=u.startsWith('http');return`<div class="card"><h3>${esc(s[0])}</h3><div class="meta"><span class="tag ${T[s[1]][1]}">${T[s[1]][0]}</span>${s[2]?`<span class="ver">${esc(s[2])}</span>`:''}</div><p>${esc(s[3])}</p><a class="dl" href="${u}" ${ext?'target="_blank" rel="noopener"':''}>${ext?'להורדה מהיצרן ↗':'לקבלת התוכנה ←'}</a></div>`}).join('')}</div></div>`;
+    return`<div class="brand" id="${slug(i)}"><h2>${esc(b[0])}<small>${esc(b[1])}</small></h2><div class="grid">${items.map(s=>{const [u,kind]=linkOf(s,b);const ext=u.startsWith('http');return`<div class="card"><h3>${esc(s[0])}</h3><div class="meta"><span class="tag ${T[s[1]][1]}">${T[s[1]][0]}</span>${s[2]?`<span class="ver">${esc(s[2])}</span>`:''}</div><p>${esc(s[3])}</p><a class="dl" href="${u}" ${ext?'target="_blank" rel="noopener"':''}>${!ext?'לקבלת התוכנה ←':kind==='app'?(isIOS?'להורדה מ-App Store ↗':'להורדה מ-Google Play ↗'):'לעמוד ההורדה ↗'}</a></div>`}).join('')}</div></div>`;
   }).join('');
   document.getElementById('empty').hidden=n>0;
   document.getElementById('count').textContent=n+' תוצאות';
