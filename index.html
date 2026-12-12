@@ -386,6 +386,12 @@ html.a11y-still .bx-t{animation:none}
 .cert b{font:800 18px Rubik,sans-serif;color:#1f1416}
 .cert small{font-size:13.5px;color:#5e5050;line-height:1.55}
 .cert u{text-decoration:none;font-size:13.5px;font-weight:700;color:#b3121b;margin-top:2px}
+.why-logo{position:relative;aspect-ratio:4/5;border-radius:20px;border:1px solid #e6dccd;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#fffdf9 0,#f7efe4 45%,#efe2d1 100%)}
+.why-logo::before,.why-logo::after{content:"";position:absolute;border-radius:50%;left:50%;top:47%;transform:translate(-50%,-50%)}
+.why-logo::before{width:78%;aspect-ratio:1;border:1.5px dashed rgba(201,162,90,.7)}
+.why-logo::after{width:58%;aspect-ratio:1;background:radial-gradient(circle,rgba(179,18,27,.13),transparent 70%)}
+.why-logo img{position:relative;z-index:1;width:66%;filter:drop-shadow(0 16px 26px rgba(125,15,20,.28))}
+@media(max-width:900px){.why-logo{aspect-ratio:16/10;max-width:420px;width:100%}.why-logo img{width:46%}.why-logo::before{width:56%}}
 </style>
 
 </head>
@@ -517,7 +523,7 @@ html.a11y-still .bx-t{animation:none}
 </div></section>
 
 <section class="band" id="about2"><div class="wrap why">
-  <img src="img/naftali.webp" alt="נפתלי קמפה, בעל העסק" loading="lazy">
+  <div class="why-logo"><img src="img/logo.webp" alt="הלוגו של נפתלי מיגון: פתרונות מיגון ואבטחה" loading="lazy"></div>
   <div>
     <h2 class="sec-h">נעים מאוד, נפתלי קמפה</h2>
     <p class="lead">אני מתכנן ומתקין את המערכות בעצמי, ונשאר זמין גם אחרי ההתקנה.</p>
