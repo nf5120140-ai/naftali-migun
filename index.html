@@ -587,56 +587,45 @@ render();
 <script>
 {
 const W='972585120140';
-const st={name:'',phone:'',city:'',street:'',prop:'',svc:[],areas:{},areaOther:'',router:'',dist:'',floors:'',net:'',days:'',feat:[],exist:'',alarmRooms:'',doors:'',when:'',callTime:'',notes:''};
-const AREAS=[['entry','כניסה ראשית / דלת'],['front','חזית / רחוב'],['yard','חצר'],['park','חניה'],['side','שביל צדדי'],['back','אחורי הנכס'],['lobby','לובי / חדר מדרגות'],['elev','מעלית'],['inside','בתוך הבית / סלון'],['counter','קופה / דלפק'],['store','מחסן'],['fence','היקף המגרש / גדר']];
-const PROPS=['בית פרטי','דירה','בניין משותף / ועד בית','חנות / עסק','משרד','מחסן / מפעל','אתר בנייה','מוסד / בית כנסת'];
+const st={name:'',phone:'',city:'',street:'',svc:[],cams:'',net:'',callTime:'',notes:''};
 const SVCS=['מצלמות אבטחה','מערכת אזעקה','בקרת כניסה / קודן','אינטרקום','סאונד / כריזה','רשת ו-WiFi'];
-const ROUTER=['בסלון','בחדר עבודה / משרד','בארון תקשורת','במחסן / מרתף','עדיין אין ראוטר','לא יודע'];
-const DIST=['עד 20 מטר','20–50 מטר','50–100 מטר','יותר מ-100 מטר','לא יודע'];
-const NET=['יש אינטרנט קווי','אינטרנט סלולרי בלבד','אין אינטרנט'];
-const DAYS=['7 ימים','14 ימים','30 ימים','לא משנה לי'];
-const FEAT=['ראיית לילה בצבע','זיהוי אדם ורכב','הקלטת שמע','צפייה מהנייד','זיהוי לוחיות רישוי','התראה לנייד'];
-const EXIST=['התקנה חדשה','החלפת מערכת קיימת','הרחבת מערכת קיימת'];
-const WHEN=['בהקדם','בחודש הקרוב','רק בודק מחירים'];
+const CAMS=['עד 4','5 עד 8','9 עד 16','יותר מ-16','לא יודע'];
+const NET=['כן, יש אינטרנט','אינטרנט סלולרי בלבד','אין אינטרנט','לא יודע'];
 const CALL=['בוקר','צהריים','ערב','לא משנה'];
 const cams=()=>st.svc.includes('מצלמות אבטחה');
-const total=()=>Object.values(st.areas).reduce((a,b)=>a+b,0);
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const one=(k,arr)=>`<div class="opts" data-one="${k}">${arr.map(v=>`<button type="button" class="opt" aria-pressed="${st[k]===v}" data-v="${e(v)}">${e(v)}</button>`).join('')}</div>`;
 const many=(k,arr)=>`<div class="opts" data-many="${k}">${arr.map(v=>`<button type="button" class="opt" aria-pressed="${st[k].includes(v)}" data-v="${e(v)}">${e(v)}</button>`).join('')}</div>`;
 const inp=(k,l,t='text',full)=>`<label${full?' class="full"':''}>${l}<input id="w_${k}" data-k="${k}" type="${t}" value="${e(st[k])}"></label>`;
 const STEPS=[
- {id:'who',t:'נעים להכיר',s:'כדי שאוכל לחזור אליכם ולתאם סיור בנכס.',show:()=>1,
+ {id:'who',t:'נעים להכיר',s:'כדי שאוכל לחזור אליכם.',show:()=>1,
   html:()=>`<div class="wz-fields">${inp('name','שם מלא *')}${inp('phone','טלפון *','tel')}${inp('city','עיר / יישוב *')}${inp('street','רחוב ומספר בית')}</div>`,
   ok:()=>!st.name.trim()?'נא למלא שם':!/^[0-9+\- ]{9,}$/.test(st.phone.trim())?'נא למלא מספר טלפון תקין':!st.city.trim()?'נא למלא עיר':''},
- {id:'prop',t:'איזה נכס צריך לאבטח?',s:'בחרו את האפשרות המתאימה ביותר.',show:()=>1,html:()=>one('prop',PROPS),ok:()=>st.prop?'':'נא לבחור סוג נכס'},
- {id:'svc',t:'מה מעניין אתכם?',s:'אפשר לבחור כמה אפשרויות.',show:()=>1,html:()=>many('svc',SVCS),ok:()=>st.svc.length?'':'נא לבחור לפחות שירות אחד'},
- {id:'areas',t:'איפה המצלמות צריכות לצלם?',s:'סמנו כמה מצלמות בכל אזור. אם לא בטוחים, סמנו בערך ונדייק בסיור.',show:cams,
-  html:()=>`<div class="areas">${AREAS.map(([k,l])=>{const n=st.areas[k]||0;return`<div class="area${n?' on':''}"><span>${l}</span><span class="stp" data-a="${k}"><button type="button" data-d="-1" aria-label="פחות">−</button><b>${n}</b><button type="button" data-d="1" aria-label="יותר">+</button></span></div>`}).join('')}</div>
-  <div class="wz-fields" style="margin-top:12px">${inp('areaOther','אזור נוסף או הערה','text',1)}</div>
-  <div class="total"><span>סה״כ מצלמות</span><b id="wzTot">${total()}</b></div>`,
-  ok:()=>total()?'':'נא לסמן לפחות מצלמה אחת'},
- {id:'router',t:'איפה נמצא הראוטר?',s:'למקליט יש להגיע כבל רשת מהראוטר, וזה משפיע על התכנון.',show:cams,
-  html:()=>`<div class="wz-q">מיקום הראוטר</div>${one('router',ROUTER)}<div class="wz-q">מרחק משוער מהראוטר למצלמה הרחוקה</div>${one('dist',DIST)}<div class="wz-q">חיבור לאינטרנט</div>${one('net',NET)}<div class="wz-fields" style="margin-top:12px"><label>מספר קומות בנכס<select id="w_floors" data-k="floors">${['','1','2','3','4','5 ומעלה'].map(v=>`<option${st.floors===v?' selected':''} value="${v}">${v||'בחרו'}</option>`).join('')}</select></label></div>`,
-  ok:()=>st.router?'':'נא לבחור את מיקום הראוטר'},
- {id:'feat',t:'מה חשוב לכם במצלמות?',s:'כך נדע איזה ציוד להציע.',show:cams,
-  html:()=>`<div class="wz-q">כמה ימים לשמור הקלטות?</div>${one('days',DAYS)}<div class="wz-q">יכולות רצויות</div>${many('feat',FEAT)}<div class="wz-q">סוג העבודה</div>${one('exist',EXIST)}`,ok:()=>''},
- {id:'other',t:'עוד כמה פרטים',s:'על שאר השירותים שבחרתם.',show:()=>st.svc.some(v=>v!=='מצלמות אבטחה'),
-  html:()=>`<div class="wz-fields">${st.svc.includes('מערכת אזעקה')?inp('alarmRooms','כמה חדרים / פתחים להגן באזעקה?','text',1):''}${st.svc.some(v=>/כניסה|אינטרקום/.test(v))?inp('doors','כמה דלתות / כניסות?','text',1):''}</div>${cams()?'':`<div class="wz-q">סוג העבודה</div>${one('exist',EXIST)}`}`,ok:()=>''},
- {id:'end',t:'כמעט סיימנו',s:'מתי נוח לכם?',show:()=>1,
-  html:()=>`<div class="wz-q">מתי תרצו להתקין?</div>${one('when',WHEN)}<div class="wz-q">שעה נוחה לשיחה</div>${one('callTime',CALL)}<div class="wz-fields" style="margin-top:12px"><label class="full">הערות נוספות<textarea id="w_notes" data-k="notes" rows="3">${e(st.notes)}</textarea></label></div>`,ok:()=>''},
- {id:'sum',t:'סיכום הבקשה',s:'בדקו שהכול נכון ושלחו לי בוואטסאפ. אפשר לצרף אחר כך תמונות של המקום באותה שיחה.',show:()=>1,html:()=>`<div class="sum">${rows().map(([a,b])=>`<div><span>${e(a)}</span><b>${e(b)}</b></div>`).join('')}</div><div class="done-btns"><a class="cta" target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(text())}">שליחה בוואטסאפ</a><button type="button" class="cta ghost" id="wzCopy">העתקת הסיכום</button></div><div id="wzCopied" class="wz-sub" style="margin-top:8px"></div>`,ok:()=>''}
+ {id:'svc',t:'מה תרצו להתקין?',s:'אפשר לבחור כמה אפשרויות.',show:()=>1,
+  html:()=>`${many('svc',SVCS)}<div id="wzCams" ${cams()?'':'hidden'}><div class="wz-q">כמה מצלמות בערך? (לא חובה)</div>${one('cams',CAMS)}</div>`,
+  ok:()=>st.svc.length?'':'נא לבחור לפחות דבר אחד'},
+ {id:'net',t:'יש אינטרנט במקום?',s:'זה חשוב כדי שתוכלו לצפות במצלמות מהנייד.',show:()=>1,html:()=>one('net',NET),ok:()=>st.net?'':'נא לבחור תשובה'},
+ {id:'call',t:'מתי נוח לדבר?',s:'אחזור אליכם בשעה שנוחה לכם.',show:()=>1,
+  html:()=>`${one('callTime',CALL)}<div class="wz-fields" style="margin-top:14px"><label class="full">הערות (לא חובה)<textarea id="w_notes" data-k="notes" rows="3">${e(st.notes)}</textarea></label></div>`,ok:()=>''},
+ {id:'sum',t:'סיכום הפנייה',s:'בדקו שהכול נכון ובחרו איך לשלוח.',show:()=>1,html:()=>`<div class="sum">${rows().map(([a,b])=>`<div><span>${e(a)}</span><b>${e(b)}</b></div>`).join('')}</div><div class="done-btns"><button type="button" class="cta" id="wzSend">שליחת פנייה</button><a class="cta ghost" target="_blank" rel="noopener" href="https://wa.me/${W}?text=${encodeURIComponent(text())}">שליחה בוואטסאפ</a></div><div id="wzSent" class="wz-sub" role="status" style="margin-top:10px"></div>`,ok:()=>''}
 ];
 function rows(){
-  const r=[['שם',st.name],['טלפון',st.phone],['כתובת',[st.street,st.city].filter(Boolean).join(', ')],['סוג נכס',st.prop],['שירותים',st.svc.join(', ')]];
-  if(cams()){r.push(['מצלמות',total()+' סה״כ: '+AREAS.filter(([k])=>st.areas[k]).map(([k,l])=>l+' '+st.areas[k]).join(', ')+(st.areaOther?', '+st.areaOther:'')]);
-    r.push(['ראוטר',[st.router,st.dist&&'מרחק '+st.dist,st.net,st.floors&&'קומות: '+st.floors].filter(Boolean).join(' · ')]);
-    if(st.days||st.feat.length)r.push(['דרישות',[st.days&&'הקלטה '+st.days,...st.feat].filter(Boolean).join(', ')]);}
-  if(st.alarmRooms)r.push(['אזעקה',st.alarmRooms]);if(st.doors)r.push(['דלתות',st.doors]);
-  if(st.exist)r.push(['סוג עבודה',st.exist]);if(st.when)r.push(['מועד',st.when]);if(st.callTime)r.push(['שעה לשיחה',st.callTime]);if(st.notes)r.push(['הערות',st.notes]);
+  const r=[['שם',st.name],['טלפון',st.phone],['כתובת',[st.street,st.city].filter(Boolean).join(', ')],['מה להתקין',st.svc.join(', ')]];
+  if(cams()&&st.cams)r.push(['מספר מצלמות',st.cams]);
+  r.push(['אינטרנט במקום',st.net],['שעה נוחה לשיחה',st.callTime]);if(st.notes)r.push(['הערות',st.notes]);
   return r.filter(x=>x[1]);
 }
-const text=()=>'בקשה להצעת מחיר מהאתר\n'+rows().map(([a,b])=>a+': '+b).join('\n');
+const text=()=>'פנייה להצעת מחיר מהאתר\n'+rows().map(([a,b])=>a+': '+b).join('\n');
+async function sendLead(btn){
+  const out=document.getElementById('wzSent');btn.disabled=true;btn.textContent='שולח...';out.textContent='';
+  const data={_subject:'פנייה חדשה מהאתר: '+st.name,_template:'table',_captcha:'false',_honey:''};rows().forEach(([a,b])=>data[a]=b);
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/naftali.cctv@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw 0;
+    btn.textContent='הפנייה נשלחה ✓';out.textContent='תודה! קיבלתי את הפנייה ואחזור אליכם בהקדם.';
+  }catch(x){btn.disabled=false;btn.textContent='שליחת פנייה';out.textContent='השליחה לא הצליחה. אפשר לשלוח בוואטסאפ או להתקשר: 058-512-0140.'}
+}
 let cur=0;
 const body=document.getElementById('wzBody'),err=document.getElementById('wzErr'),next=document.getElementById('wzNext'),back=document.getElementById('wzBack');
 const vis=()=>STEPS.filter(s=>s.show());
@@ -655,8 +644,9 @@ body.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
   const o=b.closest('[data-one]'),m=b.closest('[data-many]'),a=b.closest('[data-a]');
   if(o){const k=o.dataset.one;st[k]=st[k]===b.dataset.v?'':b.dataset.v;o.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',st[k]===x.dataset.v))}
-  else if(m){const k=m.dataset.many,v=b.dataset.v;st[k]=st[k].includes(v)?st[k].filter(x=>x!==v):[...st[k],v];b.setAttribute('aria-pressed',st[k].includes(v))}
+  else if(m){const k=m.dataset.many,v=b.dataset.v;st[k]=st[k].includes(v)?st[k].filter(x=>x!==v):[...st[k],v];b.setAttribute('aria-pressed',st[k].includes(v));const c=document.getElementById('wzCams');if(c)c.hidden=!cams();if(!cams())st.cams=''}
   else if(a){const k=a.dataset.a;st.areas[k]=Math.max(0,Math.min(32,(st.areas[k]||0)+ +b.dataset.d));a.querySelector('b').textContent=st.areas[k];a.closest('.area').classList.toggle('on',st.areas[k]>0);document.getElementById('wzTot').textContent=total()}
+  else if(b.id==='wzSend'){sendLead(b)}
   else if(b.id==='wzCopy'){const out=document.getElementById('wzCopied');try{navigator.clipboard.writeText(text()).then(()=>out.textContent='הסיכום הועתק.',()=>out.textContent='לא ניתן להעתיק כאן, אפשר לסמן את הטקסט ולהעתיק ידנית.')}catch(x){out.textContent='לא ניתן להעתיק כאן.'}}
 });
 next.addEventListener('click',()=>{const m=vis()[cur].ok();if(m){err.textContent=m;err.hidden=false;return}cur++;draw();document.getElementById('wiz').scrollIntoView({block:'start',behavior:'smooth'})});
