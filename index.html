@@ -392,6 +392,18 @@ html.a11y-still .bx-t{animation:none}
 .why-logo::after{width:58%;aspect-ratio:1;background:radial-gradient(circle,rgba(179,18,27,.13),transparent 70%)}
 .why-logo img{position:relative;z-index:1;width:66%;filter:drop-shadow(0 16px 26px rgba(125,15,20,.28))}
 @media(max-width:900px){.why-logo{aspect-ratio:16/10;max-width:420px;width:100%}.why-logo img{width:46%}.why-logo::before{width:56%}}
+.wz-done{text-align:center;padding:26px 8px 10px;outline:none;animation:wzin .45s ease-out both}
+.wz-ok{width:76px;height:76px;margin:0 auto 14px}
+.wz-ok svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wz-ok circle{stroke:#1c8a43;stroke-width:3;fill:#e3f4e8;stroke-dasharray:151;stroke-dashoffset:151;animation:wzdraw .6s ease-out forwards}
+.wz-ok path{stroke:#1c8a43;stroke-width:4;stroke-dasharray:40;stroke-dashoffset:40;animation:wzdraw .4s .5s ease-out forwards}
+.wz-done h3{font:800 clamp(22px,3.4vw,28px) Rubik,sans-serif;margin:0 0 8px;color:#1f1416}
+.wz-done p{font-size:18px;margin:0 0 18px;color:#3d3133}
+.wz-done small{display:block;color:#6b5d58;font-size:13.5px;margin-bottom:18px}
+.wz-done .btns{justify-content:center}
+@keyframes wzdraw{to{stroke-dashoffset:0}}
+@keyframes wzin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.wz-done,.wz-ok *{animation:none!important;stroke-dashoffset:0!important}}
 </style>
 
 </head>
@@ -759,7 +771,10 @@ async function sendLead(btn){
   try{
     const r=await fetch('https://anghaickxsvaaolyhrfn.supabase.co/rest/v1/rpc/site_lead_submit',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_ycCvowToga_n6XJ0K1geOA_Kt12hIwL'},body:JSON.stringify({p:data})});
     if(!r.ok)throw 0;
-    btn.textContent='הפנייה נשלחה ✓';out.textContent='תודה! קיבלתי את הפנייה ואחזור אליכם בהקדם.';
+    const w=document.getElementById('wiz'),nm=(st.name||'').trim().split(/\s+/)[0];
+    w.innerHTML='<div class="wz-done" role="status" tabindex="-1"><div class="wz-ok" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><h3></h3><p>אחזור אליכם בהקדם עם הצעה מסודרת.</p><div class="btns"><a class="cta" href="#top">חזרה לראש האתר</a><a class="cta ghost" href="tel:0585120140">להתקשר עכשיו</a></div></div>';
+    w.querySelector('h3').textContent=nm?('תודה '+nm+', פנייתך התקבלה!'):'פנייתך התקבלה!';
+    const d=w.querySelector('.wz-done');w.scrollIntoView({block:'center'});d.focus({preventScroll:true});
   }catch(x){btn.disabled=false;btn.textContent='שליחת פנייה';out.textContent='השליחה לא הצליחה. אפשר לשלוח בוואטסאפ או להתקשר: 058-512-0140.'}
 }
 let cur=0;
