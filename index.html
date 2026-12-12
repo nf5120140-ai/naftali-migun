@@ -295,12 +295,21 @@ html.a11y-font body,html.a11y-font body *:not(svg):not(svg *){font-family:Arial,
 html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 2l28 16-12 3-6 12z' fill='%23000' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 4 2,auto!important}
 
-.hv{position:relative;aspect-ratio:4/5;width:min(100%,460px);margin-inline:auto;padding:22px}
-.hv::before{content:"";position:absolute;inset:0 0 44px 44px;border:2px solid #c9a25a;border-radius:28px;opacity:.7}
-.hv::after{content:"";position:absolute;width:46%;height:40%;left:0;bottom:0;border-radius:24px;background:linear-gradient(135deg,#b3121b,#7d0f14);opacity:.12}
-.hv-frame{position:relative;z-index:1;height:100%;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(31,20,22,.22);background:#ddd}
-.hv-photo{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
-.hv .chip{z-index:2}
+.hv{position:relative;width:min(100%,480px);margin-inline:auto;padding-block:58px}
+.hv-in{position:relative;aspect-ratio:1}
+.hv-in::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(201,162,90,.22),rgba(179,18,27,.06) 60%,transparent 72%)}
+.hv-net .spk line{stroke:#b3121b;stroke-width:1.6;stroke-dasharray:5 7;opacity:0;animation:hvline 7.2s ease-in-out infinite;animation-delay:calc(var(--d)*1.2s)}
+.sysb{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:5px;animation:hvin .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.3s + var(--d)*.18s)}
+.sysb i{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#fffdf9;border:1.5px solid #e6dccd;box-shadow:0 10px 24px rgba(60,30,20,.14);animation:hvpop 7.2s ease-in-out infinite;animation-delay:calc(var(--d)*1.2s)}
+.sysb i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #b3121b;opacity:0;animation:hvping 7.2s ease-out infinite;animation-delay:calc(var(--d)*1.2s)}
+.sysb svg{width:28px;height:28px;fill:none;stroke:#b3121b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sysb b{font:700 13px Rubik,sans-serif;color:#1f1416;background:rgba(255,253,249,.92);padding:2px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(60,30,20,.08)}
+.chip i.ok{background:#e3f4e8;color:#1c8a43;font-weight:800}
+@keyframes hvin{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes hvpop{0%,16%,100%{transform:scale(1);background:#fffdf9}5%{transform:scale(1.16);background:#fdecec}}
+@keyframes hvping{0%{opacity:.7;transform:scale(1)}14%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes hvline{0%,100%{opacity:0}4%,14%{opacity:.75}22%{opacity:0}}
+@media (max-width:600px){.sysb i{width:48px;height:48px}.sysb svg{width:22px;height:22px}.sysb b{font-size:11.5px;padding:1px 7px}.chip span{display:none}}
 .hv-net{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hv-net circle,.hv-net path{fill:none}
 .hv-net .r1{stroke:#c9a25a;stroke-width:1.5;stroke-dasharray:2 9;opacity:.8}
@@ -310,21 +319,26 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 .hv-net .nd circle{fill:#f6f2eb;stroke:#8a7a6e;stroke-width:2}
 .hv-net .dt circle{fill:#b3121b;animation:hvblink 2.4s ease-in-out infinite}
 .hv-net .dt circle:nth-child(2){animation-delay:.8s;fill:#c9a25a}.hv-net .dt circle:nth-child(3){animation-delay:1.6s}
-.hv-net .sweep{fill:rgba(179,18,27,.08);transform-origin:250px 250px;animation:hvspin 9s linear infinite}
-.hv-logo{position:absolute;left:50%;top:50%;width:48%;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 28px rgba(125,15,20,.28))}
+.hv-net .sweep{fill:rgba(179,18,27,.07);transform-origin:250px 250px;animation:hvspin 9s linear infinite}
+.hv-logo{position:absolute;left:50%;top:50%;width:40%;z-index:1;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 28px rgba(125,15,20,.28))}
 .chip{position:absolute;display:flex;gap:10px;align-items:center;background:#fffdf9;border:1px solid #e6dccd;border-radius:14px;padding:9px 13px;box-shadow:0 10px 26px rgba(60,30,20,.12);animation:hvfloat 6s ease-in-out infinite}
 .chip i{font-style:normal;font-size:20px;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#f3e9e3}
 .chip b{display:block;font:700 15px Rubik,sans-serif;color:#1f1416}
 .chip span{font-size:12.5px;color:#6b5d58}
-.chip.c1{top:9%;inset-inline-start:-6px}
-.chip.c2{top:44%;inset-inline-end:-6px;animation-delay:-2s}
-.chip.c3{bottom:12%;inset-inline-start:-6px;animation-delay:-4s}
+.hv .chip{inset-inline:0;margin-inline:auto;width:max-content}
+.chip.c1,.chip.c2{top:0}
+.hv .chip{z-index:3;animation:hvcard 12s ease-in-out infinite}
+.hv .chip.c1{animation-delay:0s}.hv .chip.c2{animation-delay:-9s}.hv .chip.c3{animation-delay:-6s}.hv .chip.c4{animation-delay:-3s}
+.chip.c3,.chip.c4{bottom:0}
+@keyframes hvcard{0%{opacity:0;transform:translateY(10px) scale(.92)}5%,22%{opacity:1;transform:none}28%,100%{opacity:0;transform:translateY(-6px) scale(.96)}}
 @keyframes hvspin{to{transform:rotate(360deg)}}
 @keyframes hvblink{50%{opacity:.25}}
 @keyframes hvfloat{50%{transform:translateY(-8px)}}
 @media(max-width:900px){.hv{width:min(100%,400px)}.chip{padding:7px 10px;gap:8px}.chip i{width:32px;height:32px;font-size:17px}.chip b{font-size:13.5px}.chip span{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.hv *{animation:none!important}}
 html.a11y-still .hv *{animation:none!important}
+html.a11y-still .hv .chip.c2,html.a11y-still .hv .chip.c4{display:none}
+@media(prefers-reduced-motion:reduce){.hv .chip.c2,.hv .chip.c4{display:none}}
 
 html{scroll-padding-top:var(--hdr,72px)}
 @media(max-width:900px){
@@ -402,11 +416,25 @@ html.a11y-still .bx-t{animation:none}
     <div class="btns"><a class="cta" href="#contact">לייעוץ ללא עלות</a><a class="cta ghost" href="#works">לעבודות שלי</a></div>
     <div class="stats"><div><b>סיור</b><span>ותכנון בנכס</span></div><div><b>התקנה</b><span>נקייה ומקצועית</span></div><div><b>שירות</b><span>גם אחרי ההתקנה</span></div></div>
   </div>
-  <div class="hv">
-    <div class="hv-frame"><img class="hv-photo" src="img/s-clean.webp" alt="מצלמת כיפה שהתקנתי בסככת אלומיניום של סופרמרקט" fetchpriority="high" width="900" height="1200"></div>
-    <div class="chip c1" aria-hidden="true"><i>📹</i><div><b>המצלמות פעילות</b><span>הקלטה רציפה 24/7</span></div></div>
-    <div class="chip c2" aria-hidden="true"><i>🛡️</i><div><b>האזעקה דרוכה</b><span>כל האזורים תקינים</span></div></div>
-    <div class="chip c3" aria-hidden="true"><i>📱</i><div><b>צפייה מהנייד</b><span>מכל מקום, בכל שעה</span></div></div>
+  <div class="hv" role="img" aria-label="הלוגו של נפתלי מיגון, ומסביבו המערכות: מצלמות, אזעקה, אינטרקום, בקרת כניסה, סאונד ורשת">
+    <div class="hv-in">
+    <svg class="hv-net" viewBox="0 0 500 500" aria-hidden="true">
+      <circle class="r1" cx="250" cy="250" r="236"/><circle class="r2" cx="250" cy="250" r="200"/><circle class="r3" cx="250" cy="250" r="128"/>
+      <g class="spk"><line x1="250" y1="250" x2="345.0" y2="85.5" style="--d:0"/><line x1="250" y1="250" x2="440.0" y2="250.0" style="--d:1"/><line x1="250" y1="250" x2="345.0" y2="414.5" style="--d:2"/><line x1="250" y1="250" x2="155.0" y2="414.5" style="--d:3"/><line x1="250" y1="250" x2="60.0" y2="250.0" style="--d:4"/><line x1="250" y1="250" x2="155.0" y2="85.5" style="--d:5"/></g>
+      <path class="sweep" d="M250 250L250 50A200 200 0 0 1 423 150Z"/>
+    </svg>
+    <img class="hv-logo" src="img/logo.webp" alt="" fetchpriority="high">
+    <div class="sysb" style="left:69.0%;top:17.1%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M3 7h11l3 3h4v6h-4l-3 3H3z"/><circle cx="9" cy="13" r="2.6"/></svg></i><b>מצלמות</b></div>
+    <div class="sysb" style="left:88.0%;top:50.0%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6"/><path d="M4 17h16M10 20h4"/><path d="M12 2v2M3.5 6l1.5 1M20.5 6 19 7"/></svg></i><b>אזעקה</b></div>
+    <div class="sysb" style="left:69.0%;top:82.9%;--d:2"><i><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><circle cx="12" cy="8" r="2.4"/><path d="M9 14h6M9 17h6"/></svg></i><b>אינטרקום</b></div>
+    <div class="sysb" style="left:31.0%;top:82.9%;--d:3"><i><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M9 7h.01M12 7h.01M15 7h.01M9 10.5h.01M12 10.5h.01M15 10.5h.01M9 14h.01M12 14h.01M15 14h.01"/><path d="M10 18h4"/></svg></i><b>בקרת כניסה</b></div>
+    <div class="sysb" style="left:12.0%;top:50.0%;--d:4"><i><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i><b>סאונד</b></div>
+    <div class="sysb" style="left:31.0%;top:17.1%;--d:5"><i><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5V12M5.5 16.5V12h13v4.5"/></svg></i><b>רשת</b></div>
+    </div>
+    <div class="chip c1" aria-hidden="true"><i class="ok">✓</i><div><b>כל המערכות תקינות</b><span>בדיקה אחרונה: עכשיו</span></div></div>
+    <div class="chip c2" aria-hidden="true"><i>📹</i><div><b>המצלמות פעילות</b><span>הקלטה רציפה 24/7</span></div></div>
+    <div class="chip c3" aria-hidden="true"><i>🔓</i><div><b>הדלת נפתחה בקוד</b><span>כניסה ראשית, לפני רגע</span></div></div>
+    <div class="chip c4" aria-hidden="true"><i>📱</i><div><b>צפייה מהנייד</b><span>מכל מקום, בכל שעה</span></div></div>
   </div>
 </div></section>
 <section class="band why4" aria-label="למה נפתלי מיגון"><div class="wrap">
