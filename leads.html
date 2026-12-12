@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>פניות מהאתר – נפתלי מיגון</title>
+<link rel="icon" href="img/logo-s.webp">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b3121b;--dred:#7d0f14;--gold:#c9a25a;--bg:#f6f2eb;--card:#fffdf9;--ink:#1f1416;--mute:#6b5d58;--line:#e6dccd;--ok:#2e7d4f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif}
+header{background:var(--card);border-bottom:2px solid var(--gold);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2}
+header img{width:40px;height:auto}
+header b{font:800 20px Rubik,sans-serif;flex:1}
+main{max-width:760px;margin:0 auto;padding:16px}
+button,.btn{font:500 15px Heebo,sans-serif;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:42px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+.login{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:380px;margin:40px auto;display:grid;gap:12px}
+.login h1{font:800 22px Rubik,sans-serif;margin:0}
+input[type=password],input[type=text]{font:16px Heebo,sans-serif;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.err{color:var(--red);font-weight:500;min-height:1.5em}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar .tabs{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.lead.done{opacity:.6}
+.lead .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lead h2{font:700 19px Rubik,sans-serif;margin:0}
+.lead time{color:var(--mute);font-size:13px}
+.lead dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 10px;margin:10px 0;font-size:15px}
+.lead dt{color:var(--mute)}
+.lead dd{margin:0;overflow-wrap:anywhere}
+.lead .act{display:flex;gap:8px;flex-wrap:wrap}
+.new{background:var(--red);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+@media(max-width:480px){.lead dl{grid-template-columns:1fr}.lead dt{margin-top:4px}}
+</style>
+</head>
+<body>
+<header><img src="img/logo-s.webp" alt=""><b>פניות מהאתר</b><button id="out" hidden>יציאה</button></header>
+<main>
+  <form class="login" id="login">
+    <h1>כניסה לפניות</h1>
+    <input type="password" id="pin" placeholder="סיסמה" autocomplete="current-password" required>
+    <label class="chk"><input type="checkbox" id="remember" checked> לזכור אותי בטלפון הזה</label>
+    <button class="pri" type="submit">כניסה</button>
+    <div class="err" id="lerr" role="alert"></div>
+  </form>
+  <section id="app" hidden>
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="סינון">
+        <button type="button" data-f="new" aria-pressed="true">חדשות</button>
+        <button type="button" data-f="done" aria-pressed="false">טופלו</button>
+        <button type="button" data-f="all" aria-pressed="false">הכל</button>
+      </div>
+      <button type="button" id="reload">רענון</button>
+    </div>
+    <div class="err" id="aerr" role="alert"></div>
+    <div id="list"></div>
+  </section>
+</main>
+<script>
+const URL='https://anghaickxsvaaolyhrfn.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_ycCvowToga_n6XJ0K1geOA_Kt12hIwL';
+const KS='naftali-leads-pin';
+let pin='',leads=[],filter='new';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(fn,body){
+  const r=await fetch(URL+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(body)});
+  if(!r.ok){const t=await r.text();throw new Error(/bad_pin/.test(t)?'bad_pin':'net')}
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+async function load(){
+  $('aerr').textContent='';
+  try{leads=await rpc('site_leads_list',{p_pin:pin})||[];draw()}
+  catch(e){if(e.message==='bad_pin'){logout();$('lerr').textContent='הסיסמה שגויה'}else $('aerr').textContent='לא הצלחתי לטעון את הפניות. בדקו את החיבור ונסו שוב.'}
+}
+function draw(){
+  const fmt=new Intl.DateTimeFormat('he-IL',{dateStyle:'short',timeStyle:'short'});
+  const rows=leads.filter(l=>filter==='all'||l.status===filter);
+  const n=leads.filter(l=>l.status==='new').length;
+  document.querySelector('[data-f="new"]').textContent='חדשות'+(n?` (${n})`:'');
+  $('list').innerHTML=rows.length?rows.map(l=>{
+    const tel=String(l.phone||'').replace(/[^0-9+]/g,'');
+    const wa=tel.replace(/^0/,'972').replace(/^\+/,'');
+    const f=[['טלפון',l.phone],['כתובת',[l.street,l.city].filter(Boolean).join(', ')],['מה להתקין',l.services],['מספר מצלמות',l.cams],['אינטרנט במקום',l.net],['שעה נוחה',l.call_time],['הערות',l.notes]].filter(x=>x[1]);
+    return `<article class="lead${l.status==='done'?' done':''}" data-id="${esc(l.id)}"><div class="top"><h2>${esc(l.name)}${l.status==='new'?'<span class="new">חדש</span>':''}</h2><time>${esc(fmt.format(new Date(l.created_at)))}</time></div>
+    <dl>${f.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    <div class="act"><a class="btn pri" href="tel:${esc(tel)}">📞 התקשרות</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">💬 וואטסאפ</a>
+    <button type="button" data-st="${l.status==='new'?'done':'new'}">${l.status==='new'?'✓ סמן כטופל':'↩ החזר לחדשות'}</button><button type="button" data-del>מחיקה</button></div></article>`}).join(''):'<p class="empty">אין פניות להצגה</p>';
+}
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();pin=$('pin').value.trim();$('lerr').textContent='בודק...';
+  try{leads=await rpc('site_leads_list',{p_pin:pin})||[];$('lerr').textContent='';
+    try{$('remember').checked?localStorage.setItem(KS,pin):localStorage.removeItem(KS)}catch(x){}
+    show();draw();}
+  catch(x){$('lerr').textContent=x.message==='bad_pin'?'הסיסמה שגויה':'אין חיבור. נסו שוב.'}
+});
+function show(){$('login').hidden=true;$('app').hidden=false;$('out').hidden=false}
+function logout(){pin='';try{localStorage.removeItem(KS)}catch(x){}$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;$('pin').value=''}
+$('out').onclick=logout;
+$('reload').onclick=load;
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.closest('.lead').dataset.id;
+  try{
+    if(b.dataset.st){await rpc('site_lead_set_status',{p_pin:pin,p_id:id,p_status:b.dataset.st});leads.find(l=>l.id===id).status=b.dataset.st;draw()}
+    else if('del' in b.dataset){if(b.dataset.sure){await rpc('site_lead_delete',{p_pin:pin,p_id:id});leads=leads.filter(l=>l.id!==id);draw()}else{b.dataset.sure=1;b.textContent='בטוח? לחצו שוב'}}
+  }catch(x){$('aerr').textContent='הפעולה לא הצליחה. נסו שוב.'}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pin)load()});
+try{const s=localStorage.getItem(KS);if(s){pin=s;show();load()}}catch(x){}
+</script>
+</body>
+</html>

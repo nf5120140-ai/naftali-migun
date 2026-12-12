@@ -617,11 +617,10 @@ function rows(){
 const text=()=>'פנייה להצעת מחיר מהאתר\n'+rows().map(([a,b])=>a+': '+b).join('\n');
 async function sendLead(btn){
   const out=document.getElementById('wzSent');btn.disabled=true;btn.textContent='שולח...';out.textContent='';
-  const data={_subject:'פנייה חדשה מהאתר: '+st.name,_template:'table',_captcha:'false',_honey:''};rows().forEach(([a,b])=>data[a]=b);
+  const data={name:st.name,phone:st.phone,city:st.city,street:st.street,services:st.svc.join(', '),cams:cams()?st.cams:'',net:st.net,call_time:st.callTime,notes:st.notes};
   try{
-    const r=await fetch('https://formsubmit.co/ajax/108e45e7d4d8686025a4a7688fe1b846',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==='false')throw 0;
+    const r=await fetch('https://anghaickxsvaaolyhrfn.supabase.co/rest/v1/rpc/site_lead_submit',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_ycCvowToga_n6XJ0K1geOA_Kt12hIwL'},body:JSON.stringify({p:data})});
+    if(!r.ok)throw 0;
     btn.textContent='הפנייה נשלחה ✓';out.textContent='תודה! קיבלתי את הפנייה ואחזור אליכם בהקדם.';
   }catch(x){btn.disabled=false;btn.textContent='שליחת פנייה';out.textContent='השליחה לא הצליחה. אפשר לשלוח בוואטסאפ או להתקשר: 058-512-0140.'}
 }
