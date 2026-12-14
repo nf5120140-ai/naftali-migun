@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<!--UIVER:13-->
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<script>
+/* שבתק · גרסת הדגמה: אין שרת ואין בקר אמיתי. כל התשובות מדומות בזיכרון ומתאפסות ברענון. */
+(function(){
+var D={"C": {"__local": {"name": "בית הכנסת", "config": {"relay": {"ip":"192.168.1.50", "port": 60099, "retries": 1, "retryGapMs": 50, "retryAfterMinutes": 5, "retryRounds": 1}, "location": {"latitude": 31.7683, "longitude": 35.2137, "tzid": "Asia/Jerusalem", "cityName": "ירושלים", "il": true}, "channelCount": 4, "zmanim": {"candleMinutes": 40, "havdalahMethod": "tzeit", "havdalahMinutes": 0}, "telegram": {"enabled": false, "botToken": "", "chatId": ""}, "email": {"enabled": false, "host": "smtp.gmail.com", "port": 465, "user": "", "pass": "", "to": ""}, "controllers": [], "doorGuards": [], "channels": {"1": {"name": "תאורת בית הכנסת", "mode": "switch"}, "2": {"name": "מזגנים", "mode": "switch"}, "3": {"name": "תאורת עזרת נשים", "mode": "switch"}, "4": {"name": "מאוורר תקרה", "mode": "switch"}}, "inputs": {"1": {"name": "דלת ראשית", "showOnHome": true, "enabled": true, "action": "none"}, "2": {"name": "דלת אחורית", "showOnHome": true, "enabled": true, "action": "none"}}, "deviceId": "__local"}, "rules": [{"id": "r1", "name": "תאורה לכניסת שבת", "channels": [1, 3], "action": "on", "trigger": "candles", "offsetMinutes": -30, "enabled": true}, {"id": "r2", "name": "כיבוי תאורה במוצאי שבת", "channels": [1, 3], "action": "off", "trigger": "havdalah", "offsetMinutes": 60, "enabled": true}, {"id": "r3", "name": "מזגנים לפני שבת", "channels": [2], "action": "on", "trigger": "candles", "offsetMinutes": -60, "enabled": true}, {"id": "r4", "name": "כיבוי מזגנים בלילה", "channels": [2], "action": "off", "trigger": "fixed", "fixedTime": "23:30", "days": [5, 6], "enabled": true}, {"id": "r5", "name": "מאוורר בשחרית", "channels": [4], "action": "on", "trigger": "sunrise", "offsetMinutes": -20, "enabled": true}, {"id": "r6", "name": "כיבוי מאוורר", "channels": [4], "action": "off", "trigger": "chatzot", "offsetMinutes": 0, "enabled": true}], "groups": [{"id": "g1", "name": "כל התאורה", "channels": [1, 3]}], "next": {"1": [{"time": "שישי 15:28", "action": "on"}, {"time": "שבת 18:18", "action": "off"}, {"time": "שישי 25.12 15:31", "action": "on"}], "2": [{"time": "שישי 14:58", "action": "on"}, {"time": "שישי 23:30", "action": "off"}, {"time": "שבת 23:30", "action": "off"}], "3": [{"time": "שישי 15:28", "action": "on"}, {"time": "שבת 18:18", "action": "off"}, {"time": "שישי 25.12 15:31", "action": "on"}], "4": [{"time": "מחר 06:11", "action": "on"}, {"time": "מחר 11:34", "action": "off"}, {"time": "רביעי 06:12", "action": "on"}]}}, "c1": {"name": "ישיבה – בניין מגורים", "config": {"relay": {"ip":"192.168.1.50", "port": 60099, "retries": 1, "retryGapMs": 50, "retryAfterMinutes": 5, "retryRounds": 1}, "location": {"latitude": 31.7683, "longitude": 35.2137, "tzid": "Asia/Jerusalem", "cityName": "ירושלים", "il": true}, "channelCount": 4, "zmanim": {"candleMinutes": 40, "havdalahMethod": "tzeit", "havdalahMinutes": 0}, "telegram": {"enabled": false, "botToken": "", "chatId": ""}, "email": {"enabled": false, "host": "smtp.gmail.com", "port": 465, "user": "", "pass": "", "to": ""}, "controllers": [], "doorGuards": [], "channels": {"1": {"name": "שער חשמלי", "mode": "pulse", "pulseMs": 800}, "2": {"name": "תאורת חדר מדרגות", "mode": "switch"}, "3": {"name": "דוד מים", "mode": "switch"}, "4": {"name": "תאורת חצר", "mode": "switch"}}, "inputs": {"1": {"name": "מגנט שער", "showOnHome": true, "enabled": true, "action": "none", "alertOnOpen": true}, "2": {"name": "לחצן יציאה", "showOnHome": true, "enabled": true, "action": "none"}}, "deviceId": "c1"}, "rules": [{"id": "r1", "name": "דוד מים לפני שבת", "channels": [3], "action": "on", "trigger": "candles", "offsetMinutes": -120, "enabled": true}, {"id": "r2", "name": "כיבוי דוד", "channels": [3], "action": "off", "trigger": "candles", "offsetMinutes": -10, "enabled": true}, {"id": "r3", "name": "תאורת חצר בשקיעה", "channels": [4], "action": "on", "trigger": "sunset", "offsetMinutes": 0, "enabled": true}, {"id": "r4", "name": "כיבוי תאורת חצר", "channels": [4], "action": "off", "trigger": "fixed", "fixedTime": "23:00", "enabled": true}, {"id": "r5", "name": "מדרגות לשבת", "channels": [2], "action": "on", "trigger": "candles", "offsetMinutes": -20, "enabled": true}, {"id": "r6", "name": "כיבוי מדרגות", "channels": [2], "action": "off", "trigger": "havdalah", "offsetMinutes": 30, "enabled": true}], "groups": [], "next": {"2": [{"time": "שישי 15:38", "action": "on"}, {"time": "שבת 17:48", "action": "off"}, {"time": "שישי 25.12 15:41", "action": "on"}], "3": [{"time": "שישי 13:58", "action": "on"}, {"time": "שישי 15:48", "action": "off"}, {"time": "שישי 25.12 14:01", "action": "on"}], "4": [{"time": "23:00", "action": "off"}, {"time": "מחר 16:36", "action": "on"}, {"time": "מחר 23:00", "action": "off"}]}}, "c2": {"name": "אולם שמחות", "config": {"relay": {"ip":"192.168.1.50", "port": 60099, "retries": 1, "retryGapMs": 50, "retryAfterMinutes": 5, "retryRounds": 1}, "location": {"latitude": 31.7683, "longitude": 35.2137, "tzid": "Asia/Jerusalem", "cityName": "ירושלים", "il": true}, "channelCount": 4, "zmanim": {"candleMinutes": 40, "havdalahMethod": "tzeit", "havdalahMinutes": 0}, "telegram": {"enabled": false, "botToken": "", "chatId": ""}, "email": {"enabled": false, "host": "smtp.gmail.com", "port": 465, "user": "", "pass": "", "to": ""}, "controllers": [], "doorGuards": [], "channels": {"1": {"name": "תאורה ראשית", "mode": "switch"}, "2": {"name": "מערכת הגברה", "mode": "switch"}, "3": {"name": "מזגן אולם", "mode": "switch"}, "4": {"name": "שילוט חוץ", "mode": "switch"}}, "inputs": {"1": {"name": "דלת כניסה", "showOnHome": true, "enabled": true, "action": "none"}}, "deviceId": "c2"}, "rules": [{"id": "r1", "name": "שילוט בערב", "channels": [4], "action": "on", "trigger": "tzeit", "offsetMinutes": 0, "enabled": true}, {"id": "r2", "name": "כיבוי שילוט", "channels": [4], "action": "off", "trigger": "fixed", "fixedTime": "00:30", "enabled": true}, {"id": "r3", "name": "מזגן לפני שבת", "channels": [3], "action": "on", "trigger": "candles", "offsetMinutes": -45, "enabled": true}, {"id": "r4", "name": "כיבוי מזגן במוצ\"ש", "channels": [3], "action": "off", "trigger": "havdalah", "offsetMinutes": 15, "enabled": true}], "groups": [], "next": {"3": [{"time": "שישי 15:13", "action": "on"}, {"time": "שבת 17:33", "action": "off"}, {"time": "שישי 25.12 15:16", "action": "on"}], "4": [{"time": "מחר 00:30", "action": "off"}, {"time": "מחר 17:16", "action": "on"}, {"time": "רביעי 00:30", "action": "off"}]}}}, "FX": {"triggers": {"candles": "הדלקת נרות (שבת/חג)", "havdalah": "צאת שבת / הבדלה", "sunset": "שקיעה", "sunrise": "הנץ החמה", "tzeit": "צאת הכוכבים", "dawn": "עלות השחר", "chatzot": "חצות היום", "plag": "פלג המנחה", "fixed": "שעה קבועה"}, "holidays": [{"group": "כללי", "items": [{"key": "ALL_YT_CHM", "he": "כל החגים (יום טוב וחול המועד)"}]}, {"group": "ימים נוראים", "items": [{"key": "EREV_ROSH_HASHANA", "he": "ערב ראש השנה"}, {"key": "ROSH_HASHANA_1", "he": "ראש השנה יום א׳"}, {"key": "ROSH_HASHANA_2", "he": "ראש השנה יום ב׳"}, {"key": "EREV_YOM_KIPPUR", "he": "ערב יום כיפור"}, {"key": "YOM_KIPPUR", "he": "יום כיפור"}]}, {"group": "סוכות", "items": [{"key": "EREV_SUKKOT", "he": "ערב סוכות"}, {"key": "SUKKOT_1", "he": "סוכות יום א׳ (יו״ט ראשון)"}, {"key": "SUKKOT_CHM", "he": "חול המועד סוכות"}, {"key": "HOSHANA_RABA", "he": "הושענא רבה"}, {"key": "SHMINI_ATZERET", "he": "שמיני עצרת"}]}, {"group": "פסח", "items": [{"key": "EREV_PESACH", "he": "ערב פסח"}, {"key": "PESACH_1", "he": "פסח יום א׳ (יו״ט ראשון)"}, {"key": "PESACH_CHM", "he": "חול המועד פסח"}, {"key": "PESACH_7", "he": "שביעי של פסח"}]}, {"group": "שבועות", "items": [{"key": "EREV_SHAVUOT", "he": "ערב שבועות"}, {"key": "SHAVUOT_1", "he": "שבועות יום א׳"}]}, {"group": "חנוכה", "items": [{"key": "CHANUKAH_1", "he": "חנוכה — ליל א׳"}, {"key": "CHANUKAH_2", "he": "חנוכה — ליל ב׳"}, {"key": "CHANUKAH_3", "he": "חנוכה — ליל ג׳"}, {"key": "CHANUKAH_4", "he": "חנוכה — ליל ד׳"}, {"key": "CHANUKAH_5", "he": "חנוכה — ליל ה׳"}, {"key": "CHANUKAH_6", "he": "חנוכה — ליל ו׳"}, {"key": "CHANUKAH_7", "he": "חנוכה — ליל ז׳"}, {"key": "CHANUKAH_8", "he": "חנוכה — ליל ח׳"}]}, {"group": "צומות", "items": [{"key": "TZOM_GEDALIAH", "he": "צום גדליה"}, {"key": "ASARA_BTEVET", "he": "עשרה בטבת"}, {"key": "TAANIT_ESTHER", "he": "תענית אסתר"}, {"key": "TZOM_TAMMUZ", "he": "שבעה עשר בתמוז"}, {"key": "TISHA_BAV", "he": "תשעה באב"}]}, {"group": "ימים מיוחדים", "items": [{"key": "TU_BISHVAT", "he": "ט״ו בשבט"}, {"key": "LAG_BAOMER", "he": "ל״ג בעומר"}, {"key": "PURIM", "he": "פורים"}, {"key": "SHUSHAN_PURIM", "he": "שושן פורים"}]}, {"group": "ראש חודש", "items": [{"key": "ROSH_CHODESH", "he": "ראש חודש (כל חודש)"}]}, {"group": "ערבי שבת ויו״ט", "items": [{"key": "EREV_SHABBAT", "he": "ערב שבת (כל יום שישי)"}, {"key": "EREV_YOMTOV", "he": "ערב יום טוב (כללי)"}]}], "zmanim": {"candle": "15:58", "havdalah": "17:18", "sunset": "16:36", "tzeit": "17:16", "zmanim": {"candleMinutes": 40, "havdalahMethod": "tzeit", "havdalahMinutes": 0}}, "zmanim-month": [{"type": "candle", "label": "הדלקת נרות", "date": "18.12", "day": "שישי", "time": "15:58", "holiday": ""}, {"type": "havdalah", "label": "צאת שבת/חג", "date": "19.12", "day": "שבת", "time": "17:18", "holiday": ""}, {"type": "candle", "label": "הדלקת נרות", "date": "25.12", "day": "שישי", "time": "16:01", "holiday": ""}, {"type": "havdalah", "label": "צאת שבת/חג", "date": "26.12", "day": "שבת", "time": "17:22", "holiday": ""}, {"type": "candle", "label": "הדלקת נרות", "date": "01.01", "day": "שישי", "time": "16:06", "holiday": ""}, {"type": "havdalah", "label": "צאת שבת/חג", "date": "02.01", "day": "שבת", "time": "17:26", "holiday": ""}, {"type": "candle", "label": "הדלקת נרות", "date": "08.01", "day": "שישי", "time": "16:11", "holiday": ""}, {"type": "havdalah", "label": "צאת שבת/חג", "date": "09.01", "day": "שבת", "time": "17:32", "holiday": ""}]}};var C=D.C,FX=D.FX;
+var ST={};var now=Date.now();
+function fmt(d){return d.toLocaleString('he-IL',{timeZone:'Asia/Jerusalem'});}
+function H(id,msg,type,ago){C[id].history=C[id].history||[];var d=new Date(now-(ago||0)*60000);C[id].history.push({t:d.toISOString(),time:fmt(d),msg:msg,type:type||'info'});}
+Object.keys(C).forEach(function(id){
+  ST[id]={ch:{1:false,2:false,3:false,4:false},inp:{1:false,2:false,3:false,4:false}};
+  var c=C[id].config.channels;
+  H(id,'הבקר מחובר','conn',600);
+  H(id,(c[1]&&c[1].name||'ערוץ 1')+' — הודלק (לפי לוח זמנים)','rule',300);
+  H(id,(c[1]&&c[1].name||'ערוץ 1')+' — כובה (לפי לוח זמנים)','rule',120);
+  H(id,'🚪 '+((C[id].config.inputs[1]||{}).name||'כניסה 1')+' נפתח','sensor',45);
+  H(id,'🔒 '+((C[id].config.inputs[1]||{}).name||'כניסה 1')+' נסגר','sensor',44);
+});
+ST.__local.ch[2]=true;ST.c1.ch[4]=true;ST.c2.ch[4]=true;
+function J(o,s){return new Response(JSON.stringify(o),{status:s||200,headers:{'Content-Type':'application/json'}});}
+function nm(id,ch){var c=C[id].config.channels[ch]||{};return c.name||('ערוץ '+ch);}
+function act(id,ch,a){var s=ST[id].ch;var cf=C[id].config.channels[ch]||{};
+  if(cf.mode==='pulse'){H(id,nm(id,ch)+' — הופעל (ידני)','manual');return;}
+  s[ch]=a==='on'?true:a==='off'?false:!s[ch];
+  H(id,nm(id,ch)+' — '+(a==='toggle'?'הוחלף':(s[ch]?'הודלק':'כובה'))+' (ידני)','manual');}
+var NA={ok:false,msg:'לא זמין בגרסת ההדגמה'};
+var real=window.fetch.bind(window);
+window.fetch=async function(input,opt){
+  var url=typeof input==='string'?input:input.url;var u=new URL(url,location.href);
+  if(u.origin!==location.origin||u.pathname.indexOf('/api/')<0) return real(input,opt);
+  var p=u.pathname.replace(/^.*?\/api\//,'/api/'),id='__local';
+  var m=p.match(/^\/api\/site\/([^/]+)(\/.*)$/);if(m){id=m[1];p=m[2];}
+  var meth=((opt&&opt.method)||'GET').toUpperCase();var body={};try{body=opt&&opt.body?JSON.parse(opt.body):{};}catch(e){}
+  await new Promise(function(r){setTimeout(r,60);});
+  var c=C[id];if(!c) return J({error:'not found'},404);
+  switch(p){
+    case '/api/authstatus':return J({required:false,authed:true,role:'admin',userPwSet:false});
+    case '/api/login':case '/api/logout':return J({ok:true});
+    case '/api/hub/controllers':return J(Object.keys(C).filter(function(k){return k!=='__local';}).map(function(k){return {id:k,name:C[k].name,url:''};}));
+    case '/api/config':if(meth==='POST'){Object.assign(c.config,body);return J(c.config);}return J(c.config);
+    case '/api/channel':c.config.channels[body.channel]=Object.assign({},c.config.channels[body.channel]||{},body.settings||{});return J({ok:true,channel:body.channel,settings:c.config.channels[body.channel]});
+    case '/api/input-config':c.config.inputs[body.input]=Object.assign({},c.config.inputs[body.input]||{},body.settings||{});return J({ok:true,input:body.input,settings:c.config.inputs[body.input]});
+    case '/api/rules':if(meth==='POST'){c.rules=Array.isArray(body)?body:(body.rules||c.rules);return J({ok:true});}return J(c.rules);
+    case '/api/groups':if(meth==='POST'){c.groups=Array.isArray(body)?body:(body.groups||c.groups);return J({ok:true});}return J(c.groups);
+    case '/api/group-control':var g=(c.groups||[]).filter(function(x){return x.id===body.groupId;})[0];if(g)g.channels.forEach(function(ch){act(id,ch,body.action);});return J({ok:!!g});
+    case '/api/manual':act(id,body.channel,body.action);return J({ok:true});
+    case '/api/status':return J({online:true,channels:Object.assign({},ST[id].ch),inputs:Object.assign({},ST[id].inp),lastOnline:new Date().toISOString(),disconnectsToday:0,failStreak:0,serverBuild:'27',uiBuild:'הדגמה'});
+    case '/api/history':if(meth==='DELETE'){c.history=[];return J({ok:true});}return J(c.history.slice().reverse());
+    case '/api/next-list':return J(c.next);
+    case '/api/next':var o={};Object.keys(c.next).forEach(function(k){o[k]=c.next[k][0];});return J(o);
+    case '/api/zmanim':return J(FX.zmanim);
+    case '/api/zmanim-month':return J(FX['zmanim-month']);
+    case '/api/triggers':return J(FX.triggers);
+    case '/api/holidays':return J(FX.holidays);
+    case '/api/schedule':return J([]);
+    case '/api/test-input':return J({ok:true});
+    case '/api/hub/diag':return J(Object.keys(C).filter(function(k){return k!=='__local';}).map(function(k){return {id:k,name:C[k].name,ok:true,ms:42};}));
+    default:return J(NA,200);
+  }
+};
+// חיישנים "חיים": מדי פעם דלת נפתחת ונסגרת
+setInterval(function(){var ids=Object.keys(C);var id=ids[Math.floor(Math.random()*ids.length)];var ins=Object.keys(C[id].config.inputs);if(!ins.length)return;
+  var i=ins[Math.floor(Math.random()*ins.length)];ST[id].inp[i]=!ST[id].inp[i];var n=C[id].config.inputs[i].name;H(id,(ST[id].inp[i]?'🚪 '+n+' נפתח':'🔒 '+n+' נסגר'),'sensor');},15000);
+document.addEventListener('DOMContentLoaded',function(){
+  var t=document.createElement('div');t.setAttribute('dir','rtl');t.setAttribute('role','note');
+  t.style.cssText='position:relative;z-index:99999;padding:7px 12px;background:#fff3cd;color:#5c4400;border-bottom:1px solid #e8d48a;font:600 13px Heebo,Arial,sans-serif;text-align:center;line-height:1.45';
+  t.textContent='⚠️ אתר הדגמה בלבד: כל הנתונים, השמות והמספרים כאן מומצאים ואינם משקפים מידע אמיתי. אין חיבור לבקר אמיתי.';
+  document.body.insertBefore(t,document.body.firstChild);
+  var b=document.createElement('div');b.setAttribute('dir','rtl');
+  b.style.cssText='position:fixed;inset:auto 0 0 0;z-index:99999;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:#1f1416;color:#fff;font:500 13px Heebo,Arial,sans-serif;box-shadow:0 -4px 14px rgba(0,0,0,.2)';
+  b.innerHTML='<span>גרסת הדגמה · הנתונים מומצאים ומתאפסים ברענון</span><a href="/#contact" target="_top" style="background:#b3121b;color:#fff;text-decoration:none;padding:5px 12px;border-radius:999px;font-weight:700">רוצים מערכת כזו? דברו איתי</a>';
+  document.body.appendChild(b);document.body.style.paddingBottom='56px';
+});
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדגמה · שבתק — ניהול</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#4a25aa; --nav:#3f5794; --nav2:#33477a; --nav-active:#5b3fb0;
+    --tile:#eef0f3; --tile-b:#d5dae1; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --navy:#1f2a7a; --navy2:#26308f; --gray-btn:#9aa0a8; --blue:#2563eb;
+    --on:#2f7d32; --red:#d3463f; --table-head:#3a4a8c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Heebo',Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.45;-webkit-tap-highlight-color:transparent}
+  button{font-family:inherit;cursor:pointer}
+  select,input{font-family:inherit}
+
+  /* ===== Chrome ===== */
+  .appbar{background:var(--purple);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+  .appbar .title{font-size:20px;font-weight:800}
+  .appbar .clock{font-size:15px;font-weight:600}
+  .navbar{background:linear-gradient(180deg,var(--nav),var(--nav2));color:#fff;display:flex;gap:2px;padding:8px 10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .navbar .tab{padding:5px 12px;font-size:16px;border-radius:5px;color:#e7ecf7}
+  .navbar .tab.active{background:var(--nav-active);color:#fff;font-weight:700}
+  .navbar .sp{flex:1}
+  .navbar .ico{font-size:16px;opacity:.9;padding:0 4px}
+  .toolbar{background:#4a5f96;padding:8px 10px;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+  .toolbar .tb{width:40px;height:36px;background:#e9edf5;border:1px solid #2f4a8c;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;color:#2f4a8c}
+  .toolbar .devid{color:#fff;font-weight:700;font-size:14px;margin-left:auto;letter-spacing:.5px}
+
+  .view{display:none;max-width:900px;margin:0 auto;padding:14px}
+  .view.show{display:block}
+
+  /* ===== קוביית חיבור לבקר ===== */
+  .conn-box{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:8px;margin-bottom:12px;font-weight:700;border:1px solid var(--line);background:#f7f8fa}
+  .conn-box.online{background:#e9f7ef;border-color:#a7e0bd;color:#15803d}
+  .conn-box.offline{background:#fdecea;border-color:#f2b8b3;color:#c0341d}
+  .conn-dot{width:13px;height:13px;border-radius:50%;background:#9aa0a8;flex:0 0 auto}
+  .conn-box.online .conn-dot{background:#22c55e;box-shadow:0 0 0 3px #bff0d0}
+  .conn-box.offline .conn-dot{background:#e11900}
+  .conn-check{margin-inline-start:auto;background:#4a5f96;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-weight:700;cursor:pointer}
+  .sensor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  .sensor-card{border:1px solid var(--tile-b);border-radius:12px;padding:14px;text-align:center;background:#eef0f3}
+  .sensor-card.closed{background:#e9f7ef;border-color:#a7e0bd}
+  .sensor-card.open{background:#fff4e5;border-color:#f0c58a}
+  .sensor-card .s-name{font-weight:800;font-size:15px;margin-bottom:4px}
+  .sensor-card .s-state{font-weight:800;font-size:16px}
+  .sensor-card.closed .s-state{color:#15803d}
+  .sensor-card.open .s-state{color:#b45309}
+  .sensor-card.alert{animation:sblink 1s steps(1) infinite}
+  @keyframes sblink{50%{background:#fdecea;border-color:#e11900}}
+  @media(min-width:600px){.sensor-grid{grid-template-columns:repeat(3,1fr)}}
+  /* ===== כרטיס זמנים ===== */
+  .zmanim-card{background:#f1f4fb;border:1px solid #d5dae1;border-radius:8px;padding:12px 14px;margin-bottom:12px}
+  .zmanim-card .zt{font-weight:800;margin-bottom:8px;color:var(--purple)}
+  .zmanim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .zm{display:flex;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+  .zm .l{color:var(--muted)} .zm .v{font-weight:800}
+  /* ===== ראשי — לחצני פעולות בקר ===== */
+  .ctrl-actions{display:flex;gap:8px;margin-bottom:12px}
+  .ctrl-actions .ca{flex:1;border:none;border-radius:6px;padding:12px;font-size:15px;font-weight:700;color:#fff}
+  .ca.on{background:var(--navy)} .ca.off{background:var(--gray-btn)} .ca.ref{background:#4a5f96}
+  /* ===== ראשי — שליטה ידנית ===== */
+  .ch-row{display:flex;align-items:stretch;border:1px solid var(--line);border-top:none}
+  .ch-list .ch-row:first-child{border-top:1px solid var(--line)}
+  .ch-info{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+  .ch-info .nm{font-size:16px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .ch-gear{background:none;border:none;font-size:16px;color:var(--muted);cursor:pointer;padding:0 2px}
+  .ch-gear:hover{color:var(--blue)}
+  .chk-line{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-size:14px}
+  .chk-line input{width:17px;height:17px;accent-color:var(--blue)}
+  .ch-info .nm b{color:var(--ink);margin-left:6px}
+  .pill{width:74px;height:30px;border-radius:100px;background:#c7ccd3;position:relative;transition:background .15s}
+  .pill.on{background:#5b9bd5}
+  .pill::after{content:attr(data-l);position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;left:3px;transition:left .15s;display:flex;align-items:center;justify-content:center;font-size:0}
+  .pill.on::after{left:47px}
+  .pill span{position:absolute;top:0;height:30px;display:flex;align-items:center;font-size:11px;font-weight:700;color:#fff}
+  .pill .l-off{left:10px} .pill .l-on{right:10px;opacity:0}
+  .pill.on .l-off{opacity:0} .pill.on .l-on{opacity:1}
+  .ch-btns{display:flex;flex-direction:column;width:120px}
+  .ch-btns button{flex:1;border:none;font-size:16px;font-weight:700;color:#fff}
+  .ch-btns .b-on{background:var(--navy)} .ch-btns .b-on:hover{background:var(--navy2)}
+  .ch-btns .b-off{background:var(--gray-btn);color:#fff} .ch-btns .b-off:hover{filter:brightness(.96)}
+  /* גריד קוביות ערוצים (לחיצה = הדלקה/כיבוי) */
+  .ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .ch-tile{position:relative;background:#eef0f3;border:1px solid var(--tile-b);border-radius:14px;padding:18px 12px;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;text-align:center;user-select:none;transition:background .15s,border-color .15s,color .15s}
+  .ch-tile:active{transform:scale(.97)}
+  .ch-tile.on{background:#2563eb;border-color:#1d4fd0;color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.28)}
+  .ct-num{font-size:12px;font-weight:800;opacity:.65}
+  .ch-tile.on .ct-num{opacity:.9}
+  .ct-name{font-size:15px;font-weight:700;line-height:1.25}
+  .ct-state{font-size:12px;font-weight:800;opacity:.7;margin-top:3px}
+  .ch-tile.on .ct-state{opacity:.95}
+  .ct-next{margin-top:7px;border-top:1px solid rgba(0,0,0,.08);padding-top:6px;text-align:right}
+  .ch-tile.on .ct-next{border-top-color:rgba(255,255,255,.25)}
+  .ct-next-ttl{font-size:10px;font-weight:700;opacity:.6;margin-bottom:3px}
+  .ct-next-row{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;margin-top:3px}
+  .nn-badge{display:inline-block;min-width:42px;text-align:center;border-radius:100px;padding:1px 7px;font-size:10px;color:#fff}
+  .nn-on{background:#15803d} .nn-off{background:#9aa0a8}
+  .nn-time{opacity:.85}
+  .ct-gear{position:absolute;top:7px;left:8px;background:none;border:none;font-size:14px;color:inherit;opacity:.45;cursor:pointer;padding:0}
+  .ct-gear:hover{opacity:1}
+  .ct-pulse{position:absolute;top:7px;right:8px;background:#fef3c7;color:#92600a;border:1px solid #f5d67e;border-radius:4px;font-size:9px;font-weight:800;padding:0 4px}
+  .ch-tile.on .ct-pulse{background:#fff;color:#1d4fd0;border-color:#fff}
+  @media(min-width:600px){.ch-grid{grid-template-columns:repeat(3,1fr)}}
+
+  /* ===== תוכניות — טבלת אירועים ===== */
+  .prog-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .prog-controls select{padding:9px;border:1px solid #c9ced6;border-radius:5px;background:#f7f8fa;font-size:15px}
+  .prog-actions{display:flex;gap:10px}
+  .prog-actions button{flex:1;background:var(--navy);color:#fff;border:none;border-radius:6px;padding:12px;font-size:15px;font-weight:700}
+  .prog-actions .cancel{background:#4a5f96}
+  .hint-sort{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 12px}
+  table.evt{width:100%;border-collapse:collapse;font-size:14px}
+  table.evt th{background:var(--table-head);color:#fff;font-weight:700;padding:10px 6px;border:1px solid #2c3a72;font-size:13px}
+  table.evt td{border:1px solid #d5dae1;padding:9px 6px;text-align:center;vertical-align:middle;background:#fff}
+  .evt-num{font-weight:700;color:var(--navy)}
+  .evt-num input{width:17px;height:17px;accent-color:var(--blue);display:block;margin:6px auto 0}
+  .evt-ch b{display:block;font-size:15px}
+  .evt-ch span{font-size:12px;color:var(--muted)}
+  .evt-when{font-size:13px;line-height:1.6}
+  .evt-when .off{color:var(--navy);font-weight:700}
+  .evt-when .exc{color:var(--red);font-weight:600}
+  .evt-act.on{color:var(--red);font-weight:700}
+  .evt-act.off{color:var(--navy);font-weight:700}
+  .evt-ops{display:flex;flex-direction:column;gap:4px}
+  .evt-ops button{border:none;border-radius:4px;color:#fff;padding:7px;font-size:14px}
+  .op-edit,.op-dup{background:var(--navy)} .op-del{background:var(--red)}
+
+  /* ===== עורך כלל (מודל צפוף) ===== */
+  .overlay{position:fixed;inset:0;background:rgba(20,20,30,.55);display:none;align-items:flex-start;justify-content:center;padding:14px;overflow:auto;z-index:60}
+  .overlay.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:900px;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .sheet-top{display:flex;align-items:center;gap:12px;justify-content:flex-end;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .sheet-top .rname{font-size:18px;font-weight:800}
+  .sheet-top label{display:flex;align-items:center;gap:6px;font-size:15px}
+  .sheet-top input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+  .sheet-top input[type=text]{border:1px solid #c9ced6;border-radius:5px;padding:6px 8px;font-size:15px;min-width:160px}
+  .sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .sec.gray{background:#f1f2f4}
+  /* גריד ערוצים */
+  .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .ctile{background:var(--tile);border:1px solid var(--tile-b);border-radius:5px;padding:8px;min-height:48px;display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer}
+  .ctile.sel{background:#dbe6fe;border-color:var(--blue)}
+  .pulse-badge{display:inline-block;background:#fef3c7;color:#92600a;border:1px solid #f5d67e;border-radius:4px;font-size:9px;font-weight:800;padding:0 4px;margin-inline-start:3px}
+  .pulse-note{font-size:12px;color:#92600a;background:#fffbeb;border:1px solid #fde9a8;border-radius:6px;padding:8px 10px;margin-top:8px;text-align:center}
+  .ctile input{accent-color:var(--blue);width:15px;height:15px}
+  .ctile b{display:block;font-size:10px;color:var(--muted);font-weight:700}
+  /* שורות */
+  .r{display:flex;align-items:center;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+  .r+.r{margin-top:9px}
+  .r label.k{font-weight:700;min-width:52px;text-align:right}
+  .sheet select,.sheet input[type=time],.sheet input[type=number]{border:1px solid #c9ced6;border-radius:5px;padding:6px 8px;font-size:14px;background:#fff;max-width:100%}
+  .radio{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:7px 0;flex-wrap:wrap}
+  .radio input[type=radio]{width:17px;height:17px;accent-color:var(--blue)}
+  .radio .rl{min-width:110px;text-align:right}
+  .sub{opacity:.5;pointer-events:none} .sub.on{opacity:1;pointer-events:auto}
+  /* כולל/למעט */
+  .ie{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-top:10px}
+  .ie.inc{border-right:4px solid var(--blue)}
+  .ie.exc{border-right:4px solid var(--red);background:#fdf1f1}
+  .ie-t{font-weight:800;font-size:16px;margin-bottom:6px}
+  .ie.exc .ie-t{color:var(--red)}
+  .subt{font-size:13px;color:var(--muted);margin:6px 0 3px}
+  .days{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .day{width:40px;text-align:center}
+  .day .d-l{font-size:13px;margin-bottom:3px}
+  .day input{width:20px;height:20px;accent-color:var(--blue)}
+  .hols{margin-top:6px;border:1px solid var(--line);border-radius:6px;padding:2px 10px}
+  .hol-grp{padding:7px 0;border-bottom:1px solid var(--line)}
+  .hol-grp:last-child{border-bottom:none}
+  .hol-gt{font-size:11px;font-weight:800;color:var(--purple);margin-bottom:5px;text-align:center}
+  .hol-items{display:flex;flex-wrap:wrap;gap:7px 14px;justify-content:center}
+  .hcount{color:var(--blue);font-weight:700;font-size:12px}
+  .hol{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;white-space:nowrap;cursor:pointer}
+  .hol input{width:15px;height:15px;accent-color:var(--blue)}
+  .hol-empty{color:var(--muted);text-align:center;padding:12px;font-size:13px}
+  .sheet-foot{display:flex;gap:10px;padding:14px 16px}
+  .sheet-foot button{flex:1;border:none;border-radius:6px;padding:12px;font-size:15px;font-weight:700}
+  .save{background:var(--blue);color:#fff} .cancel2{background:#eef0f3;color:var(--ink);border:1px solid var(--tile-b)}
+
+  /* ===== חיישנים ===== */
+  .in-card{border:1px solid var(--tile-b);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .in-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .in-head b{font-size:16px}
+  .in-en{display:flex;align-items:center;gap:6px;font-size:14px}
+  .in-state{font-weight:800;font-size:13px;padding:3px 12px;border-radius:100px;background:#eef0f3;color:#6b7280}
+  .in-state.closed{background:#e9f7ef;color:#15803d}
+  .in-state.open{background:#fff4e5;color:#b45309}
+  .in-en input{width:17px;height:17px;accent-color:var(--blue)}
+  .in-row{display:flex;align-items:center;gap:10px;justify-content:flex-end;margin-bottom:8px}
+  .in-row .k{font-weight:700;min-width:52px;text-align:right}
+  .in-row select{flex:1;max-width:260px;border:1px solid #c9ced6;border-radius:5px;padding:7px 8px;font-size:14px}
+  .in-actions{display:flex;gap:8px;margin-top:6px}
+  .in-actions button{flex:1;border:none;border-radius:6px;padding:10px;font-size:14px;font-weight:700;color:#fff}
+  .in-save{background:var(--blue)} .in-test{background:#4a5f96}
+  /* login + settings + toast */
+  .login{position:fixed;inset:0;background:var(--purple);display:none;align-items:center;justify-content:center;z-index:80}
+  .login.open{display:flex}
+  .login .card{background:#fff;border-radius:12px;padding:26px;width:88%;max-width:340px;text-align:center}
+  .login input{width:100%;padding:11px;border:1px solid #c9ced6;border-radius:7px;text-align:center;margin:12px 0;font-size:16px}
+  .login button{width:100%;padding:12px;background:var(--blue);color:#fff;border:none;border-radius:7px;font-size:16px;font-weight:700}
+  .set-field{margin-bottom:14px}
+  .set-field label{display:block;font-weight:700;margin-bottom:6px}
+  .set-row{display:flex;gap:12px}
+  .hbtn{background:#4a5f96;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+  .hbtn.del{background:var(--red)}
+  .mz-table{width:100%;border-collapse:collapse;font-size:13px}
+  .mz-table th{background:#f5f6f8;color:#6b7280;font-weight:700;padding:8px 6px;border:1px solid #e5e7eb;font-size:12px}
+  .mz-table td{border:1px solid #e5e7eb;padding:8px 6px;text-align:center}
+  .mz-cand{color:#b45309;font-weight:700}
+  .mz-havd{color:#2563eb;font-weight:700}
+  .mz-hol{font-size:11px;color:var(--purple);font-weight:700}
+  .mz-date{font-weight:700;white-space:nowrap}
+  .ov-card{display:flex;align-items:center;gap:12px;border:1px solid var(--tile-b);border-radius:10px;padding:14px;margin-bottom:10px;background:#fff;cursor:pointer}
+  .ov-card:hover{background:#fafbfc}
+  .ov-dot{width:14px;height:14px;border-radius:50%;background:#9aa0a8;flex:0 0 auto}
+  .ov-card.online .ov-dot{background:#22c55e;box-shadow:0 0 0 3px #bff0d0}
+  .ov-card.offline .ov-dot{background:#e11900}
+  .ov-main{flex:1}
+  .ov-name{font-weight:800;font-size:16px}
+  .ov-sub{font-size:13px;color:var(--muted)}
+  .ov-card.offline .ov-sub{color:var(--red)}
+  .ov-count{font-weight:800;font-size:15px;color:var(--blue);white-space:nowrap}
+  .ov-go{color:var(--muted);font-size:20px}
+  /* ---- תצוגת כל הבקרים ביחד ---- */
+  .ov-sec{border:1px solid var(--tile-b);border-radius:14px;padding:12px;margin-bottom:16px;background:#fff}
+  .ov-sec-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+  .ov-sec .ov-dot{width:12px;height:12px}
+  .ov-sec.online .ov-dot{background:#22c55e;box-shadow:0 0 0 3px #bff0d0}
+  .ov-sec.offline .ov-dot{background:#e11900}
+  .ov-sec-name{font-weight:800;font-size:16px;cursor:pointer;text-decoration:underline;text-decoration-color:#cbd5e1;text-underline-offset:3px}
+  .ov-sec-sub{font-size:12.5px;color:var(--muted);margin-inline-start:auto}
+  .ov-sec.offline .ov-sec-sub{color:var(--red)}
+  .ov-ver-line{font-size:12px;color:var(--muted);margin:-4px 0 10px;width:100%}
+  .ov-ver-line .vok{color:#15803d} .ov-ver-line .vbad{color:#e11900}
+  .ov-sensors{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:10px}
+  .ov-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  @media(min-width:600px){.ov-sensors{grid-template-columns:repeat(3,1fr)}.ov-tiles{grid-template-columns:repeat(4,1fr)}}
+  .ov-tile{position:relative;background:#eef0f3;border:1px solid var(--tile-b);border-radius:13px;padding:14px 10px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;text-align:center;user-select:none;transition:background .15s,border-color .15s,color .15s}
+  .ov-tile:active{transform:scale(.97)}
+  .ov-tile.on{background:#2563eb;border-color:#1d4fd0;color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.28)}
+  .ov-tile .ovt-num{font-size:11px;color:var(--muted)}
+  .ov-tile.on .ovt-num{color:#dbe6ff}
+  .ov-tile .ovt-name{font-weight:800;font-size:14px}
+  .ov-tile .ovt-state{font-size:12px;margin-top:2px}
+  .ovt-pulse{position:absolute;top:6px;inset-inline-start:8px;font-size:10px;font-weight:700;background:#e5e7eb;color:#374151;border-radius:100px;padding:1px 7px}
+  .ov-tile.on .ovt-pulse{background:#fff;color:#1d4fd0}
+  .ov-sensor{position:relative;border:1px solid var(--tile-b);border-radius:12px;padding:12px 10px;text-align:center;background:#eef0f3}
+  .ov-sensor.closed{background:#e9f7ef;border-color:#a7e0bd}
+  .ov-sensor.open{background:#fff4e5;border-color:#f0c58a}
+  .ov-sensor .ovs-name{font-weight:800;font-size:13.5px;margin-bottom:3px}
+  .ov-sensor .ovs-state{font-weight:800;font-size:14px}
+  .ov-sensor.closed .ovs-state{color:#15803d}
+  .ov-sensor.open .ovs-state{color:#b45309}
+  .ov-sensor.alert{animation:sblink 1s steps(1) infinite}
+  /* ידיות וגרירה — מוסתרים עד שנכנסים למצב סידור */
+  .ov-grip,.ov-mv{display:none}
+  #overviewList.arrange .ov-grip{display:block;position:absolute;top:4px;inset-inline-end:6px;color:var(--muted);font-size:13px;cursor:grab}
+  #overviewList.arrange .ov-grip-sec{position:static}
+  #overviewList.arrange .ov-mv{display:flex;gap:4px;margin-top:6px}
+  #overviewList.arrange .ov-mv button{width:26px;height:24px;border:1px solid var(--tile-b);background:#fff;border-radius:7px;font-size:15px;font-weight:800;line-height:1;cursor:pointer;color:#374151}
+  #overviewList.arrange .ov-mv-sec{margin-top:0;margin-inline-start:6px}
+  #overviewList.arrange .ov-tile,#overviewList.arrange .ov-sensor{cursor:grab;outline:2px dashed #c7cdd6;outline-offset:-4px}
+  #overviewList.arrange .ov-sec{outline:2px dashed #e2e8f0}
+  #overviewList.arrange .ov-tile.on{outline-color:#9db8ff}
+  #overviewList .dragging{opacity:.45}
+  #ovArrangeBtn.on{background:#2563eb;color:#fff;border-color:#1d4fd0}
+  /* ---- מודל אירוע מאוחד ---- */
+  #evOverlay .evrow{display:flex;align-items:center;gap:10px}
+  #evOverlay .evrow .k{min-width:44px;font-weight:700}
+  #evOverlay .evrow select,#evOverlay .evrow #evChannel{flex:1;padding:8px;border:1px solid #c9ced6;border-radius:6px;font-family:inherit;font-size:14px}
+  #evOverlay #evCtrl{background:#eef2ff;font-weight:700}
+  .evt .evt-site{font-weight:700;color:#4338ca;white-space:nowrap;font-size:13px}
+  /* ---- לוח אחיד (flat) ---- */
+  .ov-flat-head{font-weight:800;font-size:14px;margin:4px 0 8px;color:#374151}
+  .ov-chip{position:absolute;top:5px;inset-inline-start:6px;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:9.5px;font-weight:700;border-radius:100px;padding:1px 7px;line-height:1.5;opacity:.92}
+  .ov-tile.on .ov-chip{filter:brightness(1.15)}
+  .ov-tile.off-ctrl,.ov-sensor.unknown{opacity:.6}
+  .ov-flat.ov-tiles{grid-template-columns:repeat(2,1fr)}
+  .ov-flat.ov-sensors{grid-template-columns:repeat(2,1fr)}
+  @media(min-width:560px){.ov-flat.ov-tiles{grid-template-columns:repeat(3,1fr)}.ov-flat.ov-sensors{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:860px){.ov-flat.ov-tiles{grid-template-columns:repeat(4,1fr)}.ov-flat.ov-sensors{grid-template-columns:repeat(4,1fr)}}
+  .ov-flat .ov-tile,.ov-flat .ov-sensor{padding-top:22px}
+  /* ---- תוצאות בדיקת חיבור ---- */
+  .diag-title{font-weight:800;margin-bottom:8px}
+  .diag-row{border:1px solid var(--tile-b);border-inline-start-width:5px;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .diag-row.ok{border-inline-start-color:#22c55e;background:#f2fbf5}
+  .diag-row.warn{border-inline-start-color:#f59e0b;background:#fffaf2}
+  .diag-row.err{border-inline-start-color:#e11900;background:#fef3f2}
+  .diag-nm{font-weight:800;font-size:14px}
+  .diag-url{font-weight:400;color:var(--muted);font-size:12px}
+  .diag-vd{font-size:13.5px;margin-top:3px}
+  .diag-dt{font-size:12px;color:var(--muted);margin-top:2px}
+  .h-row{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:9px 4px;font-size:14px}
+  .h-row .ht{color:var(--muted);font-size:12px;white-space:nowrap;min-width:118px}
+  .h-row .hm{flex:1}
+  .h-row.conn .hm{font-weight:700}
+  .h-row.conn.off .hm{color:var(--red)} .h-row.conn.on2 .hm{color:var(--on)}
+  .h-row{border-inline-start:3px solid transparent;padding-inline-start:8px}
+  .h-row.h-sensor{border-inline-start-color:#f59e0b;background:#fffaf2}
+  .h-row.h-door{border-inline-start-color:#8b5cf6;background:#faf7ff}
+  .h-row.h-manual{border-inline-start-color:#2563eb}
+  .h-row.h-conn{border-inline-start-color:#9aa0a8}
+  .h-row.h-err .hm{color:var(--red);font-weight:700}
+  .cl-row{display:flex;align-items:center;gap:10px;border:1px solid var(--tile-b);border-radius:8px;padding:9px 12px;margin-bottom:8px;background:#fff}
+  .cl-row .cl-nm{font-weight:700} .cl-row .cl-url{flex:1;color:var(--muted);font-size:12px;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cl-del{background:var(--red);color:#fff;border:none;border-radius:6px;padding:6px 10px;font-weight:700;cursor:pointer}
+  .g-row{display:flex;align-items:center;gap:10px;border:1px solid var(--tile-b);border-radius:8px;padding:9px 12px;margin-bottom:8px;background:#fff;flex-wrap:wrap}
+  .g-row.editing{border-color:var(--blue);background:#eff4ff}
+  .g-row .g-nm{font-weight:700}
+  .g-row .g-info{flex:1;color:var(--muted);font-size:12px}
+  .cm-row{display:flex;align-items:center;gap:10px;border:1px solid var(--tile-b);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .cm-row.hidden{background:#f3f4f6;opacity:.75}
+  .cm-num{font-weight:800;color:var(--muted);min-width:24px}
+  .cm-name{flex:1;font-weight:600}
+  .cm-tag{font-size:11px;font-weight:800;color:#92600a;background:#fef3c7;border:1px solid #f5d67e;border-radius:4px;padding:0 5px}
+  .cm-tag.hid{color:#6b7280;background:#e5e7eb;border-color:#d1d5db}
+  .cm-btn{border:none;border-radius:6px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;color:#fff}
+  .cm-show{background:#15803d} .cm-hide{background:#6b7280} .cm-edit{background:var(--blue)}
+  .set-field input{width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px}
+  .set-save{background:var(--blue);color:#fff;border:none;border-radius:6px;padding:11px 22px;font-weight:700}
+  /* תפריט קטגוריות בהגדרות */
+  .scat-bar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:6px;background:#fff;border-bottom:2px solid var(--line);padding:10px 2px;margin:-4px -2px 18px}
+  .scat-tab{padding:7px 14px;font-size:14px;font-weight:700;border:1px solid var(--tile-b);border-radius:100px;background:var(--tile);color:var(--ink);cursor:pointer}
+  .scat-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .scat{animation:scatfade .15s ease}
+  @keyframes scatfade{from{opacity:0}to{opacity:1}}
+  .deploy-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fafbfc}
+  .deploy-row .dp-nm{font-weight:700;flex:1}
+  .deploy-row .dp-st{font-size:12px;color:var(--muted);min-width:90px;text-align:left}
+  .deploy-row.ok .dp-st{color:#15803d} .deploy-row.err .dp-st{color:var(--red)}
+  .empty{color:var(--muted);text-align:center;padding:30px}
+  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#1f2937;color:#fff;padding:11px 20px;border-radius:100px;font-size:14px;opacity:0;transition:.25s;z-index:90}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:560px){
+    .cgrid{grid-template-columns:repeat(3,1fr)}
+    .radio .rl{min-width:auto}
+    #rTrigger{min-width:130px}
+    .radio{gap:6px}
+  }
+  @media(max-width:400px){.cgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ===== כניסה ===== -->
+<div class="login" id="loginOverlay">
+  <div class="card">
+    <div style="font-size:20px;font-weight:800;color:var(--purple)">שבתק</div>
+    <input id="loginPw" type="password" placeholder="סיסמה" onkeydown="if(event.key==='Enter')doLogin()">
+    <div id="loginErr" style="color:var(--red);font-size:13px;min-height:18px;margin-bottom:6px"></div>
+    <button onclick="doLogin()">כניסה</button>
+  </div>
+</div>
+
+<!-- ===== Chrome ===== -->
+<div class="appbar">
+  <div class="title">שבתק</div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <select id="ctrlSelect" onchange="switchController()" style="display:none;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:4px 8px;font-family:inherit;font-size:13px"></select>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+</div>
+<div class="navbar">
+  <div class="tab" data-view="settings" onclick="showView('settings')">הגדרות</div>
+  <div class="tab" data-view="inputs" onclick="showView('inputs')">חיישנים</div>
+  <div class="tab" data-view="programs" onclick="showView('programs')">תוכניות</div>
+  <div class="tab" data-view="overview" id="tabOverview" onclick="showView('overview')" style="display:none">בקרים</div>
+  <div class="tab" data-view="history" onclick="showView('history')">היסטוריה</div>
+  <div class="tab active" data-view="main" onclick="showView('main')">ראשי</div>
+</div>
+<div class="toolbar">
+  <div class="devid" id="devid"></div>
+  <span id="roleBadge" style="display:none;background:#e0e7ff;color:#1f2a7a;border-radius:100px;padding:2px 10px;font-size:12px;font-weight:700;margin-inline-start:8px">משתמש</span>
+  <span id="verBadge" title="גרסת הממשק הטעונה" style="background:#eef0f3;color:#555;border-radius:100px;padding:2px 9px;font-size:11.5px;font-weight:700;margin-inline-start:8px"></span>
+  <button class="tb" title="בית" onclick="showView('main')">⌂</button>
+  <button class="tb" title="רענון" onclick="refreshStatus()">⟳</button>
+  <button class="tb" title="תוכניות" onclick="showView('programs')">🗓</button>
+</div>
+
+<!-- ===== ראשי ===== -->
+<div class="view show" id="viewMain">
+  <div class="conn-box" id="connBox">
+    <span class="conn-dot" id="connDot"></span>
+    <span id="connText">בודק חיבור לבקר…</span>
+    <button class="conn-check" onclick="checkConnection()">בדיקה</button>
+  </div>
+  <div class="zmanim-card" id="zmanimCard" style="display:none"></div>
+  <div class="ctrl-actions">
+    <button class="ca on" onclick="allChannels('on')">הדלק הכל</button>
+    <button class="ca off" onclick="allChannels('off')">כבה הכל</button>
+    <button class="ca ref" onclick="refreshStatus()">⟳ רענון</button>
+  </div>
+  <div id="sensors"></div>
+  <div class="ch-list" id="channels"></div>
+</div>
+
+<!-- ===== תוכניות ===== -->
+<div class="view" id="viewPrograms">
+  <div class="prog-controls">
+    <div class="prog-actions">
+      <button onclick="openEvt(null)">[ + ] הוסף אירוע</button>
+      <button class="cancel" onclick="loadEvents()">[ ↻ ] רענן</button>
+    </div>
+    <div id="schedScopeWrap" style="display:none;margin-top:10px">
+      <label style="font-size:13px;color:var(--muted);font-weight:700">תזמון עבור: </label>
+      <select id="schedScope" onchange="SCHED_SCOPE=this.value;loadEvents()" style="padding:7px 10px;border:1px solid var(--tile-b);border-radius:8px;font-family:inherit;font-size:14px"></select>
+    </div>
+  </div>
+  <div class="hint-sort">רשימת האירועים המתוזמנים</div>
+  <div id="rules"></div>
+</div>
+
+<!-- ===== כל הבקרים ביחד ===== -->
+<div class="view" id="viewOverview">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap">
+    <h3 style="margin:0">כל הבקרים ביחד</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="hbtn" id="ovFlatBtn" onclick="ovToggleFlat()">▦ תצוגה</button>
+      <button class="hbtn" onclick="ovRunDiag()">🔌 בדוק חיבור</button>
+      <button class="hbtn" id="ovArrangeBtn" onclick="ovToggleArrange()">✥ סדר תצוגה</button>
+      <button class="hbtn" onclick="loadOverview()">⟳ רענן</button>
+    </div>
+  </div>
+  <div id="ovHint" style="color:var(--muted);font-size:12.5px;margin-bottom:12px"></div>
+  <div id="ovDiagBox" style="display:none;margin-bottom:14px"></div>
+  <div id="overviewList"></div>
+</div>
+
+<!-- ===== היסטוריה ===== -->
+<div class="view" id="viewHistory">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <h3>יומן היסטוריה</h3>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <select id="histFilter" onchange="renderHistory()" style="padding:7px 10px;border:1px solid var(--tile-b);border-radius:8px;font-family:inherit;font-size:13px">
+        <option value="all">הכל</option>
+        <option value="sensor">🚪 חיישנים / מגנטים</option>
+        <option value="actions">🔘 הפעלות (ידני/מתוזמן)</option>
+        <option value="door">🚧 שערים</option>
+        <option value="conn">🔌 חיבור לבקר</option>
+      </select>
+      <button class="hbtn" onclick="loadHistory()">⟳ רענן</button>
+      <button class="hbtn del" onclick="clearHistory()">נקה יומן</button>
+    </div>
+  </div>
+  <div id="historyList"></div>
+</div>
+
+<!-- ===== חיישנים (כניסות) ===== -->
+<div class="view" id="viewInputs">
+  <h3 style="margin-bottom:6px">כניסות הבקר (לחצנים / חיישנים)</h3>
+  <div style="color:var(--muted);font-size:13px;margin-bottom:14px">כל כניסה פיזית (I1–I4) יכולה להפעיל ערוץ או קבוצה בלחיצה.</div>
+  <div id="inputs"></div>
+</div>
+
+<!-- ===== הגדרות ===== -->
+<div class="view" id="viewSettings">
+  <!-- תפריט קטגוריות צמוד -->
+  <div class="scat-bar" id="scatBar">
+    <button class="scat-tab active" data-cat="board" onclick="showSettingsCat('board')">בקר ומיקום</button>
+    <button class="scat-tab" data-cat="zmanim" onclick="showSettingsCat('zmanim')">זמני הלכה</button>
+    <button class="scat-tab" data-cat="alerts" onclick="showSettingsCat('alerts')">התראות</button>
+    <button class="scat-tab" data-cat="gate" onclick="showSettingsCat('gate')">בקרת שער</button>
+    <button class="scat-tab" data-cat="channels" onclick="showSettingsCat('channels')">ערוצים</button>
+    <button class="scat-tab" data-cat="controllers" onclick="showSettingsCat('controllers')">בקרים</button>
+    <button class="scat-tab" data-cat="update" onclick="showSettingsCat('update')">עדכון</button>
+  </div>
+
+  <!-- ===== בקר ומיקום ===== -->
+  <div class="scat" data-cat="board">
+    <h3 style="margin-bottom:14px">הגדרות בקר ומיקום</h3>
+    <div class="set-field"><label>כתובת הבקר (IP)</label><input id="cfgIp" placeholder="192.168.2.153"></div>
+    <div class="set-field"><label>בחר אופק (עיר) <span style="color:var(--muted);font-weight:400">— ממלא אוטומטית קו רוחב/אורך</span></label>
+      <select id="cfgCityPreset" onchange="applyCityPreset()" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px"></select>
+    </div>
+    <div class="set-field"><label>שם עיר <span style="color:var(--muted);font-weight:400">(לתצוגה)</span></label><input id="cfgCity" placeholder="בני ברק"></div>
+    <div class="set-row">
+      <div class="set-field" style="flex:1"><label>קו רוחב</label><input id="cfgLat" type="number" step="0.0001"></div>
+      <div class="set-field" style="flex:1"><label>קו אורך</label><input id="cfgLon" type="number" step="0.0001"></div>
+    </div>
+    <div class="set-field"><label>מספר ערוצים בבקר</label><input id="cfgCount" type="number" min="1" max="32" step="1"></div>
+    <div class="set-field"><label>חזרות על כל פקודה <span style="color:var(--muted);font-weight:400">(אמינות ברשת חלשה, ברירת מחדל 3)</span></label><input id="cfgRetries" type="number" min="1" max="6" step="1"></div>
+    <div class="set-row">
+      <div class="set-field" style="flex:1"><label>אם הבקר לא מגיב — נסה שוב אחרי (דקות)</label>
+        <input id="cfgRetryAfter" type="number" min="0" max="120" step="1" placeholder="5">
+        <div style="color:var(--muted);font-size:11px;margin-top:3px">0 = לא לנסות שוב. חל על פעולות מתוזמנות.</div></div>
+      <div class="set-field" style="flex:1"><label>מספר ניסיונות חוזרים</label>
+        <input id="cfgRetryRounds" type="number" min="1" max="20" step="1" placeholder="6">
+        <div style="color:var(--muted);font-size:11px;margin-top:3px">כמה פעמים לנסות שוב לפני ויתור</div></div>
+    </div>
+    <button class="set-save" onclick="saveConfig()">שמירת הגדרות</button>
+    <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+    <div class="set-field">
+      <label id="pwLabel">שינוי סיסמה</label>
+      <input id="cfgPw" type="password" placeholder="סיסמה חדשה (לפחות 4 תווים)">
+    </div>
+    <button class="set-save" onclick="savePassword()">עדכון סיסמת ניהול</button>
+    <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+    <div class="set-field">
+      <label>סיסמת משתמש <span style="color:var(--muted);font-weight:400">(צפייה + ניהול לוח זמנים, בלי הגדרות מערכת)</span></label>
+      <input id="cfgUserPw" type="password" placeholder="סיסמה למשתמש רגיל (לפחות 4 תווים)">
+      <div id="userPwStatus" style="color:var(--muted);font-size:12px;margin-top:5px"></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="set-save" onclick="saveUserPassword()">שמור סיסמת משתמש</button>
+      <button class="hbtn del" onclick="clearUserPassword()">בטל גישת משתמש</button>
+    </div>
+    <div style="margin-top:12px"><a href="#" onclick="doLogout();return false" id="logoutLink" style="color:var(--blue);display:none">התנתקות</a></div>
+  </div>
+
+  <!-- ===== זמני הלכה ===== -->
+  <div class="scat" data-cat="zmanim" style="display:none">
+    <h3 style="margin-bottom:12px">זמני הלכה</h3>
+    <div class="set-field"><label>דקות הדלקת נרות לפני שקיעה</label><input id="cfgCandle" type="number" min="0" max="60" placeholder="18"></div>
+    <div class="set-field"><label>יציאת שבת (הבדלה)</label>
+      <select id="cfgHavdala">
+        <option value="tzeit">צאת הכוכבים</option>
+        <option value="rt72">רבנו תם (72 דקות)</option>
+        <option value="custom">דקות אחרי שקיעה</option>
+      </select>
+    </div>
+    <div class="set-field"><label>דקות אחרי שקיעה ליציאת שבת <span style="color:var(--muted);font-weight:400">(אם נבחר "דקות אחרי שקיעה")</span></label><input id="cfgHavdalaMin" type="number" min="0" max="120" placeholder="0"></div>
+    <button class="set-save" onclick="saveConfig()">שמירת זמנים</button>
+    <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h3>לוח זמנים — חודש קדימה</h3>
+      <button class="hbtn" onclick="loadMonthZmanim()">⟳ רענן</button>
+    </div>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:10px">זמני הדלקת נרות וצאת שבת/חג ל-30 הימים הקרובים, לפי ההגדרות שלמעלה.</div>
+    <div id="monthZmanim"></div>
+  </div>
+
+  <!-- ===== התראות ===== -->
+  <div class="scat" data-cat="alerts" style="display:none">
+    <h3 style="margin-bottom:6px">התראות טלגרם</h3>
+    <label class="chk-line" style="justify-content:flex-start;margin-bottom:10px"><input type="checkbox" id="tgEnabled" onchange="toggleAlertFields()"> הפעל התראות טלגרם</label>
+    <div id="tgFields">
+      <div style="color:var(--muted);font-size:13px;margin-bottom:12px">קבל הודעה בטלגרם כשהבקר מתנתק או חוזר להתחבר.<br>1) פתח בוט אצל @BotFather וקבל Token. 2) קבל Chat ID מ-@userinfobot.</div>
+      <div class="set-field"><label>Bot Token</label><input id="tgToken" placeholder="123456:ABC-DEF..." style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px;direction:ltr;text-align:left"></div>
+      <div class="set-field"><label>Chat ID</label><input id="tgChat" placeholder="123456789" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px;direction:ltr;text-align:left"></div>
+      <div style="display:flex;gap:8px">
+        <button class="set-save" onclick="saveTelegram()">שמור</button>
+        <button class="hbtn" onclick="testTelegram()">שלח הודעת בדיקה</button>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+    <h3 style="margin-bottom:6px">התראות מייל</h3>
+    <label class="chk-line" style="justify-content:flex-start;margin-bottom:10px"><input type="checkbox" id="emEnabled" onchange="toggleAlertFields()"> הפעל התראות מייל</label>
+    <div id="emFields">
+      <div style="color:var(--muted);font-size:13px;margin-bottom:12px">גיבוי/חלופה לטלגרם. ממלא עם Gmail: צור "סיסמת אפליקציה" (App Password) ב-myaccount.google.com/apppasswords (דורש אימות דו-שלבי).</div>
+      <div class="set-field"><label>כתובת Gmail לשליחה</label><input id="emUser" placeholder="mybot@gmail.com" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px;direction:ltr;text-align:left"></div>
+      <div class="set-field"><label>סיסמת אפליקציה (App Password)</label><input id="emPass" type="password" placeholder="16 תווים" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px;direction:ltr;text-align:left"></div>
+      <div class="set-field"><label>כתובת יעד (לאן לשלוח)</label><input id="emTo" placeholder="you@gmail.com" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px;direction:ltr;text-align:left"></div>
+      <div class="set-row">
+        <div class="set-field" style="flex:2"><label>שרת SMTP</label><input id="emHost" placeholder="smtp.gmail.com" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px;direction:ltr;text-align:left"></div>
+        <div class="set-field" style="flex:1"><label>פורט</label><input id="emPort" type="number" placeholder="465" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="set-save" onclick="saveEmail()">שמור</button>
+        <button class="hbtn" onclick="testEmail()">שלח מייל בדיקה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== בקרת שער ===== -->
+  <div class="scat" data-cat="gate" style="display:none">
+    <h3 style="margin-bottom:6px">בקרת שער (מגנט)</h3>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:12px">כל בקרה בודקת ערוץ מסוים מול מגנט. אחרי שהערוץ מופעל — אם השער לא הגיע למצב הרצוי תוך מספר השניות שתבחר, השרת שולח שוב פקודה, ואם עדיין לא — שולח התראה (מייל/טלגרם).</div>
+    <div id="guardList"></div>
+    <div style="border:1px solid var(--tile-b);border-radius:10px;padding:14px;margin-top:10px;background:#fafbfc">
+      <div style="font-weight:800;margin-bottom:10px">הוספת בקרה חדשה</div>
+      <div class="set-field"><label>שם הבקרה</label><input id="gName" placeholder="לדוגמה: שער חצר" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px"></div>
+      <div class="set-field"><label>מתי להתחיל לבדוק?</label>
+        <select id="gTrigger" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px">
+          <option value="on">כשהערוץ נדלק (הפעלה)</option>
+          <option value="off">כשהערוץ נכבה (כיבוי)</option>
+        </select>
+        <div style="color:var(--muted);font-size:11px;margin-top:3px">הדלקה/כיבוי של הערוץ שבחרת למטה</div></div>
+      <div class="set-field"><label>מה אמור לקרות אז?</label>
+        <select id="gMode" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px">
+          <option value="close">השער אמור להיסגר → התראה אם המגנט מראה שעדיין פתוח</option>
+          <option value="open">השער אמור להיפתח → התראה אם המגנט מראה שעדיין סגור</option>
+        </select></div>
+      <div class="set-row">
+        <div class="set-field" style="flex:1"><label>ערוץ ההפעלה</label>
+          <select id="gChannel" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px"></select>
+          <div style="color:var(--muted);font-size:11px;margin-top:3px">הערוץ שפותח/סוגר את השער</div></div>
+        <div class="set-field" style="flex:1"><label>כניסת המגנט</label>
+          <select id="gInput" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px"></select>
+          <div style="color:var(--muted);font-size:11px;margin-top:3px">איזו כניסה (I) מחובר אליה המגנט</div></div>
+      </div>
+      <div class="set-row">
+        <div class="set-field" style="flex:1"><label>אחרי כמה שניות לבדוק ולהתריע?</label>
+          <input id="gWait" type="number" min="3" max="600" value="10" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px">
+          <div style="color:var(--muted);font-size:11px;margin-top:3px">מרגע הפעלת הערוץ</div></div>
+        <div class="set-field" style="flex:1"><label>כמה ניסיונות לפני התראה?</label>
+          <input id="gAttempts" type="number" min="1" max="6" value="3" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px">
+          <div style="color:var(--muted);font-size:11px;margin-top:3px">1 = רק התראה, בלי לנסות שוב</div></div>
+      </div>
+      <div class="set-field"><label>אם השער לא הגיע למצב הרצוי — מה לעשות?</label>
+        <select id="gRetryMode" onchange="toggleGPulse()" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px">
+          <option value="pulse">פולס: הדלקה וכיבוי (פותח/סוגר את השער מחדש)</option>
+          <option value="resend">שליחה חוזרת של אותה פקודה</option>
+        </select>
+        <div style="color:var(--muted);font-size:11px;margin-top:3px">ברוב השערים פולס הוא הנכון — נותן לשער פקודת פתיחה מחדש</div></div>
+      <div class="set-field" id="gPulseBox"><label>משך הפולס (שניות)</label>
+        <input id="gPulseSec" type="number" min="1" max="10" value="1" style="width:100%;padding:9px;border:1px solid #c9ced6;border-radius:6px">
+        <div style="color:var(--muted);font-size:11px;margin-top:3px">כמה זמן הערוץ דלוק לפני הכיבוי בפולס</div></div>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <button class="set-save" id="gAddBtn" onclick="addGuard()">הוסף בקרה</button>
+        <button class="hbtn" id="gCancelBtn" onclick="cancelGuardEdit()" style="display:none">ביטול עריכה</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ניהול ערוצים ===== -->
+  <div class="scat" data-cat="channels" style="display:none">
+    <h3 style="margin-bottom:6px">ניהול ערוצים</h3>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:12px">כאן מופיעים כל הערוצים, כולל מוסתרים. לחץ להגדרות או להצגה/הסתרה מהירה.</div>
+    <div id="chManager"></div>
+  </div>
+
+  <!-- ===== בקרים נוספים ===== -->
+  <div class="scat" data-cat="controllers" style="display:none">
+    <h3 style="margin-bottom:6px">מסך פתיחה</h3>
+    <div class="set-field">
+      <label>כשפותחים את המערכת, הצג כברירת מחדל:</label>
+      <select id="cfgDefaultView" onchange="setDefaultView(this.value)" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px">
+        <option value="main">ראשי — הבקר הזה בלבד</option>
+        <option value="overview">🗂️ כל הבקרים ביחד (לוח אחיד)</option>
+      </select>
+      <div style="color:var(--muted);font-size:12px;margin-top:4px">ההגדרה נשמרת במכשיר הזה. מתאים לתצוגה קבועה / מסך בקיר.</div>
+    </div>
+    <h3 style="margin:18px 0 6px">בקרים נוספים (אתרים אחרים)</h3>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:12px">כל בקר באתר/ראוטר אחר. בחירת בקר מהתפריט העליון תעביר אליו. הוסף את הכתובת הציבורית של כל אתר.</div>
+    <div id="ctrlList"></div>
+    <div class="set-row" style="margin-top:8px">
+      <input id="ctrlName" placeholder="שם (למשל: בית כנסת ב')" style="flex:1;padding:10px;border:1px solid #c9ced6;border-radius:6px">
+      <input id="ctrlUrl" placeholder="https://site2.naftalikempe.com" style="flex:2;padding:10px;border:1px solid #c9ced6;border-radius:6px">
+    </div>
+    <div class="set-field" style="margin-top:8px"><input id="ctrlPw" type="password" placeholder="סיסמת הבקר המרוחק (אם יש)" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px"></div>
+    <button class="set-save" onclick="addController()">הוסף בקר</button>
+  </div>
+
+  <!-- ===== עדכון מערכת ===== -->
+  <div class="scat" data-cat="update" style="display:none">
+    <h3 style="margin-bottom:6px">עדכון מערכת</h3>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:12px">העלה קובץ חדש כדי לעדכן בלי לגעת במחשב. העדכון חל על הבקר שנבחר בבורר למעלה.</div>
+    <div class="set-field">
+      <label>עדכון הממשק (index.html)</label>
+      <input type="file" id="upIndex" accept=".html,.htm" style="width:100%;margin-bottom:8px">
+      <button class="set-save" onclick="doUpdate('index','upIndex')">העלה ועדכן ממשק</button>
+    </div>
+    <div class="set-field" style="margin-top:14px">
+      <label>עדכון השרת (server.mjs)</label>
+      <input type="file" id="upServer" accept=".mjs,.js" style="width:100%;margin-bottom:8px">
+      <button class="set-save" onclick="doUpdate('server','upServer')">העלה ועדכן שרת</button>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:18px 0" id="deployAllSep">
+    <div id="deployAllBox"></div>
+  </div>
+</div>
+
+<!-- ===== עורך כלל ===== -->
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <div class="sheet-top">
+      <input type="hidden" id="rId">
+      <span class="rname" id="modalTitle">כלל חדש</span>
+      <label><input type="checkbox" id="rEnabled" checked> פעיל</label>
+      <input type="text" id="rName" placeholder="שם הכלל (למשל: ליל שישי)">
+    </div>
+
+    <!-- ערוצים -->
+    <div class="sec gray">
+      <div class="subt" style="text-align:center">ערוצים</div>
+      <div class="cgrid" id="rChannelGrid"></div>
+      <div class="pulse-note" id="pulseNote" style="display:none">⚡ ערוצים המסומנים "פולס" שולחים הפעלה רגעית (לא הדלקה מתמשכת).</div>
+      <div class="r" style="margin-top:10px">
+        <select id="rGroup" style="min-width:200px"></select>
+        <label class="k">קבוצה:</label>
+        <label style="font-weight:700"><input type="radio" name="rtarget" value="group" onchange="targetChanged()"> קבוצה</label>
+        <label style="font-weight:700"><input type="radio" name="rtarget" value="channel" checked onchange="targetChanged()"> ערוצים</label>
+      </div>
+    </div>
+
+    <!-- מצב -->
+    <div class="sec">
+      <div class="r"><select id="rAction"><option value="on">דולק</option><option value="off">כבוי</option></select><label class="k">מצב:</label></div>
+    </div>
+
+    <!-- תזמון -->
+    <div class="sec gray">
+      <div class="radio">
+        <select id="fxMin" class="fx"></select><span>:</span><select id="fxHour" class="fx"></select>
+        <span class="rl">זמן</span>
+        <input type="radio" name="timing" value="fixed" id="tFixed" onchange="timingChanged()">
+      </div>
+      <div class="radio">
+        <span>דקות</span>
+        <select id="offSign"><option value="-">−</option><option value="+">+</option></select>
+        <input type="number" id="rOffset" value="0" min="0" max="180" style="width:64px">
+        <select id="rTrigger" style="min-width:150px;max-width:230px"></select>
+        <span class="rl">ע"פ זמני הלכה</span>
+        <input type="radio" name="timing" value="halacha" id="tHalacha" checked onchange="timingChanged()">
+      </div>
+      <div class="radio sub" title="לא פעיל בבקר זה">
+        <input type="text" placeholder="ערך" style="width:70px" disabled>
+        <select disabled><option>נמוך מ</option></select>
+        <select disabled><option>-</option></select>
+        <span class="rl">באמצעות חיישן</span>
+        <input type="radio" name="timing" value="sensor" disabled>
+      </div>
+    </div>
+
+    <!-- כולל -->
+    <div class="sec">
+      <div class="ie inc">
+        <div class="ie-t">כולל:</div>
+        <div class="subt">ימים:</div>
+        <div class="days" id="incDays"></div>
+        <div class="subt">חגים: <span class="hcount" id="incHolCount"></span></div>
+        <div class="hols" id="incHols"></div>
+      </div>
+      <div class="ie exc">
+        <div class="ie-t">למעט:</div>
+        <div class="subt">ימים:</div>
+        <div class="days" id="excDays"></div>
+        <div class="subt">חגים: <span class="hcount" id="excHolCount"></span></div>
+        <div class="hols" id="excHols"></div>
+      </div>
+    </div>
+
+    <!-- הערה -->
+    <div class="sec">
+      <div class="r"><input type="text" id="rNote" style="flex:1;border:1px solid #c9ced6;border-radius:5px;padding:8px" placeholder="הערה"><label class="k">הערה:</label></div>
+    </div>
+
+    <div class="sheet-foot">
+      <button class="save" onclick="saveRule()">שמירה</button>
+      <button class="cancel2" onclick="closeRule()">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== הגדרות ערוץ ===== -->
+<div class="overlay" id="chOverlay">
+  <div class="sheet" style="max-width:470px">
+    <div class="sheet-top"><span class="rname" id="chsTitle">הגדרות ערוץ</span></div>
+    <input type="hidden" id="chsCh">
+    <div class="sec">
+      <div class="r"><input type="text" id="chsName" style="flex:1;border:1px solid #c9ced6;border-radius:5px;padding:8px" placeholder="שם הערוץ"><label class="k">שם:</label></div>
+      <div class="r" style="margin-top:10px">
+        <select id="chsMode" onchange="chsModeChanged()">
+          <option value="switch">מתג — החלפת מצב (דלוק/כבוי)</option>
+          <option value="pulse">פולס — הפעלה רגעית</option>
+        </select>
+        <label class="k">מצב:</label>
+      </div>
+      <div class="r" id="chsPulseRow" style="margin-top:10px">
+        <span>מ"ש</span><input type="number" id="chsPulse" min="100" max="10000" step="100" style="width:100px" oninput="updateChsPreview()">
+        <label class="k">אורך פולס:</label>
+      </div>
+      <div id="chsCmdPreview" style="background:#f1f4fb;border:1px solid #d5dae1;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:12.5px;text-align:right"></div>
+      <div style="color:var(--muted);font-size:12px;margin-top:8px;text-align:right;line-height:1.6">
+        פולס = הפעלה רגעית (למשל פתיחת/סגירת שער).<br>לפתיחה וסגירה נפרדות: הגדר שני ערוצים בפולס — אחד מחובר ל‑PA (פתיחה), אחד ל‑PC (סגירה).
+      </div>
+    </div>
+    <div class="sec">
+      <label class="chk-line"><input type="checkbox" id="chsInvert"> היפוך לוגיקה (חיווט NC)</label>
+      <div class="r" style="margin-top:12px"><span>דקות (0=ללא)</span><input type="number" id="chsMax" min="0" style="width:90px"><label class="k">הגבלת זמן דלוק:</label></div>
+      <label class="chk-line" style="margin-top:12px"><input type="checkbox" id="chsHidden"> הסתר מהמסך הראשי</label>
+    </div>
+    <div class="sheet-foot">
+      <button class="save" onclick="saveChannelSettings()">שמירה</button>
+      <button class="cancel2" onclick="closeChannelSettings()">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== מודל אירוע מתוזמן (כל הבקרים) ===== -->
+<div class="overlay" id="evOverlay">
+  <div class="sheet" style="max-width:560px">
+    <div class="sheet-top"><span class="rname" id="evTitle">אירוע חדש</span></div>
+    <div style="padding:14px;display:flex;flex-direction:column;gap:11px">
+      <input type="hidden" id="evId">
+      <div class="evrow"><label class="k">בקר:</label><select id="evCtrl" onchange="evCtrlChanged()"></select></div>
+      <div class="evrow"><label class="k">ערוץ:</label><select id="evChannel"></select></div>
+      <div class="evrow"><label class="k">מצב:</label><select id="evAction"><option value="on">הדלק</option><option value="off">כבה</option></select></div>
+      <div class="sec gray" style="border-radius:8px;padding:10px;background:#f3f4f7">
+        <div class="radio"><select id="evMin" class="fx"></select><span>:</span><select id="evHour" class="fx"></select><span class="rl">שעה קבועה</span><input type="radio" name="evTiming" value="fixed" id="evTFixed" onchange="evTimingChanged()"></div>
+        <div class="radio"><span>דק'</span><select id="evOffSign"><option value="-">−</option><option value="+">+</option></select><input type="number" id="evOffset" value="0" min="0" max="180" style="width:60px"><select id="evTrigger" style="min-width:140px"></select><span class="rl">ע"פ זמן הלכתי</span><input type="radio" name="evTiming" value="halacha" id="evTHalacha" checked onchange="evTimingChanged()"></div>
+      </div>
+      <div class="ie inc"><div class="ie-t">כולל ימים:</div><div class="days" id="evIncDays"></div><div class="subt">חגים: <span id="evIncHolCount" class="hcount"></span></div><div class="hols" id="evIncHols"></div></div>
+      <div class="ie exc"><div class="ie-t">למעט ימים:</div><div class="days" id="evExcDays"></div><div class="subt">חגים: <span id="evExcHolCount" class="hcount"></span></div><div class="hols" id="evExcHols"></div></div>
+      <div class="evrow"><label class="k">שם:</label><input type="text" id="evName" style="flex:1;border:1px solid #c9ced6;border-radius:5px;padding:8px" placeholder="לדוגמה: אורות כניסה"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px"><input type="checkbox" id="evEnabled" checked> פעיל</label>
+    </div>
+    <div class="sheet-foot">
+      <button class="save" onclick="saveEvt()">שמור</button>
+      <button class="cancel" onclick="closeEvt()">ביטול</button>
+      <button class="op-del" id="evDelBtn" style="display:none;margin-inline-start:auto" onclick="deleteEvtFromModal()">מחק</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================= נתונים גלובליים ================= */
+let CFG={}, RULES=[], GROUPS=[], TRIGGERS={}, LIVE={}, LIVE_INPUTS={}, NEXT={}, HOLIDAYS=[], HOL_HE={};
+const DAY_NAMES=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DAY_LETTERS=['א','ב','ג','ד','ה','ו','ז'];
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+let API_BASE='';      // '' = בקר מקומי;  '/api/site/<id>' = דרך ה-hub
+let HUB=false, HUB_CTRLS=[];
+const UI_BUILD='13';  // מספר גרסת הממשק (חייב להתאים ל-UIVER בראש הקובץ)
+let ROLE='admin', USER_PW_SET=false;   // 'admin' = ניהול מלא | 'user' = צפייה + לוח זמנים
+let editingGuardId=null;   // id של בקרת שער שנמצאת בעריכה
+async function api(path,method='GET',body){
+  const o={method,headers:{'Content-Type':'application/json'}};
+  if(body)o.body=JSON.stringify(body);
+  const r=await fetch(API_BASE+path,o);
+  if(r.status===401){ if(!API_BASE)$('loginOverlay').classList.add('open'); throw new Error('unauth'); }
+  return r.json();
+}
+function channelCount(){return CFG.channelCount||4;}
+function channelList(){return Array.from({length:channelCount()},(_,i)=>i+1);}
+function chCfg(ch){return (CFG.channels&&CFG.channels[ch])||{};}
+function legacyNames(){return (CFG.location&&CFG.location.channelNames)||CFG.channelNames||{};}
+function chName(ch){const c=chCfg(ch);return c.name||legacyNames()[ch]||'';}
+
+/* ================= שעון ================= */
+function tick(){const d=new Date();$('clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes());}
+tick(); setInterval(tick,15000);
+
+/* ================= ניווט ================= */
+function showView(v){
+  if(v==='history') loadHistory();
+  if(v==='programs') loadEvents();
+  if(v==='overview'){ loadOverview(); startOverviewPoll(); } else { stopOverviewPoll(); }
+  if(v==='inputs'||v==='main') startInputPoll(); else stopInputPoll();
+  if(v==='settings'){ loadMonthZmanim(); showSettingsCat('board'); renderDeployAll(); }
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('show'));
+  $('view'+v.charAt(0).toUpperCase()+v.slice(1)).classList.add('show');
+  document.querySelectorAll('.navbar .tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));
+  window.scrollTo(0,0);
+}
+/* בחירת קטגוריה בהגדרות */
+function showSettingsCat(cat){
+  document.querySelectorAll('#viewSettings .scat').forEach(el=>{
+    el.style.display = (el.dataset.cat===cat) ? '' : 'none';
+  });
+  document.querySelectorAll('#scatBar .scat-tab').forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));
+  const bar=$('scatBar'); if(bar) bar.scrollIntoView({block:'start'});
+}
+/* הסתרת שדות התראה כשהתיבה לא מסומנת */
+function toggleAlertFields(){
+  const tg=$('tgFields'), em=$('emFields');
+  if(tg) tg.style.display = ($('tgEnabled')&&$('tgEnabled').checked) ? '' : 'none';
+  if(em) em.style.display = ($('emEnabled')&&$('emEnabled').checked) ? '' : 'none';
+}
+
+/* ================= כניסה ================= */
+async function checkAuth(){
+  try{
+    const s=await api('/api/authstatus');
+    $('logoutLink').style.display = s.required?'inline':'none';
+    if(s.required && !s.authed){ $('loginOverlay').classList.add('open'); $('loginPw').focus(); return false; }
+    ROLE = s.role || 'admin';
+    USER_PW_SET = !!s.userPwSet;
+    applyRole();
+    $('loginOverlay').classList.remove('open'); return true;
+  }catch(e){ return false; }
+}
+/* הצגה/הסתרה לפי תפקיד: משתמש רגיל רואה ראשי + תוכניות + היסטוריה בלבד */
+function applyRole(){
+  const admin = (ROLE==='admin');
+  document.querySelectorAll('.navbar .tab').forEach(t=>{
+    const v=t.dataset.view;
+    if(v==='settings'||v==='inputs') t.style.display = admin?'':'none';
+  });
+  if(!admin){ const ot=$('tabOverview'); if(ot) ot.style.display='none'; }
+  // תווית תפקיד קטנה ליד שם הבקר
+  const badge=$('roleBadge'); if(badge){ badge.style.display = admin?'none':'inline-block'; }
+  // אם משתמש רגיל נמצא במסך ניהול — החזר אותו לראשי
+  if(!admin){
+    const cur=document.querySelector('.view.show');
+    if(cur && (cur.id==='viewSettings'||cur.id==='viewInputs'||cur.id==='viewOverview')) showView('main');
+  }
+}
+async function doLogin(){
+  const pw=$('loginPw').value;
+  const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+  if(r.ok){$('loginErr').textContent='';$('loginPw').value='';$('loginOverlay').classList.remove('open');init();}
+  else $('loginErr').textContent='סיסמה שגויה';
+}
+async function doLogout(){await api('/api/logout','POST');location.reload();}
+async function savePassword(){
+  const pw=$('cfgPw').value; if(pw && pw.length<4){toast('סיסמה קצרה מדי');return;}
+  const r=await fetch('/api/set-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+  if(r.ok){$('cfgPw').value='';toast('סיסמת הניהול עודכנה');}else toast('שגיאה');
+}
+function refreshUserPwStatus(){
+  const el=$('userPwStatus'); if(!el) return;
+  el.textContent = USER_PW_SET ? '● מוגדרת כעת סיסמת משתמש פעילה' : '○ לא מוגדרת סיסמת משתמש (רק ניהול)';
+  el.style.color = USER_PW_SET ? '#15803d' : 'var(--muted)';
+}
+async function saveUserPassword(){
+  const pw=$('cfgUserPw').value; if(!pw||pw.length<4){toast('סיסמה קצרה מדי');return;}
+  try{
+    const res=await api('/api/set-user-password','POST',{password:pw});
+    USER_PW_SET=!!res.set; $('cfgUserPw').value=''; refreshUserPwStatus(); toast('סיסמת המשתמש נשמרה');
+  }catch(e){ toast('שגיאה'); }
+}
+async function clearUserPassword(){
+  if(!confirm('לבטל את גישת המשתמש? רק סיסמת הניהול תעבוד.'))return;
+  try{
+    const res=await api('/api/set-user-password','POST',{password:''});
+    USER_PW_SET=!!res.set; refreshUserPwStatus(); toast('גישת המשתמש בוטלה');
+  }catch(e){ toast('שגיאה'); }
+}
+
+/* ================= טעינה ================= */
+async function init(){
+  if(!(await checkAuth())) return;
+  await setupHub();     // מזהה אם אנחנו על hub ומאתחל את בורר הבקרים
+  await loadAll();
+  const dv=$('cfgDefaultView'); if(dv) dv.value=getDefaultView();
+  applyDefaultView();   // מסך פתיחה לפי בחירת המשתמש
+}
+function getDefaultView(){ try{ return localStorage.getItem('tzl:defaultView')||'main'; }catch(e){ return 'main'; } }
+function setDefaultView(v){ try{ localStorage.setItem('tzl:defaultView',v); }catch(e){} toast('מסך הפתיחה נשמר'); }
+function applyDefaultView(){
+  if(getDefaultView()==='overview' && HUB){ const sel=$('ctrlSelect'); if(sel) sel.value='__all'; SCHED_SCOPE='all'; showView('overview'); }
+}
+async function setupHub(){
+  try{
+    const r=await fetch('/api/hub/controllers');   // הבקרים המרוחקים (בלי API_BASE)
+    if(r.ok){
+      const remotes=await r.json();
+      if(Array.isArray(remotes)&&remotes.length){
+        HUB=true; HUB_CTRLS=remotes;
+        const sel=$('ctrlSelect'); sel.style.display='inline-block';
+        const opts=[{id:'__local',name:'בקר זה (מקומי)'}].concat(remotes.map(c=>({id:c.id,name:c.name}))).concat([{id:'__all',name:'🗂️ כל הבקרים ביחד'}]);
+        sel.innerHTML=opts.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+        API_BASE=''; sel.value='__local';   // ברירת מחדל: הבקר המקומי (גישה ישירה)
+        const ot=$('tabOverview'); if(ot) ot.style.display='';
+        return;
+      }
+    }
+  }catch(e){}
+  HUB=false; API_BASE='';
+}
+async function loadAll(){
+  try{ CFG=await api('/api/config'); }catch(e){ CFG={}; }
+  try{ TRIGGERS=await api('/api/triggers'); }catch(e){}
+  try{ HOLIDAYS=await api('/api/holidays'); HOL_HE={}; (HOLIDAYS||[]).forEach(g=>(g.items||[]).forEach(it=>HOL_HE[it.key]=it.he)); }catch(e){}
+  try{ RULES=await api('/api/rules'); }catch(e){ RULES=[]; }
+  try{ GROUPS=await api('/api/groups'); }catch(e){ GROUPS=[]; }
+  const hubName = HUB ? (API_BASE==='' ? 'בקר מקומי' : ((HUB_CTRLS.find(c=>('/api/site/'+c.id)===API_BASE)||{}).name||'')) : '';
+  $('devid').textContent = hubName || (CFG.location&&CFG.location.cityName) || CFG.deviceId || '';
+  try{ fillTriggerSelect(); fillHourSelects(); fillConfigForm(); }catch(e){}
+  renderChannels();
+  renderRules();
+  renderInputs();
+  renderChannelManager();
+  renderControllerList();
+  renderGuards();
+  renderDeployAll();
+  if(!HUB) renderControllerSelect();   // ב-hub הבורר מנוהל ע"י setupHub
+  refreshStatus();
+  loadZmanim();
+  loadNext();
+}
+
+/* ================= רשימת אופקים (ערים) ================= */
+const CITY_PRESETS=[
+  {name:'ירושלים',lat:31.7683,lon:35.2137},
+  {name:'בני ברק',lat:32.0807,lon:34.8338},
+  {name:'מודיעין עילית',lat:31.9327,lon:35.0416},
+  {name:'ביתר עילית',lat:31.6997,lon:35.1185},
+  {name:'אלעד',lat:32.0526,lon:34.9517},
+  {name:'בית שמש',lat:31.7498,lon:34.9864},
+  {name:'אשדוד',lat:31.8014,lon:34.6435},
+  {name:'אשקלון',lat:31.6688,lon:34.5715},
+  {name:'קרית מלאכי',lat:31.7295,lon:34.7439},
+  {name:'קרית גת',lat:31.6100,lon:34.7642},
+  {name:'עפולה',lat:32.6091,lon:35.2892},
+  {name:'צפת',lat:32.9646,lon:35.4960},
+  {name:'טבריה',lat:32.7922,lon:35.5312},
+  {name:'חיפה',lat:32.7940,lon:34.9896},
+  {name:'רכסים',lat:32.7407,lon:35.0863},
+  {name:'נתניה',lat:32.3215,lon:34.8532},
+  {name:'פתח תקווה',lat:32.0840,lon:34.8878},
+  {name:'חדרה',lat:32.4340,lon:34.9196},
+  {name:'רחובות',lat:31.8928,lon:34.8113},
+  {name:'תל אביב',lat:32.0853,lon:34.7818},
+  {name:'באר שבע',lat:31.2518,lon:34.7913}
+];
+function fillCityPresets(){
+  const sel=$('cfgCityPreset'); if(!sel) return;
+  sel.innerHTML='<option value="">— בחר עיר —</option>'
+    + CITY_PRESETS.map((c,i)=>`<option value="${i}">${c.name}</option>`).join('')
+    + '<option value="manual">אחר (הזנה ידנית)</option>';
+}
+function applyCityPreset(){
+  const v=$('cfgCityPreset').value;
+  if(v===''||v==='manual') return;
+  const c=CITY_PRESETS[+v]; if(!c) return;
+  $('cfgCity').value=c.name;
+  $('cfgLat').value=c.lat;
+  $('cfgLon').value=c.lon;
+}
+function syncCityPreset(){
+  const sel=$('cfgCityPreset'); if(!sel) return;
+  const lat=parseFloat($('cfgLat').value), lon=parseFloat($('cfgLon').value);
+  const i=CITY_PRESETS.findIndex(c=>Math.abs(c.lat-lat)<0.0005 && Math.abs(c.lon-lon)<0.0005);
+  sel.value = (i>=0) ? String(i) : (($('cfgLat').value!=='')?'manual':'');
+}
+
+/* ================= הגדרות בקר/מיקום ================= */
+function fillConfigForm(){
+  CFG.relay=CFG.relay||{}; CFG.location=CFG.location||{};
+  $('cfgIp').value=CFG.relay.ip||'';
+  $('cfgCity').value=CFG.location.cityName||'';
+  $('cfgLat').value=(CFG.location.latitude!=null)?CFG.location.latitude:'';
+  $('cfgLon').value=(CFG.location.longitude!=null)?CFG.location.longitude:'';
+  fillCityPresets(); syncCityPreset();
+  $('cfgCount').value=channelCount();
+  CFG.relay=CFG.relay||{}; if($('cfgRetries'))$('cfgRetries').value=(CFG.relay.retries!=null)?CFG.relay.retries:3;
+  if($('cfgRetryAfter'))$('cfgRetryAfter').value=(CFG.relay.retryAfterMinutes!=null)?CFG.relay.retryAfterMinutes:5;
+  if($('cfgRetryRounds'))$('cfgRetryRounds').value=(CFG.relay.retryRounds!=null)?CFG.relay.retryRounds:6;
+  CFG.telegram=CFG.telegram||{};
+  if($('tgEnabled')){ $('tgEnabled').checked=!!CFG.telegram.enabled; $('tgToken').value=CFG.telegram.botToken||''; $('tgChat').value=CFG.telegram.chatId||''; }
+  CFG.email=CFG.email||{};
+  if($('emEnabled')){ $('emEnabled').checked=!!CFG.email.enabled; $('emUser').value=CFG.email.user||''; $('emPass').value=CFG.email.pass||''; $('emTo').value=CFG.email.to||''; $('emHost').value=CFG.email.host||'smtp.gmail.com'; $('emPort').value=CFG.email.port||465; }
+  CFG.zmanim=CFG.zmanim||{};
+  $('cfgCandle').value=(CFG.zmanim.candleMinutes!=null)?CFG.zmanim.candleMinutes:18;
+  $('cfgHavdala').value=CFG.zmanim.havdalahMethod||'tzeit';
+  $('cfgHavdalaMin').value=(CFG.zmanim.havdalahMinutes!=null)?CFG.zmanim.havdalahMinutes:'';
+  toggleAlertFields();
+  refreshUserPwStatus();
+}
+async function saveConfig(){
+  CFG.relay=CFG.relay||{}; CFG.location=CFG.location||{};
+  CFG.relay.ip=$('cfgIp').value.trim();
+  CFG.location.cityName=$('cfgCity').value.trim();
+  CFG.location.latitude=+$('cfgLat').value;
+  CFG.location.longitude=+$('cfgLon').value;
+  CFG.channelCount=Math.max(1,Math.min(32,+$('cfgCount').value||4));
+  CFG.relay=CFG.relay||{}; CFG.relay.retries=Math.max(1,Math.min(6,+($('cfgRetries')?$('cfgRetries').value:3)||3));
+  if($('cfgRetryAfter'))CFG.relay.retryAfterMinutes=Math.max(0,Math.min(120,+$('cfgRetryAfter').value||0));
+  if($('cfgRetryRounds'))CFG.relay.retryRounds=Math.max(1,Math.min(20,+$('cfgRetryRounds').value||6));
+  CFG.zmanim=CFG.zmanim||{};
+  CFG.zmanim.candleMinutes=+$('cfgCandle').value||18;
+  CFG.zmanim.havdalahMethod=$('cfgHavdala').value;
+  CFG.zmanim.havdalahMinutes=+$('cfgHavdalaMin').value||0;
+  try{
+    CFG=await api('/api/config','POST',CFG);
+    $('devid').textContent=(CFG.location&&CFG.location.cityName)||'';
+    renderChannels(); toast('ההגדרות נשמרו');
+  }catch(e){toast('שגיאה בשמירה');}
+}
+
+/* ================= חיישנים (כניסות) ================= */
+function renderInputs(){
+  const box=$('inputs'); if(!box) return;
+  const groupsOpts=GROUPS.length?GROUPS.map(g=>`<option value="${g.id}">${g.name}</option>`).join(''):'<option value="">אין קבוצות</option>';
+  const chOpts=channelList().map(c=>`<option value="${c}">${c} ${chName(c)||''}</option>`).join('');
+  const n=channelCount(); let html='';
+  for(let i=1;i<=n;i++){
+    const cfg=(CFG.inputs&&CFG.inputs[i])||{};
+    const target=cfg.target||'channel', action=cfg.action||'toggle';
+    html+=`<div class="in-card">
+      <div class="in-head"><b>כניסה ${i} (I${i})</b>
+        <span class="in-state" id="inState${i}">מצב: —</span>
+        <label class="in-en"><input type="checkbox" id="inEn${i}" ${cfg.enabled?'checked':''}> פעיל</label></div>
+      <div class="in-row" id="inTargetRow${i}"><label class="k">יעד:</label>
+        <select id="inTarget${i}" onchange="inTargetChanged(${i})">
+          <option value="channel" ${target==='channel'?'selected':''}>ערוץ</option>
+          <option value="group" ${target==='group'?'selected':''}>קבוצה</option></select></div>
+      <div class="in-row" id="inChRow${i}"><label class="k">ערוץ:</label><select id="inCh${i}">${chOpts}</select></div>
+      <div class="in-row" id="inGrpRow${i}"><label class="k">קבוצה:</label><select id="inGrp${i}">${groupsOpts}</select></div>
+      <div class="in-row"><label class="k">פעולה:</label>
+        <select id="inAct${i}" onchange="inActChanged(${i})">
+          <option value="none" ${action==='none'?'selected':''}>ללא פעולה — חיווי בלבד</option>
+          <option value="toggle" ${action==='toggle'?'selected':''}>החלפה</option>
+          <option value="on" ${action==='on'?'selected':''}>הדלקה</option>
+          <option value="off" ${action==='off'?'selected':''}>כיבוי</option>
+          <option value="offpulse" ${action==='offpulse'?'selected':''}>כיבוי לרגע (ואז חזרה להדלקה)</option>
+          <option value="onpulse" ${action==='onpulse'?'selected':''}>הדלקה לרגע (ואז חזרה לכיבוי)</option></select></div>
+      <div class="in-row" id="inPulseRow${i}"><label class="k">משך (שנ'):</label>
+        <input type="number" id="inPulse${i}" min="1" max="60" value="${cfg.pulseSeconds||1}" style="width:80px;border:1px solid #c9ced6;border-radius:5px;padding:6px 8px"></div>
+      <div class="in-row"><label class="k">שם:</label><input type="text" id="inName${i}" value="${cfg.name||''}" placeholder="למשל: דלת ראשית" style="flex:1;max-width:260px;border:1px solid #c9ced6;border-radius:5px;padding:6px 8px"></div>
+      <label class="chk-line" style="margin-top:6px"><input type="checkbox" id="inInv${i}" ${cfg.invertState?'checked':''} onchange="updateInputStates()"> הפוך חיווי (אם פתוח/סגור מתחלפים)</label>
+      <label class="chk-line" style="margin-top:6px"><input type="checkbox" id="inHome${i}" ${cfg.showOnHome?'checked':''}> הצג במסך הראשי</label>
+      <label class="chk-line" style="margin-top:6px"><input type="checkbox" id="inAlert${i}" ${cfg.alertOnOpen?'checked':''}> התראה כשפתוח (אדום מהבהב)</label>
+      <div class="in-actions"><button class="in-save" onclick="saveInput(${i})">שמור</button><button class="in-test" onclick="testInput(${i})">בדיקה</button></div>
+    </div>`;
+  }
+  box.innerHTML=html;
+  for(let i=1;i<=n;i++){
+    const cfg=(CFG.inputs&&CFG.inputs[i])||{};
+    if(cfg.channel!=null&&$('inCh'+i))$('inCh'+i).value=cfg.channel;
+    if(cfg.groupId&&$('inGrp'+i))$('inGrp'+i).value=cfg.groupId;
+    inTargetChanged(i);
+    inActChanged(i);
+  }
+  updateInputStates();
+}
+function inActChanged(i){
+  const a=$('inAct'+i)?$('inAct'+i).value:'';
+  const none=(a==='none');
+  if($('inPulseRow'+i)) $('inPulseRow'+i).style.display=((a==='offpulse'||a==='onpulse')&&!none)?'flex':'none';
+  if($('inTargetRow'+i)) $('inTargetRow'+i).style.display=none?'none':'flex';
+  if(none){ if($('inChRow'+i))$('inChRow'+i).style.display='none'; if($('inGrpRow'+i))$('inGrpRow'+i).style.display='none'; }
+  else { inTargetChanged(i); }
+}
+function renderSensors(){
+  const box=$('sensors'); if(!box) return;
+  const n=channelCount(); let cards='';
+  for(let i=1;i<=n;i++){
+    const cfg=(CFG.inputs&&CFG.inputs[i])||{};
+    if(!cfg.showOnHome) continue;
+    const val=LIVE_INPUTS[i];
+    let cls='unknown', txt='—';
+    if(val!==undefined){ const closed = cfg.invertState ? (val===true) : (val===false); cls=closed?'closed':'open'; txt=closed?'🔒 סגור':'🚪 פתוח'; }
+    const alert = (cls==='open' && cfg.alertOnOpen) ? ' alert' : '';
+    cards+=`<div class="sensor-card ${cls}${alert}"><div class="s-name">${cfg.name||('כניסה '+i)}</div><div class="s-state">${txt}</div></div>`;
+  }
+  box.innerHTML = cards ? `<div class="sensor-grid">${cards}</div>` : '';
+}
+function updateInputStates(){
+  const n=channelCount();
+  for(let i=1;i<=n;i++){
+    const el=$('inState'+i); if(!el) continue;
+    const val=LIVE_INPUTS[i];
+    if(val===undefined){ el.className='in-state'; el.textContent='מצב: —'; continue; }
+    const inv=$('inInv'+i)?$('inInv'+i).checked:false;
+    const closed = inv ? (val===true) : (val===false);
+    el.className='in-state '+(closed?'closed':'open');
+    el.textContent = closed ? '🔒 סגור' : '🚪 פתוח';
+  }
+  renderSensors();
+}
+let _inPoll=null;
+function startInputPoll(){ stopInputPoll(); refreshStatus().then(updateInputStates); _inPoll=setInterval(()=>refreshStatus().then(updateInputStates),3000); }
+function stopInputPoll(){ if(_inPoll){clearInterval(_inPoll);_inPoll=null;} }
+function inTargetChanged(i){
+  const t=$('inTarget'+i).value;
+  $('inChRow'+i).style.display=t==='channel'?'flex':'none';
+  $('inGrpRow'+i).style.display=t==='group'?'flex':'none';
+}
+async function saveInput(i){
+  const target=$('inTarget'+i).value;
+  const settings={enabled:$('inEn'+i).checked,target,action:$('inAct'+i).value,pulseSeconds:Math.max(1,Math.min(60,+($('inPulse'+i)?$('inPulse'+i).value:1)||1)),invertState:($('inInv'+i)?$('inInv'+i).checked:false),name:($('inName'+i)?$('inName'+i).value.trim():''),showOnHome:($('inHome'+i)?$('inHome'+i).checked:false),alertOnOpen:($('inAlert'+i)?$('inAlert'+i).checked:false)};
+  if(target==='channel')settings.channel=+$('inCh'+i).value; else settings.groupId=$('inGrp'+i).value;
+  try{const r=await api('/api/input-config','POST',{input:i,settings});CFG.inputs=CFG.inputs||{};CFG.inputs[i]=(r&&r.settings)||settings;renderSensors();toast('כניסה '+i+' נשמרה');}
+  catch(e){toast('שגיאה בשמירה');}
+}
+async function testInput(i){
+  try{const r=await api('/api/test-input','POST',{input:i});toast((r&&r.ok)?'הפעולה בוצעה':'אין פעולה מוגדרת');setTimeout(refreshStatus,400);}
+  catch(e){toast('שגיאה');}
+}
+
+/* ================= השינוי הבא לכל ערוץ ================= */
+async function loadNext(){
+  try{ NEXT = await api('/api/next-list?n=3') || {}; }catch(e){ NEXT={}; }
+  renderChannels();
+}
+
+/* ================= זמני שבת ================= */
+async function loadZmanim(){
+  try{
+    const z=await api('/api/zmanim');
+    if(!z||(!z.candle&&!z.havdalah)) return;
+    $('zmanimCard').innerHTML=`<div class="zt">זמני השבת הקרובה</div>
+      <div class="zmanim-grid">
+        <div class="zm"><span class="l">הדלקת נרות</span><span class="v">${z.candle||'—'}</span></div>
+        <div class="zm"><span class="l">צאת שבת</span><span class="v">${z.havdalah||'—'}</span></div>
+        <div class="zm"><span class="l">שקיעה</span><span class="v">${z.sunset||'—'}</span></div>
+        <div class="zm"><span class="l">צאת הכוכבים</span><span class="v">${z.tzeit||'—'}</span></div>
+      </div>`;
+    $('zmanimCard').style.display='block';
+  }catch(e){}
+}
+
+/* ================= ראשי — שליטה ידנית ================= */
+function renderChannels(){
+  let h='';
+  for(const c of channelList()){
+    if(chCfg(c).hidden) continue;
+    const nm=chName(c);
+    const on = (c in LIVE) ? !!LIVE[c] : false;
+    const pulse = chCfg(c).mode==='pulse';
+    h+=`<div class="ch-tile ${on?'on':''}" onclick="toggleChannel(${c})">
+      <button class="ct-gear" onclick="event.stopPropagation();openChannelSettings(${c})" title="הגדרות ערוץ">⚙</button>
+      ${pulse?'<span class="ct-pulse">פולס</span>':''}
+      <div class="ct-num">ערוץ ${c}</div>
+      <div class="ct-name">${nm||('ערוץ '+c)}</div>
+      <div class="ct-state">${pulse?'הפעל':(on?'דלוק':'כבוי')}</div>
+      ${(!pulse&&Array.isArray(NEXT[c])&&NEXT[c].length)?`<div class="ct-next"><div class="ct-next-ttl">הפעולות הבאות:</div>${NEXT[c].map(x=>`<div class="ct-next-row"><span class="nn-badge ${x.action==='on'?'nn-on':'nn-off'}">${x.action==='on'?'הדלקה':'כיבוי'}</span><span class="nn-time">${x.time}</span></div>`).join('')}</div>`:''}
+    </div>`;
+  }
+  $('channels').innerHTML=h?`<div class="ch-grid">${h}</div>`:'<div class="empty">אין ערוצים להצגה</div>';
+}
+async function toggleChannel(c){
+  const pulse = chCfg(c).mode==='pulse';
+  const action = pulse ? 'on' : (((c in LIVE) && LIVE[c]) ? 'off' : 'on');
+  if(!pulse){ LIVE[c]=(action==='on'); renderChannels(); }  // עדכון מיידי
+  await manual(c, action);
+}
+async function allChannels(action){
+  const chans=channelList().filter(c=>!chCfg(c).hidden);
+  if(!chans.length)return;
+  if(!confirm(action==='on'?'להדליק את כל הערוצים?':'לכבות את כל הערוצים?'))return;
+  try{
+    await Promise.all(chans.map(c=>api('/api/manual','POST',{channel:c,action})));
+    toast(action==='on'?'הכל הודלק':'הכל כובה');
+    setTimeout(refreshStatus,500);
+  }catch(e){toast('שגיאה');}
+}
+async function manual(channel,action){
+  try{const r=await api('/api/manual','POST',{channel,action}); toast(action==='on'?'הודלק':'כובה'); setTimeout(refreshStatus,400);}
+  catch(e){toast('שגיאה');}
+}
+async function refreshStatus(){
+  const box=$('connBox'),txt=$('connText'),ip=(CFG.relay&&CFG.relay.ip)||'';
+  if(box)box.className='conn-box'; if(txt)txt.textContent='בודק חיבור לבקר…';
+  try{
+    const r=await api('/api/status');
+    const dc=(r&&r.disconnectsToday)||0;
+    const dcTxt = dc>0 ? ` · ${dc} ניתוקים היום` : '';
+    const vb=$('verBadge'); if(vb){ const sbv=(r&&r.serverBuild)?(' · שרת '+r.serverBuild):''; vb.textContent='ממשק '+UI_BUILD+sbv; }
+    if(r&&r.online){
+      if(box)box.className='conn-box online';
+      if(txt)txt.textContent='מחובר לבקר'+(ip?(' · '+ip):'')+dcTxt;
+      LIVE=r.channels||r.live||{}; LIVE_INPUTS=r.inputs||{}; renderSensors();
+    }else{
+      if(box)box.className='conn-box offline';
+      if(txt)txt.textContent='אין קשר עם הבקר'+(ip?(' · '+ip):'')+dcTxt;
+      LIVE={}; LIVE_INPUTS={}; renderSensors();
+    }
+    renderChannels();
+  }catch(e){
+    if(box)box.className='conn-box offline';
+    if(txt)txt.textContent='שגיאת חיבור לשרת';
+  }
+}
+function checkConnection(){ return refreshStatus(); }
+
+/* ================= לוח זמנים לחודש ================= */
+async function loadMonthZmanim(){
+  const box=$('monthZmanim'); if(!box) return;
+  box.innerHTML='<div class="empty">טוען…</div>';
+  try{
+    const list=await api('/api/zmanim-month');
+    if(!list||!list.length){box.innerHTML='<div class="empty">אין נתונים</div>';return;}
+    const rows=list.map(e=>`<tr>
+      <td class="mz-date">${e.day} ${e.date}</td>
+      <td class="${e.type==='candle'?'mz-cand':'mz-havd'}">${e.label}</td>
+      <td class="${e.type==='candle'?'mz-cand':'mz-havd'}">${e.time}</td>
+      <td class="mz-hol">${e.holiday||''}</td>
+    </tr>`).join('');
+    box.innerHTML=`<table class="mz-table"><thead><tr><th>יום</th><th>אירוע</th><th>שעה</th><th>חג</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }catch(e){ box.innerHTML='<div class="empty">שגיאה בטעינה</div>'; }
+}
+
+/* ================= התראות טלגרם ================= */
+async function saveTelegram(){
+  CFG.telegram={ enabled:$('tgEnabled').checked, botToken:$('tgToken').value.trim(), chatId:$('tgChat').value.trim() };
+  try{ CFG=await api('/api/config','POST',CFG); toast('הגדרות טלגרם נשמרו'); }
+  catch(e){ toast('שגיאה בשמירה'); }
+}
+async function testTelegram(){
+  await saveTelegram();
+  try{ const r=await api('/api/telegram-test','POST',{}); toast(r&&r.ok?'נשלחה הודעת בדיקה ✓':'נכשל — בדוק Token/Chat ID'); }
+  catch(e){ toast('שגיאה'); }
+}
+async function saveEmail(){
+  CFG.email={ enabled:$('emEnabled').checked, user:$('emUser').value.trim(), pass:$('emPass').value.trim(), to:$('emTo').value.trim(), host:($('emHost').value.trim()||'smtp.gmail.com'), port:(+$('emPort').value||465) };
+  try{ CFG=await api('/api/config','POST',CFG); toast('הגדרות מייל נשמרו'); }
+  catch(e){ toast('שגיאה בשמירה'); }
+}
+async function testEmail(){
+  await saveEmail();
+  try{ const r=await api('/api/email-test','POST',{}); toast(r&&r.ok?'נשלח מייל בדיקה ✓':'נכשל — בדוק פרטי המייל'); }
+  catch(e){ toast('שגיאה'); }
+}
+
+/* ================= עדכון מערכת ================= */
+async function doUpdate(target, inputId){
+  const f=$(inputId).files[0];
+  if(!f){toast('בחר קובץ תחילה');return;}
+  const content=await f.text();
+  if(target==='server' && !/createServer|listen\(/.test(content)){
+    if(!confirm('הקובץ לא נראה כמו server.mjs תקין. להמשיך בכל זאת?'))return;
+  }
+  const who = (API_BASE==='') ? 'הבקר המקומי' : 'הבקר שנבחר';
+  if(!confirm(`לעדכן את ${target==='server'?'השרת':'הממשק'} של ${who}?`))return;
+  try{
+    const r=await api('/api/update','POST',{target,content});
+    if(r&&r.ok){
+      if(target==='index'){ toast('הממשק עודכן — מרענן…'); setTimeout(()=>location.reload(),1200); }
+      else { toast('השרת מתעדכן ומופעל מחדש… (המתן ~8 שניות)'); setTimeout(()=>location.reload(),8000); }
+    } else toast((r&&r.msg)||'שגיאה בעדכון');
+  }catch(e){
+    if(target==='server'){ toast('השרת מופעל מחדש… רענן בעוד כמה שניות'); setTimeout(()=>location.reload(),8000); }
+    else toast('שגיאה בעדכון');
+  }
+}
+
+/* ============ עדכון כל הבקרים בבת אחת (מהאתר הראשי) ============ */
+function deployTargets(){
+  // הבקר המקומי + כל הבקרים המרוחקים
+  const list=[{id:'__local',name:'בקר זה (מקומי)',base:''}];
+  if(HUB && HUB_CTRLS.length){
+    HUB_CTRLS.forEach(c=>list.push({id:c.id,name:c.name,base:'/api/site/'+c.id}));
+  }
+  return list;
+}
+function renderDeployAll(){
+  const box=$('deployAllBox'), sep=$('deployAllSep'); if(!box) return;
+  const targets=deployTargets();
+  // מציג רק כשיש בקרים נוספים מעבר למקומי
+  if(targets.length<=1){ box.innerHTML=''; if(sep) sep.style.display='none'; return; }
+  if(sep) sep.style.display='';
+  box.innerHTML=`
+    <h3 style="margin-bottom:6px">עדכון כל הבקרים בבת אחת</h3>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:12px">העלה קובץ אחד וישלח אוטומטית לכל ${targets.length} הבקרים ברשימה (כולל הבקר המקומי). שימושי כשיש כמה אתרים.</div>
+    <div class="set-field">
+      <label>בחר סוג עדכון</label>
+      <select id="depType" style="width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px">
+        <option value="index">ממשק (index.html)</option>
+        <option value="server">שרת (server.mjs)</option>
+      </select>
+    </div>
+    <div class="set-field">
+      <label>בחר קובץ</label>
+      <input type="file" id="depFile" accept=".html,.htm,.mjs,.js" style="width:100%">
+    </div>
+    <button class="set-save" onclick="deployToAll()">שלח לכל הבקרים</button>
+    <div id="depStatus" style="margin-top:14px"></div>`;
+}
+async function deployToAll(){
+  const target=$('depType').value;
+  const f=$('depFile').files[0];
+  if(!f){toast('בחר קובץ תחילה');return;}
+  const content=await f.text();
+  if(target==='server' && !/createServer|listen\(/.test(content)){
+    if(!confirm('הקובץ לא נראה כמו server.mjs תקין. להמשיך בכל זאת?'))return;
+  }
+  const targets=deployTargets();
+  if(!confirm(`לשלוח עדכון ${target==='server'?'שרת':'ממשק'} לכל ${targets.length} הבקרים?`))return;
+  const stBox=$('depStatus');
+  stBox.innerHTML=targets.map(t=>
+    `<div class="deploy-row" id="dp_${t.id}"><span class="dp-nm">${t.name}</span><span class="dp-st">ממתין…</span></div>`).join('');
+  // שולח לכל הבקרים במקביל
+  await Promise.all(targets.map(async t=>{
+    const row=$('dp_'+t.id), st=row?row.querySelector('.dp-st'):null;
+    try{
+      const r=await fetch(t.base+'/api/update',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target,content})});
+      // עדכון שרת מפיל את החיבור — נחשב כהצלחה גם אם אין תשובה
+      if(r.ok || target==='server'){ if(row)row.classList.add('ok'); if(st)st.textContent=target==='server'?'נשלח — מופעל מחדש':'עודכן ✓'; }
+      else { if(row)row.classList.add('err'); if(st)st.textContent='שגיאה'; }
+    }catch(e){
+      // עדכון שרת מנתק את החיבור — זו התנהגות צפויה
+      if(target==='server'){ if(row)row.classList.add('ok'); if(st)st.textContent='נשלח — מופעל מחדש'; }
+      else { if(row)row.classList.add('err'); if(st)st.textContent='אין קשר'; }
+    }
+  }));
+  toast('העדכון נשלח לכל הבקרים');
+  if(stBox) stBox.innerHTML += `<div style="margin-top:10px;font-size:13px;color:var(--muted)">הגרסה הנוכחית: <b>${target==='server'?('שרת '+UI_BUILD):('ממשק '+UI_BUILD)}</b>. פתח <b>"כל הבקרים ביחד"</b> אחרי כ-10 שניות — כל בקר שעודכן יציג את המספר הזה; בקר שמציג מספר ישן לא עודכן.</div>`;
+  if(target==='index') setTimeout(()=>location.reload(),4000);
+}
+
+/* ================= כל הבקרים ביחד ================= */
+let OV_CFG={}, OV_LIVE={}, OV_ARRANGE=false, _ovPoll=null, _ovDragEl=null;
+let OV_FLAT = true;   // לוח אחיד שטוח (כל הבקרים ברצף) במקום חלוקה לפי בקר
+try{ const sv=localStorage.getItem('tzl:ov:flat'); if(sv!=null) OV_FLAT=(sv==='1'); }catch(e){}
+const OV_CHIP_COLORS=['#2563eb','#059669','#d97706','#7c3aed','#db2777','#0891b2','#ca8a04','#dc2626','#4f46e5','#0d9488'];
+function ovChipColor(id){ let h=0; const s=String(id); for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0; return OV_CHIP_COLORS[h%OV_CHIP_COLORS.length]; }
+
+function ovTargets(){
+  return [{id:'__local',name:'בקר זה (מקומי)',base:''}]
+    .concat(HUB_CTRLS.map(c=>({id:c.id,name:c.name,base:'/api/site/'+c.id})));
+}
+/* ----- שמירת סדר תצוגה מותאם אישית (לפי דפדפן) ----- */
+function ovOrderKey(cid,kind){return 'tzl:ov:'+cid+':'+kind;}
+function ovGetOrder(cid,kind,keys){
+  let saved=[]; try{saved=JSON.parse(localStorage.getItem(ovOrderKey(cid,kind))||'[]');}catch(e){}
+  const inKeys=k=>keys.indexOf(k)>=0;
+  const ordered=saved.filter(inKeys);
+  keys.forEach(k=>{ if(ordered.indexOf(k)<0) ordered.push(k); });
+  return ordered;
+}
+function ovSaveOrder(cid,kind,keys){ try{localStorage.setItem(ovOrderKey(cid,kind),JSON.stringify(keys));}catch(e){} }
+
+async function loadOverview(){
+  const box=$('overviewList'); if(!box) return;
+  const fb=$('ovFlatBtn'); if(fb) fb.textContent=OV_FLAT?'▦ לפי בקר':'▦ לוח אחיד';
+  ovUpdateHint();
+  const targets=ovTargets();
+  if(!Object.keys(OV_CFG).length) box.innerHTML='<div class="empty">טוען את כל הבקרים…</div>';
+  // טוען הגדרות (שמות ערוצים/חיישנים) פעם אחת, וסטטוס חי בכל רענון
+  await Promise.all(targets.map(async t=>{
+    if(!OV_CFG[t.id]){ try{ const r=await fetch(t.base+'/api/config'); OV_CFG[t.id]= r.ok? await r.json():{}; }catch(e){ OV_CFG[t.id]={}; } }
+  }));
+  await ovFetchStatus(targets);
+  renderOverview();
+}
+async function ovFetchStatus(targets){
+  targets=targets||ovTargets();
+  await Promise.all(targets.map(async t=>{
+    try{ const r=await fetch(t.base+'/api/status'); const j=r.ok?await r.json():null;
+      OV_LIVE[t.id]= j? {online:!!j.online, channels:j.channels||{}, inputs:j.inputs||{}, serverBuild:j.serverBuild, uiBuild:j.uiBuild} : {online:false,channels:{},inputs:{}};
+    }catch(e){ OV_LIVE[t.id]={online:false,channels:{},inputs:{}}; }
+  }));
+}
+async function ovRefreshStatus(){ if(OV_ARRANGE) return; await ovFetchStatus(); renderOverview(); }
+
+function renderOverview(){ if(OV_FLAT) return renderOverviewFlat(); return renderOverviewGrouped(); }
+
+// --- לוח אחיד שטוח: כל הערוצים והחיישנים מכל הבקרים ברצף אחד ---
+function renderOverviewFlat(){
+  const box=$('overviewList'); if(!box) return;
+  const targets=ovTargets();
+  const ids=ovGetOrder('__root','ctrls',targets.map(t=>t.id));
+  const tById={}; targets.forEach(t=>tById[t.id]=t);
+  // אוספים חיישנים וערוצים מכל הבקרים
+  let sensors=[], channels=[];
+  ids.forEach(id=>{
+    const t=tById[id]; if(!t) return;
+    const cfg=OV_CFG[id]||{}; const live=OV_LIVE[id]||{online:false,channels:{},inputs:{}};
+    const n=(cfg.channelCount||4), chans=cfg.channels||{}, ins=cfg.inputs||{};
+    for(let i=1;i<=n;i++){ if(ins[i]&&ins[i].showOnHome) sensors.push({key:id+'::'+i, id, t, i, c:ins[i], val:live.inputs?live.inputs[i]:undefined, online:live.online}); }
+    for(let c=1;c<=n;c++){ if(chans[c]&&chans[c].hidden) continue; channels.push({key:id+'::'+c, id, t, c, cf:chans[c]||{}, on:live.channels&&(c in live.channels)?!!live.channels[c]:false, online:live.online}); }
+  });
+  // סדר מותאם אישית (גלובלי ללוח השטוח)
+  const sOrder=ovGetOrder('__flat','sensors',sensors.map(x=>x.key)); sensors.sort((a,b)=>sOrder.indexOf(a.key)-sOrder.indexOf(b.key));
+  const cOrder=ovGetOrder('__flat','channels',channels.map(x=>x.key)); channels.sort((a,b)=>cOrder.indexOf(a.key)-cOrder.indexOf(b.key));
+
+  const chip=(t)=>`<span class="ov-chip" style="background:${ovChipColor(t.id)}">${esc(t.name)}</span>`;
+  let sHtml='';
+  sensors.forEach(s=>{
+    let cls='unknown',txt='—';
+    if(s.online && s.val!==undefined){ const closed=s.c.invertState?(s.val===true):(s.val===false); cls=closed?'closed':'open'; txt=closed?'🔒 סגור':'🚪 פתוח'; }
+    else if(!s.online){ txt='אין קשר'; }
+    const al=(cls==='open'&&s.c.alertOnOpen)?' alert':'';
+    sHtml+=`<div class="ov-sensor ${cls}${al}" data-sort="${s.key}">`+
+      `<span class="ov-grip">⠿</span>`+chip(s.t)+
+      `<div class="ovs-name">${esc(s.c.name||('כניסה '+s.i))}</div><div class="ovs-state">${txt}</div>`+
+      `<span class="ov-mv"><button onclick="event.stopPropagation();ovMove(this,-1)">‹</button><button onclick="event.stopPropagation();ovMove(this,1)">›</button></span></div>`;
+  });
+  let cHtml='';
+  channels.forEach(ch=>{
+    const pulse=ch.cf.mode==='pulse';
+    const st=!ch.online?'אין קשר':(pulse?'הפעל':(ch.on?'דלוק':'כבוי'));
+    cHtml+=`<div class="ov-tile ${ch.on&&ch.online?'on':''} ${!ch.online?'off-ctrl':''}" data-sort="${ch.key}" data-ctrl="${ch.id}" data-ch="${ch.c}" draggable="false" onclick="ovTap('${ch.t.base}','${ch.id}',${ch.c},${ch.on?1:0})">`+
+      `<span class="ov-grip">⠿</span>`+(pulse?'<span class="ovt-pulse">פולס</span>':'')+chip(ch.t)+
+      `<div class="ovt-name">${esc(ch.cf.name||('ערוץ '+ch.c))}</div><div class="ovt-state">${st}</div>`+
+      `<span class="ov-mv"><button onclick="event.stopPropagation();ovMove(this,-1)">‹</button><button onclick="event.stopPropagation();ovMove(this,1)">›</button></span></div>`;
+  });
+  let html='';
+  if(sHtml) html+=`<div class="ov-flat-head">חיישנים (${sensors.length})</div><div class="ov-sensors ov-flat" data-ctrl="__flat" data-kind="sensors">${sHtml}</div>`;
+  html+=`<div class="ov-flat-head">ערוצים (${channels.length})</div><div class="ov-tiles ov-flat" data-ctrl="__flat" data-kind="channels">${cHtml||'<div class="empty">אין ערוצים</div>'}</div>`;
+  box.innerHTML=html;
+  box.classList.toggle('arrange',OV_ARRANGE);
+  if(OV_ARRANGE) ovWireDrag();
+}
+
+function renderOverviewGrouped(){
+  const box=$('overviewList'); if(!box) return;
+  const cc=t=>((OV_CFG[t.id]&&OV_CFG[t.id].channelCount)||4);
+  const targets=ovTargets();
+  const ids=ovGetOrder('__root','ctrls',targets.map(t=>t.id));
+  const tById={}; targets.forEach(t=>tById[t.id]=t);
+  let html='';
+  ids.forEach(id=>{
+    const t=tById[id]; if(!t) return;
+    const cfg=OV_CFG[id]||{}; const live=OV_LIVE[id]||{online:false,channels:{},inputs:{}};
+    const n=(cfg.channelCount||4);
+    const chans=cfg.channels||{}; const ins=cfg.inputs||{};
+    // --- חיישנים ---
+    let sensorKeys=[]; for(let i=1;i<=n;i++){ if(ins[i]&&ins[i].showOnHome) sensorKeys.push(String(i)); }
+    sensorKeys=ovGetOrder(id,'sensors',sensorKeys);
+    let sensorsHtml='';
+    sensorKeys.forEach(i=>{
+      const c=ins[i]||{}; const val=live.inputs?live.inputs[i]:undefined;
+      let cls='unknown',txt='—';
+      if(val!==undefined){ const closed=c.invertState?(val===true):(val===false); cls=closed?'closed':'open'; txt=closed?'🔒 סגור':'🚪 פתוח'; }
+      const al=(cls==='open'&&c.alertOnOpen)?' alert':'';
+      sensorsHtml+=`<div class="ov-sensor ${cls}${al}" data-sort="${i}">`+
+        `<span class="ov-grip" title="גרור לסידור">⠿</span>`+
+        `<div class="ovs-name">${esc(c.name||('כניסה '+i))}</div><div class="ovs-state">${txt}</div>`+
+        `<span class="ov-mv"><button onclick="event.stopPropagation();ovMove(this,-1)" title="הזז">‹</button><button onclick="event.stopPropagation();ovMove(this,1)" title="הזז">›</button></span>`+
+        `</div>`;
+    });
+    // --- ערוצים ---
+    let chKeys=[]; for(let c=1;c<=n;c++){ if(!(chans[c]&&chans[c].hidden)) chKeys.push(String(c)); }
+    chKeys=ovGetOrder(id,'channels',chKeys);
+    let tilesHtml='';
+    chKeys.forEach(c=>{
+      const cf=chans[c]||{}; const pulse=cf.mode==='pulse';
+      const on=live.channels&&(c in live.channels)?!!live.channels[c]:false;
+      const st=pulse?'הפעל':(on?'דלוק':'כבוי');
+      tilesHtml+=`<div class="ov-tile ${on?'on':''}" data-sort="${c}" draggable="false" onclick="ovTap('${t.base}','${id}',${c},${on?1:0})">`+
+        `<span class="ov-grip" title="גרור לסידור">⠿</span>`+
+        (pulse?'<span class="ovt-pulse">פולס</span>':'')+
+        `<div class="ovt-num">ערוץ ${c}</div><div class="ovt-name">${esc(cf.name||('ערוץ '+c))}</div><div class="ovt-state">${st}</div>`+
+        `<span class="ov-mv"><button onclick="event.stopPropagation();ovMove(this,-1)" title="הזז">‹</button><button onclick="event.stopPropagation();ovMove(this,1)" title="הזז">›</button></span>`+
+        `</div>`;
+    });
+    const onCount=Object.values(live.channels||{}).filter(Boolean).length;
+    const sub=live.online?`${onCount} דלוקים מתוך ${n}`:'אין קשר';
+    // --- מספרי גרסה + סימון אם הבקר לא עודכן לאחרונה ---
+    const refServer=(OV_LIVE['__local']&&OV_LIVE['__local'].serverBuild)||'';
+    const sb=live.serverBuild||'?', ub=live.uiBuild||'?';
+    const sOld=refServer&&sb!=='?'&&sb!==refServer, uOld=ub!=='?'&&ub!==UI_BUILD;
+    const verLine = live.online
+      ? `<div class="ov-ver-line">גרסה — שרת <b class="${sOld?'vbad':'vok'}">${esc(sb)}</b> · ממשק <b class="${uOld?'vbad':'vok'}">${esc(ub)}</b>${(sOld||uOld)?' · <span class="vbad">⚠ לא עודכן לגרסה האחרונה</span>':''}</div>`
+      : '';
+    html+=`<section class="ov-sec ${live.online?'online':'offline'}" data-sort="${id}">`+
+      `<div class="ov-sec-head">`+
+        `<span class="ov-grip ov-grip-sec" title="גרור לסידור">⠿</span>`+
+        `<span class="ov-dot"></span>`+
+        `<span class="ov-sec-name" onclick="gotoController('${id}')" title="פתח בקר זה לבדו">${esc(t.name)}</span>`+
+        `<span class="ov-sec-sub">${sub}</span>`+
+        `<span class="ov-mv ov-mv-sec"><button onclick="event.stopPropagation();ovMoveSec(this,-1)" title="הזז">‹</button><button onclick="event.stopPropagation();ovMoveSec(this,1)" title="הזז">›</button></span>`+
+      `</div>`+
+      verLine+
+      (sensorsHtml?`<div class="ov-sensors" data-ctrl="${id}" data-kind="sensors">${sensorsHtml}</div>`:'')+
+      `<div class="ov-tiles" data-ctrl="${id}" data-kind="channels">${tilesHtml||'<div class="empty">אין ערוצים</div>'}</div>`+
+      `</section>`;
+  });
+  box.innerHTML=html||'<div class="empty">לא הוגדרו בקרים</div>';
+  box.classList.toggle('arrange',OV_ARRANGE);
+  if(OV_ARRANGE) ovWireDrag();
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+
+async function ovTap(base,id,ch,on){
+  if(OV_ARRANGE) return;                       // במצב סידור לא מפעילים
+  const cfg=OV_CFG[id]||{}; const cf=(cfg.channels&&cfg.channels[ch])||{};
+  const pulse=cf.mode==='pulse';
+  const action=pulse?'on':(on?'off':'on');
+  if(!pulse && OV_LIVE[id]&&OV_LIVE[id].channels){ OV_LIVE[id].channels[ch]=(action==='on'); renderOverview(); } // עדכון מיידי
+  try{ await fetch(base+'/api/manual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:ch,action})}); }catch(e){}
+  setTimeout(ovRefreshStatus,600);
+}
+
+/* ----- מצב תצוגה: מאוחד (שטוח) / לפי בקר ----- */
+function ovUpdateHint(){
+  const h=$('ovHint'); if(!h) return;
+  if(OV_ARRANGE){ h.textContent='מצב סידור: גרור אריח (או ‹ ›) כדי לסדר. הסידור נשמר במכשיר הזה.'; return; }
+  h.textContent = OV_FLAT
+    ? 'לוח אחיד — כל הערוצים והחיישנים מכל הבקרים ברצף אחד. הצבע/התג מציין לאיזה בקר כל אריח שייך. לחיצה מפעילה את הערוץ.'
+    : 'תצוגה לפי בקר. לחיצה על שם בקר תפתח אותו לבדו. (ההגדרות והחיבורים — בתפריט "הגדרות").';
+}
+function ovToggleFlat(){
+  OV_FLAT=!OV_FLAT; try{ localStorage.setItem('tzl:ov:flat', OV_FLAT?'1':'0'); }catch(e){}
+  const b=$('ovFlatBtn'); if(b) b.textContent = OV_FLAT ? '▦ לפי בקר' : '▦ לוח אחיד';
+  ovUpdateHint(); renderOverview();
+}
+function ovToggleArrange(){
+  OV_ARRANGE=!OV_ARRANGE;
+  const b=$('ovArrangeBtn'); if(b){ b.classList.toggle('on',OV_ARRANGE); b.textContent=OV_ARRANGE?'✓ סיום סידור':'✥ סדר תצוגה'; }
+  ovUpdateHint();
+  renderOverview();
+}
+/* הזזה בכפתורים (עובד גם במגע) */
+function ovMove(btn,dir){
+  const el=btn.closest('[data-sort]'); const c=el.parentElement;
+  if(dir<0){ if(el.previousElementSibling) c.insertBefore(el,el.previousElementSibling); }
+  else { if(el.nextElementSibling) c.insertBefore(el.nextElementSibling,el); }
+  ovPersist(c);
+}
+function ovMoveSec(btn,dir){
+  const sec=btn.closest('.ov-sec'); const c=sec.parentElement;
+  if(dir<0){ if(sec.previousElementSibling) c.insertBefore(sec,sec.previousElementSibling); }
+  else { if(sec.nextElementSibling) c.insertBefore(sec.nextElementSibling,sec); }
+  ovSaveOrder('__root','ctrls',[...c.children].map(s=>s.dataset.sort));
+}
+function ovPersist(container){
+  const cid=container.dataset.ctrl, kind=container.dataset.kind;
+  if(!cid||!kind) return;
+  ovSaveOrder(cid,kind,[...container.children].filter(x=>x.dataset.sort!=null).map(x=>x.dataset.sort));
+}
+/* גרירה (עכבר) */
+function ovWireDrag(){
+  const box=$('overviewList');
+  box.querySelectorAll('.ov-tile,.ov-sensor').forEach(el=>{
+    el.setAttribute('draggable','true');
+    el.ondragstart=e=>{_ovDragEl=el; el.classList.add('dragging'); try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');}catch(_){} };
+    el.ondragend=e=>{ el.classList.remove('dragging'); if(el.parentElement) ovPersist(el.parentElement); _ovDragEl=null; };
+    el.ondragover=e=>{ e.preventDefault(); const d=_ovDragEl; if(!d||d===el||d.parentElement!==el.parentElement) return;
+      const r=el.getBoundingClientRect(); let before;
+      if(e.clientY<r.top) before=true; else if(e.clientY>r.bottom) before=false; else before=(e.clientX>(r.left+r.width/2)); // RTL: ימין = קודם
+      el.parentElement.insertBefore(d, before?el:el.nextSibling);
+    };
+  });
+  box.querySelectorAll('.ov-sec').forEach(sec=>{
+    const grip=sec.querySelector('.ov-grip-sec'); if(!grip) return;
+    sec.setAttribute('draggable','true');
+    sec.ondragstart=e=>{ if(e.target!==grip && !grip.contains(e.target)){ e.preventDefault(); return; } _ovDragEl=sec; sec.classList.add('dragging'); try{e.dataTransfer.effectAllowed='move';}catch(_){} };
+    sec.ondragend=e=>{ sec.classList.remove('dragging'); const c=sec.parentElement; if(c) ovSaveOrder('__root','ctrls',[...c.children].map(s=>s.dataset.sort)); _ovDragEl=null; };
+    sec.ondragover=e=>{ const d=_ovDragEl; if(!d||!d.classList.contains('ov-sec')||d===sec) return; e.preventDefault(); const r=sec.getBoundingClientRect(); const before=e.clientY<(r.top+r.height/2); sec.parentElement.insertBefore(d, before?sec:sec.nextSibling); };
+  });
+}
+/* ----- בדיקת חיבור / חסימה לכל הבקרים ----- */
+async function ovRunDiag(){
+  const box=$('ovDiagBox'); if(!box) return;
+  box.style.display='block';
+  box.innerHTML='<div class="empty">בודק חיבור לכל הבקרים… (עד כמה שניות)</div>';
+  let list;
+  try{ const r=await fetch('/api/hub/diag'); if(!r.ok) throw 0; list=await r.json(); }
+  catch(e){ box.innerHTML='<div class="diag-row err"><div class="diag-vd">❌ הבדיקה לא זמינה — צריך להעלות את <b>server.mjs</b> המעודכן לבקר הראשי (הגדרות ← עדכון ← שרת). זה גם מתקן את החיבור לבקרים.</div></div>'; return; }
+  if(!list.length){ box.innerHTML='<div class="empty">אין בקרים מרוחקים מוגדרים</div>'; return; }
+  box.innerHTML='<div class="diag-title">תוצאות בדיקת חיבור:</div>'+list.map(d=>{
+    const v=d.verdict||''; const cls=v.indexOf('✅')===0?'ok':(v.indexOf('🟡')===0?'warn':'err');
+    const extra = d.reach&&d.reach.ok ? `HTTP ${d.reach.httpStatus}${d.reach.ms!=null?' · '+d.reach.ms+'ms':''}` : esc((d.reach&&d.reach.error)||'');
+    return `<div class="diag-row ${cls}">`+
+      `<div class="diag-nm">${esc(d.name)} <span class="diag-url">${esc(d.url)}</span></div>`+
+      `<div class="diag-vd">${esc(v)}</div>`+
+      `<div class="diag-dt">${extra}</div></div>`;
+  }).join('');
+}
+function startOverviewPoll(){ stopOverviewPoll(); _ovPoll=setInterval(()=>{ if(!OV_ARRANGE) ovRefreshStatus(); },12000); }
+function stopOverviewPoll(){ if(_ovPoll){ clearInterval(_ovPoll); _ovPoll=null; } }
+
+function gotoController(id){
+  if(OV_ARRANGE) return;
+  API_BASE = (id==='__local') ? '' : ('/api/site/'+id);
+  const sel=$('ctrlSelect'); if(sel) sel.value=id;
+  loadAll(); showView('main');
+}
+
+/* ================= היסטוריה ================= */
+let HIST_ALL=[];
+async function loadHistory(){
+  const box=$('historyList'); if(!box) return;
+  box.innerHTML='<div class="empty">טוען…</div>';
+  try{
+    HIST_ALL=await api('/api/history')||[];
+    renderHistory();
+  }catch(e){box.innerHTML='<div class="empty">שגיאה בטעינת היומן</div>';}
+}
+function renderHistory(){
+  const box=$('historyList'); if(!box) return;
+  const f=($('histFilter')&&$('histFilter').value)||'all';
+  const match=e=>{
+    if(f==='all') return true;
+    if(f==='sensor') return e.type==='sensor';
+    if(f==='door')   return e.type==='door';
+    if(f==='conn')   return e.type==='conn';
+    if(f==='actions')return e.type==='manual' || /מתוזמן|הפעלה|לחצן|קבוצה|בוצע/.test(e.msg||'');
+    return true;
+  };
+  const list=(HIST_ALL||[]).filter(match);
+  if(!list.length){ box.innerHTML='<div class="empty">אין רשומות להצגה</div>'; return; }
+  box.innerHTML=list.map(e=>{
+    const t=e.type||'info';
+    const conn=t==='conn';
+    const off=conn && /נותק|אין קשר/.test(e.msg);
+    const on2=conn && /מחובר|חזר/.test(e.msg);
+    return `<div class="h-row h-${t} ${conn?'conn':''} ${off?'off':''} ${on2?'on2':''}">
+      <span class="ht">${e.time||e.t||''}</span><span class="hm">${esc(e.msg)}</span></div>`;
+  }).join('');
+}
+async function clearHistory(){
+  if(!confirm('לנקות את כל היומן?'))return;
+  try{await api('/api/history','DELETE');loadHistory();toast('היומן נוקה');}catch(e){toast('שגיאה');}
+}
+
+/* ================= בקרת סגירת שער ================= */
+function renderGuards(){
+  const box=$('guardList'); if(!box) return;
+  const list=(CFG.doorGuards||[]);
+  box.innerHTML = list.length ? list.map((g,i)=>
+    `<div class="g-row ${editingGuardId===g.id?'editing':''}"><span class="g-nm">${g.name||'שער'}</span>
+       <span class="g-info">ב${(g.triggerOn||'on')==='off'?'כיבוי':'הפעלה'} ערוץ ${g.channel} · ${g.mode==='open'?'אמור להיפתח':'אמור להיסגר'} · מגנט I${g.input} · בדיקה אחרי ${g.waitSeconds||10} שנ' · ${g.attempts||3} ניסיונות · ${g.retryPulse?('פולס '+(g.pulseSeconds||1)+' שנ\''):'שליחה חוזרת'}</span>
+       <button class="cm-btn cm-edit" onclick="editGuard(${i})">ערוך</button>
+       <button class="cl-del" onclick="removeGuard(${i})">מחק</button></div>`).join('')
+    : '<div style="color:var(--muted);font-size:13px">לא הוגדרה בקרת שער.</div>';
+  // fill selects
+  const chSel=$('gChannel'), inSel=$('gInput');
+  if(chSel) chSel.innerHTML=channelList().map(c=>`<option value="${c}">${c} ${chName(c)||''}</option>`).join('');
+  if(inSel) inSel.innerHTML=channelList().map(c=>`<option value="${c}">I${c}</option>`).join('');
+}
+async function saveGuards(){
+  try{ CFG=await api('/api/config','POST',CFG); renderGuards(); }catch(e){ toast('שגיאה בשמירה'); }
+}
+function toggleGPulse(){
+  const box=$('gPulseBox'); if(box) box.style.display=($('gRetryMode')&&$('gRetryMode').value==='pulse')?'':'none';
+}
+function editGuard(i){
+  const g=(CFG.doorGuards||[])[i]; if(!g) return;
+  editingGuardId=g.id;
+  $('gName').value=g.name||'';
+  if($('gTrigger'))$('gTrigger').value=g.triggerOn||'on';
+  if($('gMode'))$('gMode').value=g.mode||'close';
+  if($('gChannel'))$('gChannel').value=g.channel;
+  if($('gInput'))$('gInput').value=g.input;
+  $('gWait').value=g.waitSeconds||10;
+  $('gAttempts').value=g.attempts||3;
+  if($('gRetryMode'))$('gRetryMode').value=(g.retryPulse!==false)?'pulse':'resend';
+  if($('gPulseSec'))$('gPulseSec').value=g.pulseSeconds||1;
+  toggleGPulse();
+  $('gAddBtn').textContent='עדכן בקרה';
+  $('gCancelBtn').style.display='';
+  renderGuards();
+  $('gName').scrollIntoView({block:'center'});
+}
+function cancelGuardEdit(){
+  editingGuardId=null;
+  $('gName').value='';
+  $('gAddBtn').textContent='הוסף בקרה';
+  $('gCancelBtn').style.display='none';
+  renderGuards();
+}
+function addGuard(){
+  const name=$('gName').value.trim(), channel=+$('gChannel').value, input=+$('gInput').value;
+  const mode=$('gMode')?$('gMode').value:'close';
+  const triggerOn=$('gTrigger')?$('gTrigger').value:'on';
+  const waitSeconds=Math.max(3,+$('gWait').value||60), attempts=Math.max(1,Math.min(6,+$('gAttempts').value||3));
+  const retryPulse=$('gRetryMode')?($('gRetryMode').value==='pulse'):true;
+  const pulseSeconds=Math.max(1,Math.min(10,+($('gPulseSec')?$('gPulseSec').value:1)||1));
+  if(!channel||!input){toast('בחר ערוץ וכניסת מגנט');return;}
+  CFG.doorGuards=CFG.doorGuards||[];
+  if(editingGuardId){
+    const g=CFG.doorGuards.find(x=>x.id===editingGuardId);
+    if(g){ Object.assign(g,{name, triggerOn, mode, channel, input, waitSeconds, attempts, retryPulse, pulseSeconds}); }
+    editingGuardId=null; $('gAddBtn').textContent='הוסף בקרה'; $('gCancelBtn').style.display='none';
+    $('gName').value='';
+    saveGuards(); toast('בקרת השער עודכנה');
+  }else{
+    CFG.doorGuards.push({id:'g'+Date.now().toString(36), name, triggerOn, mode, channel, input, waitSeconds, attempts, retryPulse, pulseSeconds});
+    $('gName').value='';
+    saveGuards(); toast('נוספה בקרת שער');
+  }
+}
+function removeGuard(i){
+  if(!confirm('למחוק בקרת שער זו?'))return;
+  const g=(CFG.doorGuards||[])[i];
+  if(g && g.id===editingGuardId) cancelGuardEdit();
+  CFG.doorGuards.splice(i,1); saveGuards();
+}
+
+/* ================= בקרים נוספים ================= */
+function currentControllerUrl(){ return (location.origin||'').replace(/\/$/,''); }
+function renderControllerSelect(){
+  const sel=$('ctrlSelect'); const list=(CFG.controllers||[]);
+  const here=currentControllerUrl();
+  // ודא שהבקר הנוכחי מופיע ברשימה
+  const opts=[{name:'בקר זה',url:here}];
+  list.forEach(c=>{ if((c.url||'').replace(/\/$/,'')!==here) opts.push(c); });
+  if(opts.length<=1){ sel.style.display='none'; return; }
+  sel.style.display='inline-block';
+  sel.innerHTML=opts.map(c=>`<option value="${c.url}">${c.name}</option>`).join('');
+  sel.value=here;
+}
+function switchController(){
+  if(HUB){
+    const v=$('ctrlSelect').value;
+    if(v==='__all'){ showView('overview'); return; }   // תצוגת כל הבקרים ביחד
+    API_BASE = (v==='__local') ? '' : ('/api/site/'+v);
+    showView('main');                  // חוזרים למסך הראשי של הבקר שנבחר
+    loadAll();                         // טוען מחדש הכל עבור הבקר שנבחר
+    return;
+  }
+  const url=$('ctrlSelect').value.replace(/\/$/,'');
+  if(url && url!==currentControllerUrl()) location.href=url;
+}
+function renderControllerList(){
+  const box=$('ctrlList'); if(!box) return;
+  const list=(CFG.controllers||[]);
+  box.innerHTML = list.length ? list.map((c,i)=>
+    `<div class="cl-row"><span class="cl-nm">${c.name||'בקר'}</span><span class="cl-url">${c.url}</span>
+       <button class="cl-del" onclick="removeController(${i})">מחק</button></div>`).join('')
+    : '<div style="color:var(--muted);font-size:13px">לא הוגדרו בקרים נוספים.</div>';
+}
+async function saveControllers(){
+  try{ CFG=await api('/api/config','POST',CFG); renderControllerList(); renderControllerSelect(); }
+  catch(e){ toast('שגיאה בשמירה'); }
+}
+function addController(){
+  const name=$('ctrlName').value.trim(), url=$('ctrlUrl').value.trim().replace(/\/$/,''), pw=$('ctrlPw').value;
+  if(!name||!url){toast('מלא שם וכתובת');return;}
+  if(!/^https?:\/\//.test(url)){toast('הכתובת חייבת להתחיל ב-http');return;}
+  CFG.controllers=CFG.controllers||[];
+  CFG.controllers.push({id:'site'+Date.now().toString(36), name, url, password:pw||''});
+  $('ctrlName').value=''; $('ctrlUrl').value=''; $('ctrlPw').value='';
+  saveControllers(); toast('נוסף בקר');
+}
+function removeController(i){
+  if(!confirm('למחוק בקר זה מהרשימה?'))return;
+  CFG.controllers.splice(i,1); saveControllers();
+}
+
+/* ================= ניהול ערוצים (כולל מוסתרים) ================= */
+function renderChannelManager(){
+  const box=$('chManager'); if(!box) return;
+  box.innerHTML=channelList().map(c=>{
+    const cfg=(CFG.channels&&CFG.channels[c])||{};
+    const hidden=!!cfg.hidden, pulse=cfg.mode==='pulse';
+    return `<div class="cm-row ${hidden?'hidden':''}">
+      <span class="cm-num">${c}</span>
+      <span class="cm-name">${cfg.name||('ערוץ '+c)}</span>
+      ${pulse?'<span class="cm-tag">פולס</span>':''}
+      ${hidden?'<span class="cm-tag hid">מוסתר</span>':''}
+      <button class="cm-btn ${hidden?'cm-show':'cm-hide'}" onclick="toggleHidden(${c})">${hidden?'הצג':'הסתר'}</button>
+      <button class="cm-btn cm-edit" onclick="openChannelSettings(${c})">הגדרות</button>
+    </div>`;
+  }).join('');
+}
+async function toggleHidden(c){
+  const cur=((CFG.channels&&CFG.channels[c])||{});
+  const settings={hidden:!cur.hidden};
+  try{
+    const r=await api('/api/channel','POST',{channel:c,settings});
+    CFG.channels=CFG.channels||{}; CFG.channels[c]={...(CFG.channels[c]||{}),...((r&&r.settings)||settings)};
+    renderChannelManager(); renderChannels();
+    toast(CFG.channels[c].hidden?'הערוץ הוסתר':'הערוץ הוצג');
+  }catch(e){toast('שגיאה');}
+}
+
+/* ================= תרגום פקודת בקר לעברית ================= */
+function cmdToHebrew(code){
+  if(!code) return '';
+  const m=String(code).match(/^([12])(\d+)(\*(\d*)|:(\d+))?$/);
+  if(!m) return code;
+  const act = m[1]==='1' ? 'הדלקה' : 'כיבוי';
+  const ch = m[2];
+  if(m[3] && m[3].startsWith('*')){
+    const units = m[4] ? (+m[4]*100) : 500;
+    return `פולס ל${'ערוץ '+ch} (${act} רגעית ${units} מ"ש)`;
+  }
+  if(m[3] && m[3].startsWith(':')){
+    return `${act} ערוץ ${ch} לזמן מוגבל (${m[5]} שניות)`;
+  }
+  return `${act} ערוץ ${ch}`;
+}
+
+/* ================= הגדרות ערוץ ================= */
+function openChannelSettings(ch){
+  const cfg=(CFG.channels&&CFG.channels[ch])||{};
+  $('chsTitle').textContent='הגדרות ערוץ '+ch;
+  $('chsCh').value=ch;
+  $('chsName').value=cfg.name||'';
+  $('chsMode').value=cfg.mode==='pulse'?'pulse':'switch';
+  $('chsPulse').value=cfg.pulseMs||500;
+  $('chsInvert').checked=!!cfg.invert;
+  $('chsMax').value=cfg.maxOnMinutes||0;
+  $('chsHidden').checked=!!cfg.hidden;
+  chsModeChanged();
+  updateChsPreview();
+  $('chOverlay').classList.add('open');
+}
+function updateChsPreview(){
+  const ch=+$('chsCh').value; const mode=$('chsMode').value;
+  const units=Math.max(1,Math.round((+$('chsPulse').value||500)/100));
+  let onCode, offCode;
+  if(mode==='pulse'){ onCode=`1${ch}*${units}`; offCode=`2${ch}*${units}`; }
+  else { onCode=`1${ch}`; offCode=`2${ch}`; }
+  const el=$('chsCmdPreview'); if(!el) return;
+  el.innerHTML = `<b>פקודות שנשלחות לבקר:</b><br>הדלקה: <code>${onCode}</code> — ${cmdToHebrew(onCode)}<br>כיבוי: <code>${offCode}</code> — ${cmdToHebrew(offCode)}`;
+}
+function chsModeChanged(){ $('chsPulseRow').style.display=$('chsMode').value==='pulse'?'flex':'none'; updateChsPreview(); }
+function closeChannelSettings(){ $('chOverlay').classList.remove('open'); }
+async function saveChannelSettings(){
+  const ch=+$('chsCh').value;
+  const settings={
+    name:$('chsName').value.trim(),
+    mode:$('chsMode').value,
+    pulseMs:+$('chsPulse').value||500,
+    invert:$('chsInvert').checked,
+    maxOnMinutes:+$('chsMax').value||0,
+    hidden:$('chsHidden').checked
+  };
+  try{
+    const r=await api('/api/channel','POST',{channel:ch,settings});
+    CFG.channels=CFG.channels||{}; CFG.channels[ch]=(r&&r.settings)||settings;
+    renderChannels(); renderChannelManager(); toast('ערוץ '+ch+' נשמר'); closeChannelSettings();
+  }catch(e){toast('שגיאה בשמירה');}
+}
+
+/* ================= תוכניות — טבלת אירועים ================= */
+function fmtWhen(r){
+  const off=r.offsetMinutes||0;
+  const t = r.trigger==='fixed' ? (r.fixedTime||'—') : (TRIGGERS[r.trigger]||r.trigger);
+  const offTxt = r.trigger==='fixed' ? '' : ` <span class="off">${off>=0?'+':''}${off}</span>`;
+  const dated = !(r.trigger==='candles'||r.trigger==='havdalah');
+  const holName=k=>HOL_HE[k]||k;
+  const inc=[], exc=[];
+  if(dated && r.days && r.days.length && r.days.length<7) inc.push(...r.days.map(d=>DAY_LETTERS[d]));
+  if(r.holidays && r.holidays.length) inc.push(...r.holidays.map(holName));
+  if(dated && r.exceptDays && r.exceptDays.length) exc.push(...r.exceptDays.map(d=>DAY_LETTERS[d]));
+  if(r.exceptHolidays && r.exceptHolidays.length) exc.push(...r.exceptHolidays.map(holName));
+  let s=`<div>${t}${offTxt}</div>`;
+  if(inc.length) s+=`<div>${inc.join(', ')}</div>`;
+  if(exc.length) s+=`<div class="exc">≠ ${exc.join(', ')}</div>`;
+  return s;
+}
+function renderRules(){
+  const box=$('rules');
+  if(!RULES.length){box.innerHTML='<div class="empty">אין אירועים. לחץ "+ הוסף אירוע".</div>';return;}
+  const rows=RULES.map((r,idx)=>{
+    let chMain,chSub='';
+    if(r.target==='group'){const g=GROUPS.find(x=>x.id===r.groupId);chMain=g?g.name:'—';}
+    else{const cs=(r.channels&&r.channels.length)?r.channels:(r.channel!=null?[r.channel]:[]);chMain=cs.join(', ');chSub=cs.length===1?chName(cs[0]):cs.length+' ערוצים';}
+    return `<tr>
+      <td class="evt-num">${idx+1}<input type="checkbox" ${r.enabled?'checked':''} onchange="toggleRule('${r.id}')"></td>
+      <td class="evt-ch"><b>${chMain}</b><span>${chSub||''}</span></td>
+      <td class="evt-when">${fmtWhen(r)}</td>
+      <td class="evt-act ${r.action}">${r.action==='on'?'דולק':'כבוי'}</td>
+      <td><div class="evt-ops">
+        <button class="op-edit" onclick="openRule('${r.id}')">✎</button>
+        <button class="op-dup" onclick="duplicateRule('${r.id}')">⧉</button>
+        <button class="op-del" onclick="deleteRule('${r.id}')">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  box.innerHTML=`<table class="evt"><thead><tr><th>מס'</th><th>ערוץ</th><th>ימים / שעה</th><th>פעולה</th><th>עריכה</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+async function persistRules(){RULES=await api('/api/rules','POST',RULES);renderRules();loadNext();}
+function toggleRule(id){const r=RULES.find(x=>x.id===id);if(!r)return;r.enabled=!r.enabled;persistRules();}
+function deleteRule(id){if(!confirm('למחוק את האירוע?'))return;RULES=RULES.filter(x=>x.id!==id);persistRules();toast('נמחק');}
+function duplicateRule(id){const r=RULES.find(x=>x.id===id);if(!r)return;const c=JSON.parse(JSON.stringify(r));c.id='r'+Date.now();c.name=(r.name||'כלל')+' (עותק)';RULES.push(c);persistRules();toast('שוכפל');}
+
+/* ================= בניית שדות העורך ================= */
+function fillTriggerSelect(){
+  $('rTrigger').innerHTML=Object.entries(TRIGGERS).filter(([k])=>k!=='fixed').map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+}
+function fillHourSelects(){
+  const h=Array.from({length:24},(_,i)=>`<option value="${pad(i)}">${pad(i)}</option>`).join('');
+  const m=Array.from({length:60},(_,i)=>`<option value="${pad(i)}">${pad(i)}</option>`).join('');
+  $('fxHour').innerHTML=h; $('fxMin').innerHTML=m; $('fxHour').value='18'; $('fxMin').value='00';
+}
+function buildChannelGrid(sel){
+  let anyPulse=false;
+  $('rChannelGrid').innerHTML=channelList().map(c=>{
+    const on=sel.includes(c);
+    const pulse=chCfg(c).mode==='pulse'; if(pulse)anyPulse=true;
+    return `<label class="ctile ${on?'sel':''}" data-c="${c}">
+      <input type="checkbox" ${on?'checked':''} onchange="this.closest('.ctile').classList.toggle('sel',this.checked)">
+      <div>${chName(c)||('ערוץ '+c)}<b>ערוץ ${c}${pulse?' <span class="pulse-badge">פולס</span>':''}</b></div></label>`;
+  }).join('');
+  const note=$('pulseNote'); if(note)note.style.display=anyPulse?'block':'none';
+}
+function getSelectedChannels(){return [...document.querySelectorAll('#rChannelGrid .ctile.sel')].map(el=>+el.dataset.c);}
+function buildDays(containerId,selected){
+  $(containerId).innerHTML=DAY_LETTERS.map((l,i)=>
+    `<label class="day"><div class="d-l">${l}</div><input type="checkbox" value="${i}" ${selected.includes(i)?'checked':''}></label>`).join('');
+}
+function getDays(containerId){return [...document.querySelectorAll('#'+containerId+' input:checked')].map(i=>+i.value);}
+function buildHols(containerId,selected,countId){
+  const box=$(containerId);
+  if(!HOLIDAYS||!HOLIDAYS.length){ box.innerHTML='<div class="hol-empty">— אין חיבור לשרת / החגים לא נטענו —</div>'; return; }
+  box.innerHTML=HOLIDAYS.map(g=>
+    `<div class="hol-grp"><div class="hol-gt">${g.group}</div><div class="hol-items">`+
+    (g.items||[]).map(it=>`<label class="hol"><input type="checkbox" value="${it.key}" ${selected.includes(it.key)?'checked':''}><span>${it.he}</span></label>`).join('')+
+    `</div></div>`
+  ).join('');
+  const upd=()=>{ if(countId&&$(countId)){const n=box.querySelectorAll('input:checked').length;$(countId).textContent=n?`(${n} נבחרו)`:'';} };
+  box.onchange=upd; upd();
+}
+function getHols(containerId){return [...document.querySelectorAll('#'+containerId+' input:checked')].map(i=>i.value);}
+function fillGroupSelect(){$('rGroup').innerHTML=GROUPS.length?GROUPS.map(g=>`<option value="${g.id}">${g.name}</option>`).join(''):'<option value="">אין קבוצות</option>';}
+
+function targetChanged(){
+  const t=document.querySelector('input[name=rtarget]:checked').value;
+  $('rChannelGrid').style.display=t==='channel'?'grid':'none';
+  $('rGroup').disabled=t!=='group';
+}
+function timingChanged(){
+  const t=document.querySelector('input[name=timing]:checked').value;
+  document.querySelectorAll('.radio .fx').forEach(s=>s.disabled=t!=='fixed');
+  $('rTrigger').disabled=t!=='halacha'; $('rOffset').disabled=t!=='halacha'; $('offSign').disabled=t!=='halacha';
+}
+
+/* ================= פתיחה/שמירה ================= */
+async function openRule(id){
+  if(!HOLIDAYS||!HOLIDAYS.length){
+    try{ HOLIDAYS=await api('/api/holidays'); HOL_HE={}; (HOLIDAYS||[]).forEach(g=>(g.items||[]).forEach(it=>HOL_HE[it.key]=it.he)); }catch(e){}
+  }
+  fillGroupSelect();
+  if(id){
+    const r=RULES.find(x=>x.id===id);
+    $('modalTitle').textContent='עריכת אירוע';
+    $('rId').value=r.id; $('rName').value=r.name||''; $('rEnabled').checked=r.enabled!==false;
+    const target=r.target||'channel';
+    document.querySelector(`input[name=rtarget][value="${target}"]`).checked=true;
+    const cs=(r.channels&&r.channels.length)?r.channels:(r.channel!=null?[r.channel]:[channelList()[0]]);
+    buildChannelGrid(cs);
+    if(r.groupId)$('rGroup').value=r.groupId;
+    $('rAction').value=r.action||'on';
+    if(r.trigger==='fixed'){$('tFixed').checked=true;const[h,m]=(r.fixedTime||'18:00').split(':');$('fxHour').value=h;$('fxMin').value=m;}
+    else{$('tHalacha').checked=true;$('rTrigger').value=r.trigger||Object.keys(TRIGGERS).find(k=>k!=='fixed');$('offSign').value=(r.offsetMinutes<0?'-':'+');$('rOffset').value=Math.abs(r.offsetMinutes||0);}
+    buildDays('incDays',r.days||[]); buildDays('excDays',r.exceptDays||[]);
+    let inc=Array.isArray(r.holidays)?r.holidays.slice():[], exc=Array.isArray(r.exceptHolidays)?r.exceptHolidays.slice():[];
+    if(!inc.length&&!exc.length&&r.holidayMode){r.holidayMode==='include'?inc.push('ALL_YT_CHM'):exc.push('ALL_YT_CHM');}
+    buildHols('incHols',inc,'incHolCount'); buildHols('excHols',exc,'excHolCount');
+    $('rNote').value=r.note||'';
+  }else{
+    $('modalTitle').textContent='אירוע חדש';
+    $('rId').value=''; $('rName').value=''; $('rEnabled').checked=true;
+    document.querySelector('input[name=rtarget][value="channel"]').checked=true;
+    buildChannelGrid([channelList()[0]]);
+    $('rAction').value='on'; $('tHalacha').checked=true;
+    $('rTrigger').value=Object.keys(TRIGGERS).find(k=>k!=='fixed')||''; $('offSign').value='-'; $('rOffset').value=0;
+    $('fxHour').value='18'; $('fxMin').value='00';
+    buildDays('incDays',[]); buildDays('excDays',[]); buildHols('incHols',[],'incHolCount'); buildHols('excHols',[],'excHolCount');
+    $('rNote').value='';
+  }
+  targetChanged(); timingChanged();
+  $('overlay').classList.add('open');
+}
+function closeRule(){$('overlay').classList.remove('open');}
+function saveRule(){
+  const id=$('rId').value;
+  const target=document.querySelector('input[name=rtarget]:checked').value;
+  const channels=getSelectedChannels();
+  if(target==='channel' && !channels.length){toast('בחר לפחות ערוץ אחד');return;}
+  if(target==='group' && !GROUPS.length){toast('אין קבוצות');return;}
+  const timing=document.querySelector('input[name=timing]:checked').value;
+  const trigger = timing==='fixed' ? 'fixed' : $('rTrigger').value;
+  const offsetMinutes = timing==='halacha' ? (($('offSign').value==='-'?-1:1)*(+$('rOffset').value||0)) : 0;
+  const rule={
+    id:id||('r'+Date.now()),
+    name:$('rName').value.trim()||'ללא שם',
+    target, channels, channel:channels[0],
+    groupId:target==='group'?$('rGroup').value:undefined,
+    action:$('rAction').value,
+    trigger, offsetMinutes,
+    fixedTime:$('fxHour').value+':'+$('fxMin').value,
+    days:getDays('incDays'), exceptDays:getDays('excDays'),
+    holidays:getHols('incHols'), exceptHolidays:getHols('excHols'),
+    note:$('rNote').value.trim(),
+    enabled:$('rEnabled').checked
+  };
+  if(id){const i=RULES.findIndex(x=>x.id===id);rule.enabled=$('rEnabled').checked;RULES[i]=rule;}
+  else RULES.push(rule);
+  persistRules(); closeRule(); toast('נשמר');
+}
+
+/* ================= תזמון מאוחד — אירועים לכל הבקרים ================= */
+let SCHED_SCOPE='all', EV_CFG={}, EV_RULES={};
+function schedTargets(){ return [{id:'__local',name:'בקר זה (מקומי)',base:''}].concat((HUB_CTRLS||[]).map(c=>({id:c.id,name:c.name,base:'/api/site/'+c.id}))); }
+function schedBase(id){ return id==='__local'?'':('/api/site/'+id); }
+function schedScopeList(){ const t=schedTargets(); return (SCHED_SCOPE==='all')?t:t.filter(x=>x.id===SCHED_SCOPE); }
+function fillSchedScope(){
+  const sel=$('schedScope'), wrap=$('schedScopeWrap'); if(!sel) return;
+  const t=schedTargets();
+  if(t.length<=1){ if(wrap) wrap.style.display='none'; SCHED_SCOPE='__local'; return; }
+  if(wrap) wrap.style.display='block';
+  const opts=[{id:'all',name:'🗂️ כל הבקרים'}].concat(t);
+  sel.innerHTML=opts.map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join('');
+  sel.value=SCHED_SCOPE;
+}
+async function ensureSchedMeta(){
+  if(!HOLIDAYS||!HOLIDAYS.length){ try{ HOLIDAYS=await api('/api/holidays'); HOL_HE={}; (HOLIDAYS||[]).forEach(g=>(g.items||[]).forEach(it=>HOL_HE[it.key]=it.he)); }catch(e){} }
+  if(!TRIGGERS||!Object.keys(TRIGGERS).length){ try{ TRIGGERS=await api('/api/triggers'); }catch(e){} }
+}
+async function loadEvents(){
+  const box=$('rules'); if(!box) return;
+  fillSchedScope();
+  await ensureSchedMeta();
+  const list=schedScopeList();
+  box.innerHTML='<div class="empty">טוען אירועים…</div>';
+  await Promise.all(list.map(async t=>{
+    try{ const c=await fetch(t.base+'/api/config'); EV_CFG[t.id]= c.ok? await c.json():{}; }catch(e){ EV_CFG[t.id]={}; }
+    try{ const r=await fetch(t.base+'/api/rules'); EV_RULES[t.id]= r.ok? await r.json():[]; }catch(e){ EV_RULES[t.id]=[]; }
+  }));
+  renderEvents();
+}
+function evChName(ctrlId,ch){ const cfg=EV_CFG[ctrlId]||{}; const c=(cfg.channels&&cfg.channels[ch])||{}; return c.name||('ערוץ '+ch); }
+function renderEvents(){
+  const box=$('rules'); if(!box) return;
+  const list=schedScopeList(), showCtrl=(SCHED_SCOPE==='all');
+  let rows='', total=0;
+  list.forEach(t=>{
+    (EV_RULES[t.id]||[]).forEach(r=>{
+      total++;
+      const cs=(r.channels&&r.channels.length)?r.channels:(r.channel!=null?[r.channel]:[]);
+      const chTxt=cs.map(c=>evChName(t.id,c)).join(', ')||(r.target==='group'?'קבוצה':'—');
+      rows+=`<tr>
+        <td class="evt-num"><input type="checkbox" ${r.enabled?'checked':''} onchange="toggleEvt('${t.id}','${r.id}')"></td>
+        ${showCtrl?`<td class="evt-site">${esc(t.name)}</td>`:''}
+        <td class="evt-ch"><b>${esc(chTxt)}</b><span>${esc(r.name||'')}</span></td>
+        <td class="evt-when">${fmtWhen(r)}</td>
+        <td class="evt-act ${r.action}">${r.action==='on'?'דולק':'כבוי'}</td>
+        <td><div class="evt-ops"><button class="op-edit" onclick="openEvt('${r.id}','${t.id}')">✎</button><button class="op-del" onclick="deleteEvt('${t.id}','${r.id}')">🗑</button></div></td></tr>`;
+    });
+  });
+  if(!total){ box.innerHTML='<div class="empty">אין אירועים. לחץ "+ הוסף אירוע".</div>'; return; }
+  box.innerHTML=`<table class="evt"><thead><tr><th></th>${showCtrl?'<th>בקר</th>':''}<th>ערוץ</th><th>ימים / שעה</th><th>פעולה</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function evFillChannels(ctrlId, selected){
+  const cfg=EV_CFG[ctrlId]||{}; const n=cfg.channelCount||4; const chans=cfg.channels||{};
+  let html='';
+  for(let c=1;c<=n;c++){ if(chans[c]&&chans[c].hidden) continue; const nm=(chans[c]&&chans[c].name)?chans[c].name:('ערוץ '+c); html+=`<option value="${c}" ${(+selected===c)?'selected':''}>${esc(nm)} · ערוץ ${c}</option>`; }
+  $('evChannel').innerHTML=html||'<option value="">אין ערוצים</option>';
+}
+function evCtrlChanged(){ const cid=$('evCtrl').value; ensureCtrlCfg(cid).then(()=>evFillChannels(cid)); }
+async function ensureCtrlCfg(cid){ if(!EV_CFG[cid]){ try{ const c=await fetch(schedBase(cid)+'/api/config'); EV_CFG[cid]= c.ok? await c.json():{}; }catch(e){ EV_CFG[cid]={}; } } }
+function evTimingChanged(){ const t=document.querySelector('input[name=evTiming]:checked').value;
+  document.querySelectorAll('#evOverlay .radio .fx').forEach(s=>s.disabled=t!=='fixed');
+  $('evTrigger').disabled=t!=='halacha'; $('evOffset').disabled=t!=='halacha'; $('evOffSign').disabled=t!=='halacha'; }
+async function openEvt(ruleId, ctrlId){
+  await ensureSchedMeta();
+  const t=schedTargets();
+  $('evCtrl').innerHTML=t.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  $('evTrigger').innerHTML=Object.entries(TRIGGERS||{}).filter(([k])=>k!=='fixed').map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
+  if(!$('evHour').options.length){ let hh='';for(let i=0;i<24;i++)hh+=`<option>${String(i).padStart(2,'0')}</option>`; $('evHour').innerHTML=hh; let mm='';for(let i=0;i<60;i++)mm+=`<option>${String(i).padStart(2,'0')}</option>`; $('evMin').innerHTML=mm; }
+  let cid=ctrlId||((SCHED_SCOPE!=='all'&&SCHED_SCOPE)||'__local');
+  if(!t.find(x=>x.id===cid)) cid='__local';
+  let r=ruleId?((EV_RULES[ctrlId]||[]).find(x=>x.id===ruleId)):null;
+  $('evCtrl').value=cid;
+  await ensureCtrlCfg(cid);
+  evFillChannels(cid, r? ((r.channels&&r.channels[0])!=null?r.channels[0]:r.channel) : null);
+  $('evId').value=r?r.id:'';
+  $('evTitle').textContent=r?'עריכת אירוע':'אירוע חדש';
+  $('evName').value=r?(r.name||''):'';
+  $('evAction').value=r?(r.action||'on'):'on';
+  $('evEnabled').checked=r?!!r.enabled:true;
+  if(r && r.trigger==='fixed'){ $('evTFixed').checked=true; const p=(r.fixedTime||'18:00').split(':'); $('evHour').value=p[0]; $('evMin').value=p[1]; }
+  else { $('evTHalacha').checked=true; $('evTrigger').value=(r&&r.trigger)||Object.keys(TRIGGERS||{}).find(k=>k!=='fixed')||''; $('evOffSign').value=(r&&r.offsetMinutes<0)?'-':'+'; $('evOffset').value=r?Math.abs(r.offsetMinutes||0):0; }
+  buildDays('evIncDays', (r&&r.days)||[]); buildDays('evExcDays', (r&&r.exceptDays)||[]);
+  buildHols('evIncHols', (r&&r.holidays)||[], 'evIncHolCount'); buildHols('evExcHols', (r&&r.exceptHolidays)||[], 'evExcHolCount');
+  evTimingChanged();
+  $('evDelBtn').style.display=r?'inline-block':'none';
+  $('evOverlay').classList.add('open');
+}
+function closeEvt(){ $('evOverlay').classList.remove('open'); }
+async function postRules(cid, arr){
+  const res=await fetch(schedBase(cid)+'/api/rules',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(arr)});
+  EV_RULES[cid]= res.ok? await res.json():arr;
+}
+async function saveEvt(){
+  const cid=$('evCtrl').value;
+  const ch=+$('evChannel').value; if(!ch){ toast('בחר ערוץ'); return; }
+  const timing=document.querySelector('input[name=evTiming]:checked').value;
+  const trigger=timing==='fixed'?'fixed':$('evTrigger').value;
+  const offsetMinutes=timing==='halacha'?(($('evOffSign').value==='-'?-1:1)*(+$('evOffset').value||0)):0;
+  const id=$('evId').value;
+  const rule={ id:id||('r'+Date.now()), name:$('evName').value.trim()||'ללא שם', target:'channel', channels:[ch], channel:ch, action:$('evAction').value, trigger, offsetMinutes, fixedTime:$('evHour').value+':'+$('evMin').value, days:getDays('evIncDays'), exceptDays:getDays('evExcDays'), holidays:getHols('evIncHols'), exceptHolidays:getHols('evExcHols'), note:'', enabled:$('evEnabled').checked };
+  let arr=(EV_RULES[cid]||[]).slice();
+  const i=id?arr.findIndex(x=>x.id===id):-1;
+  if(i>=0) arr[i]=rule; else arr.push(rule);
+  try{ await postRules(cid, arr); toast('נשמר'); closeEvt(); renderEvents(); }catch(e){ toast('שגיאה בשמירה'); }
+}
+async function toggleEvt(cid,id){ const arr=(EV_RULES[cid]||[]).map(r=> r.id===id?Object.assign({},r,{enabled:!r.enabled}):r); try{ await postRules(cid,arr); renderEvents(); }catch(e){ toast('שגיאה'); } }
+async function deleteEvt(cid,id){ if(!confirm('למחוק את האירוע?'))return; const arr=(EV_RULES[cid]||[]).filter(r=>r.id!==id); try{ await postRules(cid,arr); toast('נמחק'); renderEvents(); }catch(e){ toast('שגיאה'); } }
+function deleteEvtFromModal(){ const cid=$('evCtrl').value,id=$('evId').value; if(id){ closeEvt(); deleteEvt(cid,id); } }
+
+renderChannels();  // רשת ביטחון: הצגת ערוצים מיד בטעינה, עוד לפני קריאות ה-API
+init();
+</script>
+<script>(function(){
+  // ---- 1) ממשק הבקר: כפתור + פורט, בתוך הגדרות ← "בקר ומיקום" ----
+  function base(){ try { return API_BASE || ''; } catch(e) { return ''; } }
+  function ctrlUrl(){
+    var b = base(); var m = b.match(/^\/api\/site\/([^\/]+)/);
+    if (!m) return '';
+    try { var c = (HUB_CTRLS || []).filter(function(x){ return x.id === m[1]; })[0]; return c && c.url ? c.url.replace(/\/$/, '') : null; } catch(e) { return null; }
+  }
+  function loadPort(){
+    var inp = document.getElementById('boardUiPort'); if (!inp) return;
+    inp.dataset.base = base();
+    fetch(base() + '/api/config').then(function(r){ return r.json(); }).then(function(c){
+      inp.value = (c && c.board && c.board.port) || 80;
+    }).catch(function(){ inp.value = ''; });
+  }
+  function add(){
+    var sec = document.querySelector('#viewSettings .scat[data-cat="board"]');
+    if (!sec) return false;
+    if (document.getElementById('boardUiBox')) return true;
+    var d = document.createElement('div'); d.id = 'boardUiBox'; d.className = 'set-field';
+    d.innerHTML = '<label>ממשק הבקר (Dingtian)</label>'
+      + '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'
+      + '<button type="button" id="boardUiOpen" style="background:#5b2a86;color:#fff;border:0;font-weight:bold;padding:8px 16px;border-radius:6px;cursor:pointer">⚙ פתח את הגדרות הבקר בעברית</button>'
+      + '<span style="color:var(--muted,#666)">פורט ממשק הבקר:</span>'
+      + '<input id="boardUiPort" type="number" min="1" max="65535" style="width:90px">'
+      + '<button type="button" id="boardUiSave" style="padding:7px 12px;border-radius:6px;cursor:pointer">שמור פורט</button>'
+      + '<span id="boardUiMsg" style="color:var(--muted,#666)"></span></div>';
+    var h = sec.querySelector('h3');
+    if (h && h.nextSibling) sec.insertBefore(d, h.nextSibling); else sec.appendChild(d);
+    document.getElementById('boardUiOpen').onclick = function(){
+      var u = ctrlUrl();
+      if (u === null) { alert('לא נמצאה כתובת לבקר שנבחר'); return; }
+      window.open((u || '') + '/board/', '_blank', 'noopener');
+    };
+    document.getElementById('boardUiSave').onclick = function(){
+      var p = parseInt(document.getElementById('boardUiPort').value, 10), msg = document.getElementById('boardUiMsg');
+      if (!(p > 0 && p < 65536)) { msg.textContent = 'פורט לא תקין'; return; }
+      fetch(base() + '/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ board: { port: p } }) })
+        .then(function(r){ msg.textContent = r.ok ? 'נשמר ✓' : 'שגיאה בשמירה'; }).catch(function(){ msg.textContent = 'שגיאה בשמירה'; });
+    };
+    loadPort();
+    return true;
+  }
+  if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 40) clearInterval(t); }, 250); }
+  // כשמחליפים בקר — טוענים את הפורט שלו
+  setInterval(function(){ var inp = document.getElementById('boardUiPort'); if (inp && inp.dataset.base !== base()) loadPort(); }, 1000);
+
+  // ---- 2) יומן: בתצוגת "כל הבקרים" מציגים את היומן של כולם יחד ----
+  function allMode(){ try { var s = document.getElementById('ctrlSelect'); return !!(HUB && s && s.value === '__all'); } catch(e) { return false; } }
+  function hookHistory(){
+  var origLoad = window.loadHistory;
+  if (typeof origLoad === 'function' && !origLoad.__allHook) {
+    window.loadHistory = async function(){
+      if (!allMode()) return origLoad.apply(this, arguments);
+      var box = document.getElementById('historyList'); if (!box) return;
+      box.innerHTML = '<div class="empty">טוען את היומן מכל הבקרים…</div>';
+      var targets = ovTargets(), all = [];
+      await Promise.all(targets.map(async function(tg){
+        try {
+          var r = await fetch(tg.base + '/api/history'); if (!r.ok) throw 0;
+          var list = await r.json();
+          (list || []).forEach(function(e){ all.push(Object.assign({}, e, { msg: '[' + tg.name + '] ' + (e.msg || '') })); });
+        } catch(e) { all.push({ t: new Date().toISOString(), time: '', type: 'conn', msg: '[' + tg.name + '] לא ניתן לטעון יומן (אין קשר)' }); }
+      }));
+      all.sort(function(a, b){ return String(b.t || '').localeCompare(String(a.t || '')); });
+      HIST_ALL = all;
+      renderHistory();
+    };
+    window.loadHistory.__allHook = true;
+  }
+  }
+  hookHistory(); document.addEventListener('DOMContentLoaded', hookHistory); window.addEventListener('load', hookHistory);
+})();
+
+// ---- 3) אירועים: בחירת כמה ערוצים באותו אירוע (תיבות סימון במקום רשימה נפתחת) ----
+(function(){
+  function escH(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function chosen(){ return [].filter.call(document.querySelectorAll('.evChChk'), function(c){ return c.checked; }).map(function(c){ return +c.value; }); }
+  function hookEvt(){
+    if (typeof window.evFillChannels !== 'function' || window.evFillChannels.__multi) return;
+    if (typeof window.openEvt !== 'function' || typeof window.saveEvt !== 'function' || typeof window.postRules !== 'function') return;
+    var origFill = window.evFillChannels, origOpen = window.openEvt, origSave = window.saveEvt, origPost = window.postRules;
+    window.evFillChannels = function(ctrlId, selected){
+      var keep = document.getElementById('evChMulti') ? chosen() : null;   // בהחלפת בקר — לא לאבד סימונים קיימים
+      origFill.apply(this, arguments);
+      var sel = document.getElementById('evChannel'); if (!sel) return;
+      var box = document.getElementById('evChMulti');
+      if (!box) { box = document.createElement('div'); box.id = 'evChMulti'; box.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 16px;padding:6px 0'; sel.parentNode.insertBefore(box, sel.nextSibling); }
+      sel.style.display = 'none';
+      var want = Array.isArray(selected) ? selected.map(Number) : (selected != null && selected !== '' ? [Number(selected)] : (keep || []));
+      box.innerHTML = [].map.call(sel.options, function(o){
+        if (!o.value) return '<span>' + escH(o.textContent) + '</span>';
+        return '<label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500">'
+          + '<input type="checkbox" class="evChChk" value="' + o.value + '"' + (want.indexOf(+o.value) > -1 ? ' checked' : '') + '>'
+          + escH(o.textContent) + '</label>';
+      }).join('');
+    };
+    window.openEvt = async function(ruleId, ctrlId){
+      var res = await origOpen.apply(this, arguments);
+      if (ruleId) {
+        try {
+          var cid = ctrlId || document.getElementById('evCtrl').value;
+          var r = (EV_RULES[cid] || []).filter(function(x){ return x.id === ruleId; })[0];
+          if (r) {
+            var cs = (r.channels && r.channels.length ? r.channels : (r.channel != null ? [r.channel] : [])).map(Number);
+            document.querySelectorAll('.evChChk').forEach(function(c){ c.checked = cs.indexOf(+c.value) > -1; });
+          }
+        } catch (e) {}
+      }
+      return res;
+    };
+    window.saveEvt = async function(){
+      var ch = chosen();
+      if (!ch.length) { try { toast('בחר לפחות ערוץ אחד'); } catch (e) {} return; }
+      var sel = document.getElementById('evChannel'); if (sel) sel.value = String(ch[0]);
+      window.__evChosen = ch;
+      try { return await origSave.apply(this, arguments); } finally { window.__evChosen = null; }
+    };
+    window.postRules = function(cid, arr){
+      if (window.__evChosen && Array.isArray(arr) && arr.length) {
+        var id = (document.getElementById('evId') || {}).value;
+        var r = id ? arr.filter(function(x){ return x.id === id; })[0] : arr[arr.length - 1];
+        if (r) { r.channels = window.__evChosen.slice(); r.channel = r.channels[0]; r.target = 'channel'; }
+      }
+      return origPost.apply(this, arguments);
+    };
+    window.evFillChannels.__multi = true;
+  }
+  hookEvt(); document.addEventListener('DOMContentLoaded', hookEvt); window.addEventListener('load', hookEvt);
+})();
+
+// ---- 4) תגובה אוטומטית לכניסה — בהגדרות ← "בקרת שער" ----
+(function(){
+  function base(){ try { return API_BASE || ''; } catch(e) { return ''; } }
+  function escH(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var CFG = null, LIST = [];
+  var DAYS = ['א','ב','ג','ד','ה','ו','ש'];
+  function opt(v, t, sel){ return '<option value="' + v + '"' + (String(v) === String(sel) ? ' selected' : '') + '>' + escH(t) + '</option>'; }
+  function hours(sel){ var h = ''; for (var i = 0; i < 24; i++) for (var m = 0; m < 60; m += 15) { var v = String(i).padStart(2,'0') + ':' + String(m).padStart(2,'0'); h += opt(v, v, sel); } return h; }
+  function row(r, idx){
+    var n = (CFG && CFG.channelCount) || 4, chs = '', ins = '';
+    for (var c = 1; c <= n; c++) { var cc = (CFG.channels || {})[c] || {}; if (cc.hidden) continue; chs += opt(c, (cc.name || ('ערוץ ' + c)) + ' · ' + c, r.channel); }
+    for (var i = 1; i <= 4; i++) { var ic = (CFG.inputs || {})[i] || {}; ins += opt(i, (ic.name || ('כניסה ' + i)) + ' · ' + i, r.input); }
+    var days = DAYS.map(function(d, k){ var on = !r.days || !r.days.length || r.days.indexOf(k) > -1;
+      return '<label style="display:inline-flex;align-items:center;gap:2px;margin-left:6px"><input type="checkbox" class="irDay" value="' + k + '"' + (on ? ' checked' : '') + '>' + d + '</label>'; }).join('');
+    var allDay = !r.from || !r.to || r.from === r.to;
+    return '<div class="irRow" data-i="' + idx + '" style="border:1px solid var(--line,#ddd);border-radius:8px;padding:10px;margin:8px 0;display:grid;gap:8px">'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      + '<label><input type="checkbox" class="irEn"' + (r.enabled !== false ? ' checked' : '') + '> פעיל</label>'
+      + '<span>כאשר</span><select class="irIn">' + ins + '</select>'
+      + '<select class="irWhen">' + opt('open','נפתח',r.when||'open') + opt('close','נסגר',r.when) + '</select></div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span>אז</span><select class="irCh">' + chs + '</select>'
+      + '<select class="irAct">' + opt('offpulse','כיבוי לזמן קצוב',r.action||'offpulse') + opt('onpulse','הדלקה לזמן קצוב',r.action) + opt('off','כיבוי',r.action) + opt('on','הדלקה',r.action) + '</select>'
+      + '<span class="irSecW">ל-<input type="number" class="irSec" min="1" max="300" value="' + (r.seconds || 5) + '" style="width:60px"> שניות</span></div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label><input type="checkbox" class="irAll"' + (allDay ? ' checked' : '') + '> כל היום</label>'
+      + '<span class="irTimes"' + (allDay ? ' style="display:none"' : '') + '>משעה <input type="time" class="irFrom" value="' + escH(r.from || '08:00') + '"> עד <input type="time" class="irTo" value="' + escH(r.to || '11:00') + '"></span></div>'
+      + '<div>ימים: ' + days + '</div>'
+      + '<div><button type="button" class="irDel" style="padding:5px 10px;border-radius:6px;cursor:pointer">מחק</button></div></div>';
+  }
+  function collect(){
+    return [].map.call(document.querySelectorAll('#irList .irRow'), function(el){
+      var g = function(c){ return el.querySelector(c); };
+      var all = g('.irAll').checked, days = [].filter.call(el.querySelectorAll('.irDay'), function(x){ return x.checked; }).map(function(x){ return +x.value; });
+      var old = LIST[+el.dataset.i] || {};
+      return { id: old.id || ('ir' + Date.now() + Math.floor(Math.random() * 1000)), enabled: g('.irEn').checked, input: +g('.irIn').value, when: g('.irWhen').value,
+        channel: +g('.irCh').value, action: g('.irAct').value, seconds: +g('.irSec').value || 5,
+        from: all ? '' : (g('.irFrom').value || '08:00'), to: all ? '' : (g('.irTo').value || '11:00'), days: days.length === 7 ? [] : days };
+    });
+  }
+  function render(){
+    var box = document.getElementById('irList'); if (!box) return;
+    box.innerHTML = LIST.length ? LIST.map(row).join('') : '<div style="color:var(--muted,#666)">אין תגובות מוגדרות</div>';
+    box.querySelectorAll('.irRow').forEach(function(el){
+      var upd = function(){ var a = el.querySelector('.irAct').value; el.querySelector('.irSecW').style.display = (a === 'offpulse' || a === 'onpulse') ? '' : 'none';
+        el.querySelector('.irTimes').style.display = el.querySelector('.irAll').checked ? 'none' : ''; };
+      el.querySelector('.irAct').onchange = upd; el.querySelector('.irAll').onchange = upd; upd();
+      el.querySelector('.irDel').onclick = function(){ LIST = collect(); LIST.splice(+el.dataset.i, 1); render(); };
+    });
+  }
+  function load(){
+    var box = document.getElementById('irBox'); if (!box) return;
+    box.dataset.base = base();
+    fetch(base() + '/api/config').then(function(r){ return r.json(); }).then(function(c){ CFG = c || {}; LIST = Array.isArray(CFG.inputReactions) ? CFG.inputReactions.slice() : []; render(); })
+      .catch(function(){ document.getElementById('irList').textContent = 'שגיאה בטעינה'; });
+  }
+  function add(){
+    var sec = document.querySelector('#viewSettings .scat[data-cat="gate"]') || document.querySelector('#viewSettings .scat[data-cat="board"]');
+    if (!sec) return false;
+    if (document.getElementById('irBox')) return true;
+    var d = document.createElement('div'); d.id = 'irBox'; d.style.cssText = 'margin-top:18px';
+    d.innerHTML = '<h3 style="margin-bottom:6px">תגובה אוטומטית לכניסה</h3>'
+      + '<div style="color:var(--muted,#666);margin-bottom:6px">למשל: כשהמגנט נפתח — לכבות את הקודן ל-5 שניות, רק בין 8:00 ל-11:00.</div>'
+      + '<div id="irList"></div>'
+      + '<div style="display:flex;gap:8px;margin-top:6px"><button type="button" id="irAdd" style="padding:7px 12px;border-radius:6px;cursor:pointer">+ הוסף תגובה</button>'
+      + '<button type="button" id="irSave" style="background:#5b2a86;color:#fff;border:0;padding:7px 16px;border-radius:6px;cursor:pointer;font-weight:bold">שמור</button><span id="irMsg"></span></div>';
+    sec.appendChild(d);
+    document.getElementById('irAdd').onclick = function(){ LIST = collect(); LIST.push({ enabled: true, input: 2, when: 'open', channel: 1, action: 'offpulse', seconds: 5, from: '08:00', to: '11:00', days: [] }); render(); };
+    document.getElementById('irSave').onclick = function(){
+      var msg = document.getElementById('irMsg'); LIST = collect();
+      fetch(base() + '/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ inputReactions: LIST }) })
+        .then(function(r){ msg.textContent = r.ok ? ' נשמר ✓' : ' שגיאה בשמירה'; }).catch(function(){ msg.textContent = ' שגיאה בשמירה'; });
+    };
+    load();
+    return true;
+  }
+  if (!add()) { var n = 0, t = setInterval(function(){ if (add() || ++n > 40) clearInterval(t); }, 250); }
+  setInterval(function(){ var b = document.getElementById('irBox'); if (b && b.dataset.base !== base()) load(); }, 1000);
+})();
+
+// ---- 5) אירועים: פעולות המשך (למשל: כבה ערוץ 1, ואחרי 30 שניות הדלק ערוץ 2) ----
+(function(){
+  function escH(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var STEPS = [];
+  function chOptions(sel){
+    var src = document.getElementById('evChannel'); if (!src) return '';
+    return [].filter.call(src.options, function(o){ return o.value; }).map(function(o){
+      return '<option value="' + o.value + '"' + (String(o.value) === String(sel) ? ' selected' : '') + '>' + escH(o.textContent) + '</option>'; }).join('');
+  }
+  function collect(){
+    return [].map.call(document.querySelectorAll('#evSteps .evStep'), function(el){
+      var n = +el.querySelector('.stN').value || 0, u = el.querySelector('.stU').value;
+      return { channel: +el.querySelector('.stCh').value, action: el.querySelector('.stAct').value, delaySec: u === 'min' ? n * 60 : n };
+    }).filter(function(x){ return x.channel; });
+  }
+  function render(){
+    var box = document.getElementById('evSteps'); if (!box) return;
+    box.innerHTML = STEPS.map(function(st, i){
+      var useMin = st.delaySec >= 60 && st.delaySec % 60 === 0, n = useMin ? st.delaySec / 60 : (st.delaySec || 0);
+      return '<div class="evStep" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0">'
+        + '<span>אחרי</span><input type="number" class="stN" min="0" max="1440" value="' + n + '" style="width:64px">'
+        + '<select class="stU"><option value="sec"' + (useMin ? '' : ' selected') + '>שניות</option><option value="min"' + (useMin ? ' selected' : '') + '>דקות</option></select>'
+        + '<select class="stAct"><option value="on"' + (st.action !== 'off' ? ' selected' : '') + '>הדלק</option><option value="off"' + (st.action === 'off' ? ' selected' : '') + '>כבה</option></select>'
+        + '<select class="stCh">' + chOptions(st.channel) + '</select>'
+        + '<button type="button" class="stDel" data-i="' + i + '" style="padding:3px 9px;border-radius:6px;cursor:pointer">✕</button></div>';
+    }).join('') || '<div style="color:var(--muted,#666)">אין פעולות המשך</div>';
+    box.querySelectorAll('.stDel').forEach(function(b){ b.onclick = function(){ STEPS = collect(); STEPS.splice(+b.dataset.i, 1); render(); }; });
+  }
+  function ensureBox(){
+    if (document.getElementById('evStepsWrap')) return true;
+    var anchor = document.getElementById('evChMulti') || document.getElementById('evChannel'); if (!anchor) return false;
+    // השורה של "ערוץ" — הילד של האב המשותף של שדה הערוץ ושדה "מצב", כדי להכניס את הקופסה כשורה מלאה מתחתיה
+    // אחרי השורה של "מצב" (הפעולה הראשית): עולים משדה המצב עד הילד של האב המשותף עם בחירת התזמון
+    var act = document.getElementById('evAction'), tim = document.getElementById('evTFixed'), row = act || anchor;
+    if (act && tim) { while (row.parentNode && !row.parentNode.contains(tim)) row = row.parentNode; }
+    else { row = anchor; while (act && row.parentNode && !row.parentNode.contains(act)) row = row.parentNode; }
+    var w = document.createElement('div'); w.id = 'evStepsWrap';
+    w.style.cssText = 'margin:8px 0;padding:8px 10px;border:1px dashed var(--line,#ccc);border-radius:8px;width:100%;box-sizing:border-box';
+    w.innerHTML = '<div style="font-weight:bold;margin-bottom:4px">פעולות המשך באותו אירוע</div>'
+      + '<div style="color:var(--muted,#666);font-size:.9em;margin-bottom:4px">הזמן נספר מרגע האירוע. למשל: אחרי 30 שניות → הדלק ערוץ 2.</div>'
+      + '<div id="evSteps"></div><button type="button" id="evStepAdd" style="padding:5px 10px;border-radius:6px;cursor:pointer;margin-top:4px">+ הוסף פעולת המשך</button>';
+    row.parentNode.insertBefore(w, row.nextSibling);
+    document.getElementById('evStepAdd').onclick = function(){
+      STEPS = collect();
+      var first = [].filter.call((document.getElementById('evChannel') || {}).options || [], function(o){ return o.value; })[0];
+      STEPS.push({ channel: first ? +first.value : 1, action: 'on', delaySec: 30 }); render();
+    };
+    return true;
+  }
+  function hook(){
+    if (typeof window.openEvt !== 'function' || typeof window.saveEvt !== 'function' || typeof window.postRules !== 'function' || typeof window.evFillChannels !== 'function') return;
+    if (window.openEvt.__steps) return;
+    if (!window.evFillChannels.__multi) return;           // מחכים שחלק 3 (בחירת כמה ערוצים) יתחבר קודם
+    var oOpen = window.openEvt, oSave = window.saveEvt, oPost = window.postRules, oFill = window.evFillChannels;
+    window.evFillChannels = function(){ var r = oFill.apply(this, arguments); if (document.getElementById('evStepsWrap')) { STEPS = collect(); render(); } return r; };
+    window.evFillChannels.__multi = true;
+    window.openEvt = async function(ruleId, ctrlId){
+      var res = await oOpen.apply(this, arguments);
+      ensureBox(); STEPS = [];
+      if (ruleId) { try { var cid = ctrlId || document.getElementById('evCtrl').value;
+        var r = (EV_RULES[cid] || []).filter(function(x){ return x.id === ruleId; })[0];
+        if (r && Array.isArray(r.steps)) STEPS = r.steps.map(function(x){ return { channel: x.channel, action: x.action, delaySec: +x.delaySec || 0 }; }); } catch (e) {} }
+      render(); return res;
+    };
+    window.openEvt.__steps = true;
+    window.saveEvt = async function(){ window.__evSteps = collect(); try { return await oSave.apply(this, arguments); } finally { window.__evSteps = null; } };
+    window.postRules = function(cid, arr){
+      if (window.__evSteps && Array.isArray(arr) && arr.length) {
+        var id = (document.getElementById('evId') || {}).value;
+        var r = id ? arr.filter(function(x){ return x.id === id; })[0] : arr[arr.length - 1];
+        if (r) r.steps = window.__evSteps.slice();
+      }
+      return oPost.apply(this, arguments);
+    };
+  }
+  hook(); document.addEventListener('DOMContentLoaded', hook); window.addEventListener('load', hook);
+  var tries = 0, t = setInterval(function(){ hook(); if ((window.openEvt && window.openEvt.__steps) || ++tries > 40) clearInterval(t); }, 250);
+})();
+</script></body>
+</html>
