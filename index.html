@@ -434,6 +434,29 @@ html.a11y-still .bx-t{animation:none}
 .chips .chip[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
 @media(min-width:901px){.sysgrid .sc-wide{grid-column:span 3}}
 @media(max-width:900px){.sysgrid .sc-new{grid-column:1/-1}.sysgrid .sc-new .sc-img{aspect-ratio:16/9}}
+.sysgrid .sc-wide .sc-img img{object-position:center bottom!important}
+@media(max-width:900px){.sysgrid .sc-wide .sc-img{aspect-ratio:988/644!important}}
+.sysgrid .sc-img{cursor:zoom-in}
+.sysgrid .sc-img::after{content:"לחצו לתצוגה";position:absolute;bottom:8px;inset-inline-end:8px;font:600 12px Heebo,sans-serif;color:#fff;background:rgba(31,20,22,.72);padding:3px 9px;border-radius:999px;pointer-events:none}
+.appv{border:0;padding:24px 16px;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%;margin:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:auto}
+.appv[open]{display:flex}
+.appv::backdrop{background:rgba(20,10,12,.78);backdrop-filter:blur(3px)}
+.appv-x{position:fixed;top:14px;inset-inline-start:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fffdf9;color:#1f1416;font-size:18px;cursor:pointer;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.appv-dev{background:#111;border-radius:38px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 2px #3a3a3a;width:min(340px,86vw);display:flex;flex-direction:column;animation:appvIn .35s cubic-bezier(.2,1.3,.4,1) both}
+.appv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff;padding:4px 14px 8px;font:600 12px Heebo,sans-serif}
+.appv-bar b{font:700 14px Rubik,sans-serif}
+.appv-dots{display:none}
+.appv-scr{background:#fff;border-radius:24px;overflow:auto;height:min(620px,68vh);overscroll-behavior:contain}
+.appv-scr img{width:100%;display:block}
+.appv-home{width:110px;height:5px;border-radius:9px;background:#555;margin:10px auto 2px}
+.appv-dev.web{width:min(980px,94vw);border-radius:14px;padding:0;background:#e9e6ea;overflow:hidden}
+.appv-dev.web .appv-bar{background:#dcd8de;color:#1f1416;padding:10px 14px}
+.appv-dev.web .appv-dots{display:flex;gap:6px}.appv-dev.web .appv-dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.appv-dev.web .appv-dots i+i{background:#febc2e}.appv-dev.web .appv-dots i+i+i{background:#28c840}
+.appv-dev.web .appv-scr{border-radius:0;height:auto;max-height:72vh}
+.appv-dev.web .appv-home{display:none}
+.appv-d{color:#f3ebe6;max-width:560px;text-align:center;margin:0;font-size:15px;line-height:1.6}
+@keyframes appvIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.a11y-still .appv-dev{animation:none}
 </style>
 
 </head>
@@ -537,7 +560,7 @@ html.a11y-still .bx-t{animation:none}
     <article class="sc"><div class="sc-img"><img src="img/sys-crm.webp" alt="מסך הלובי של תיק לקוחות" loading="lazy"></div><div class="sc-b"><b>ניהול לקוחות</b><span>תיק לקוחות לעסק: לקוחות, התקנות, מוצרים וספקים, עם מעקב אחרי חיובים פתוחים, הוצאות ותקבולים.</span></div></article>
     <article class="sc"><div class="sc-img"><img src="img/sys-vol2.webp" alt="לוח הבקרה של מערכת ניהול מתנדבים" loading="lazy"></div><div class="sc-b"><b>ניהול מתנדבים</b><span>לוח בקרה למתנדבים: מתנדבים פעילים, שעות פעילות, דיווחים לאישור, קופת פרויקט והפקת דוחות, עם פורטל נפרד לכל מתנדב.</span></div></article>
     <article class="sc sc-new"><div class="sc-img"><img src="img/sys-yoman.webp" alt="התפריט של מערכת היומן והתורים" loading="lazy"></div><div class="sc-b"><b>יומן ותורים לעסק</b><span>יומן פגישות, לקוחות חדשים וקיימים, רשימת המתנה, גבייה, משימות ודוחות, עם הנהלת חשבונות, ניהול צוות ותזכורות לפגישות של מחר.</span></div></article>
-    <article class="sc sc-wide"><div class="sc-img"><img src="img/sys-shabtak.webp" alt="מסך הבקרה של מערכת בקרת הכניסה שבתק" loading="lazy"></div><div class="sc-b"><b>שבתק: מסך בקרה לבקרת כניסה</b><span>כל הדלתות במסך אחד: רואים בזמן אמת איזו דלת פתוחה ואיזו סגורה, פותחים מנעולים וקודנים בלחיצה, וקובעים תוכניות פתיחה לפי שעות. כולל היסטוריה של כל פתיחה.</span></div></article>
+    <article class="sc sc-wide"><div class="sc-img"><img src="img/sys-shabtak2.webp" alt="המסך הראשי של הבקר החכם שבתק: זמני השבת וערוצי השער" loading="lazy"></div><div class="sc-b"><b>שבתק: בקר חכם</b><span>שליטה בערוצים מהמחשב ומהנייד: פתיחה וסגירה של שערים, דלתות ומנעולים, תוכניות אוטומטיות לפי זמני השבת, מצב החיישנים בזמן אמת והיסטוריה של כל פעולה.</span></div></article>
   </div>
   <div class="btns" style="margin-top:22px"><a class="cta" href="https://wa.me/972585120140?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%A4%D7%AA%D7%9C%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A0%D7%99%D7%94%D7%95%D7%9C" target="_blank" rel="noopener">רוצים מערכת לארגון שלכם?</a></div>
 </div></section>
@@ -670,6 +693,16 @@ html.a11y-still .bx-t{animation:none}
   </div>
   <div class="a11y-foot"><button type="button" class="rst" id="a11yReset">איפוס הגדרות</button><button type="button" data-a11y-st>הצהרת נגישות</button></div>
 </div>
+<dialog class="appv" id="appv" aria-labelledby="appvT">
+  <button type="button" class="appv-x" aria-label="סגירה">✕</button>
+  <div class="appv-dev" id="appvDev">
+    <div class="appv-bar"><span class="appv-dots"><i></i><i></i><i></i></span><b id="appvT"></b><span class="appv-time" id="appvTime"></span></div>
+    <div class="appv-scr"><img id="appvImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
+    <div class="appv-home"></div>
+  </div>
+  <p class="appv-d" id="appvD"></p>
+  <a class="cta appv-cta" href="https://wa.me/972585120140?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A0%D7%A4%D7%AA%D7%9C%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A0%D7%99%D7%94%D7%95%D7%9C" target="_blank" rel="noopener">רוצים מערכת כזו?</a>
+</dialog>
 <dialog class="a11y-st" id="a11ySt" aria-labelledby="a11yStH">
   <button type="button" class="x" id="a11yStX">סגירה</button>
   <h2 id="a11yStH">הצהרת נגישות</h2>
@@ -949,6 +982,37 @@ const spy=()=>{if(Date.now()-lock<900)return;const y=hdr.offsetHeight+40;let cur
 addEventListener('scroll',()=>requestAnimationFrame(spy),{passive:true});
 }
 </script>
+<script>
+{
+const dv=document.getElementById('appv');
+if(dv){
+  const dev=document.getElementById('appvDev'),img=document.getElementById('appvImg'),T=document.getElementById('appvT'),D=document.getElementById('appvD'),tm=document.getElementById('appvTime');
+  let last=null;
+  const open=card=>{
+    const im=card.querySelector('.sc-img img');if(!im)return;
+    last=document.activeElement;
+    img.src=im.currentSrc||im.src;img.alt=im.alt;
+    T.textContent=card.querySelector('.sc-b b')?.textContent||'';
+    D.textContent=card.querySelector('.sc-b span')?.textContent||'';
+    const web=im.naturalWidth>im.naturalHeight;dev.classList.toggle('web',web);
+    const d=new Date();tm.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    dv.querySelector('.appv-scr').scrollTop=0;
+    if(dv.showModal)dv.showModal();else dv.setAttribute('open','');
+    dv.querySelector('.appv-x').focus();
+  };
+  const close=()=>{dv.close?dv.close():dv.removeAttribute('open');last&&last.focus&&last.focus()};
+  document.querySelectorAll('.sysgrid .sc').forEach(c=>{
+    const box=c.querySelector('.sc-img');if(!box)return;
+    box.setAttribute('role','button');box.tabIndex=0;box.setAttribute('aria-label','תצוגה מלאה: '+(c.querySelector('.sc-b b')?.textContent||''));
+    box.addEventListener('click',()=>open(c));
+    box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}});
+  });
+  dv.querySelector('.appv-x').addEventListener('click',close);
+  dv.addEventListener('click',e=>{if(e.target===dv)close()});
+}
+}
+</script>
+
 
 
 </body>
