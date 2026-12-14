@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /leads.html
+
+Sitemap: https://cctv.naftalikempe.com/sitemap.xml
