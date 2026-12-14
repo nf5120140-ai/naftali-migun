@@ -484,6 +484,16 @@ html.a11y-still .bx-t{animation:none}
 @media(max-width:560px){.hv .dv{width:16.5%!important;--R:208%}}
 @media(prefers-reduced-motion:reduce){.hv .dv,.hv .dv-in,.hv .hv-in::after{animation:none!important;opacity:1}}
 .hv .hv-in::after{animation-iteration-count:1!important}
+.btiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding-top:18px}
+.btile{display:grid;gap:4px;text-align:start;background:#fffdf9;border:1px solid #e3d9ca;border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.btile:hover,.btile:focus-visible{border-color:#b3121b;box-shadow:0 8px 20px rgba(60,30,20,.1);transform:translateY(-2px)}
+.btile b{font:700 18px Rubik,sans-serif;color:#1f1416}
+.btile span{font-size:13.5px;color:var(--mute);line-height:1.4}
+.btile em{font-style:normal;font-size:13px;font-weight:600;color:#b3121b;margin-top:4px}
+.bback{margin-top:16px;background:none;border:1px solid #d9cdbb;border-radius:999px;padding:7px 16px;font:600 14px Heebo,sans-serif;color:#1f1416;cursor:pointer}
+.bback:hover{border-color:#b3121b;color:#b3121b}
+@media(max-width:560px){.btiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.btile{padding:11px 12px}.btile b{font-size:16px}.btile span{font-size:12.5px}}
+.stbox{margin-top:8px}
 </style>
 
 </head>
@@ -669,9 +679,14 @@ html.a11y-still .bx-t{animation:none}
     <a class="rd-it" href="/download/RemoteDesk-Win7-Setup.exe" download data-k="win7"><b>🖥️ Windows 7</b><span>למחשבים ישנים</span></a>
   </div>
 </div></section>
+<aside class="stbox" id="status"><div class="wrap"><div class="stbox-in">
+  <img src="img/card4.webp" alt="כרטיס הביקור של נפתלי קמפה" loading="lazy">
+  <div class="stbox-t"><b>רוצים לראות עבודות חדשות בסטטוס?</b><span class="manual">שמרו את המספר: נפתלי קמפה, 058-512-0140</span></div>
+  <a class="cta" href="#status" data-vcf>שמירה באנשי הקשר</a>
+</div></div></aside>
 <section class="band" id="about" style="padding-bottom:0"><div class="wrap">
   <h2 class="sec-h" style="font-size:clamp(22px,2.6vw,28px)">תוכנות להורדה למצלמות ואזעקות</h2>
-  <p style="color:var(--mute);margin:8px 0 0">כל תוכנות הצפייה, האפליקציות וכלי הסריקה של המותגים שאני עובד איתם, במקום אחד. בחרו מותג או חפשו תוכנה.</p>
+  <p style="color:var(--mute);margin:8px 0 0">כל תוכנות הצפייה, האפליקציות וכלי הסריקה של המותגים שאני עובד איתם, במקום אחד. לחצו על חברה כדי לראות את התוכנות שלה, או חפשו תוכנה.</p>
 </div></section>
 <section class="tools band" id="downloads"><div class="wrap">
   <div class="search">
@@ -689,11 +704,6 @@ html.a11y-still .bx-t{animation:none}
 </div>
 
 </main>
-<aside class="stbox" id="status"><div class="wrap"><div class="stbox-in">
-  <img src="img/card4.webp" alt="כרטיס הביקור של נפתלי קמפה" loading="lazy">
-  <div class="stbox-t"><b>רוצים לראות עבודות חדשות בסטטוס?</b><span class="manual">שמרו את המספר: נפתלי קמפה, 058-512-0140</span></div>
-  <a class="cta" href="#status" data-vcf>שמירה באנשי הקשר</a>
-</div></div></aside>
 <footer class="band"><div class="wrap">
   <div><h3>נפתלי קמפה</h3>תכנון, התקנה ושירות למערכות אבטחה ומתח נמוך לבית, לבניין ולעסק.</div>
   <div><h3>ניווט</h3><a href="#top">עמוד הבית</a><a href="#services">מה אני מתקין</a><a href="#works">עבודות</a><a href="#contact">ייעוץ ללא עלות</a></div>
@@ -829,25 +839,34 @@ const B=[
 const CATS=[['all','הכל'],['cam','מצלמות אבטחה'],['alarm','מערכות אזעקה'],['tools','כלים שימושיים']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=i=>'b'+i;
-let cat='all';
+let cat='all',open=-1;
 const q=document.getElementById('q'),list=document.getElementById('list'),chips=document.getElementById('chips');
 (document.getElementById('nSoft')||{}).textContent=B.reduce((a,b)=>a+b[4].length,0);
 (document.getElementById('nBrand')||{}).textContent=B.length-1;
 chips.innerHTML=CATS.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.k;open=-1;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
 q.addEventListener('input',render);
 function render(){
   const t=q.value.trim().toLowerCase();let n=0;const shown=[];
-  list.innerHTML=B.map((b,i)=>{
-    if(cat!=='all'&&b[2]!==cat)return'';
+  if(!t&&open<0){
+    const vis=B.map((b,i)=>[b,i]).filter(([b])=>cat==='all'||b[2]===cat);
+    list.innerHTML='<div class="btiles">'+vis.map(([b,i])=>`<button type="button" class="btile" data-b="${i}"><b>${esc(b[0])}</b><span>${esc(b[1])}</span><em>${b[4].length} ${b[4].length===1?'תוכנה':'תוכנות'} ←</em></button>`).join('')+'</div>';
+    document.getElementById('empty').hidden=vis.length>0;
+    document.getElementById('count').textContent=vis.length+' חברות';
+    document.getElementById('brandNav').innerHTML='';return;
+  }
+  list.innerHTML=(open>=0&&!t?'<button type="button" class="bback">→ חזרה לכל החברות</button>':'')+B.map((b,i)=>{
+    if(open>=0&&!t&&i!==open)return'';
+    if(cat!=='all'&&b[2]!==cat&&!(open>=0&&!t))return'';
     const items=b[4].filter(s=>!t||(b[0]+' '+s.join(' ')+' '+T[s[1]][0]).toLowerCase().includes(t));
     if(!items.length)return'';n+=items.length;shown.push(i);
     return`<div class="brand" id="${slug(i)}"><h2>${esc(b[0])}<small>${esc(b[1])}</small></h2><div class="grid">${items.map(s=>{const [u,kind]=linkOf(s,b);const ext=u.startsWith('http');return`<div class="card"><h3>${esc(s[0])}</h3><div class="meta"><span class="tag ${T[s[1]][1]}">${T[s[1]][0]}</span>${s[2]?`<span class="ver">${esc(s[2])}</span>`:''}</div><p>${esc(s[3])}</p><a class="dl" href="${u}" ${ext?'target="_blank" rel="noopener"':''}>${!ext?'לקבלת התוכנה ←':kind==='app'?(isIOS?'להורדה מ-App Store ↗':'להורדה מ-Google Play ↗'):'לעמוד ההורדה ↗'}</a></div>`}).join('')}</div></div>`;
   }).join('');
   document.getElementById('empty').hidden=n>0;
   document.getElementById('count').textContent=n+' תוצאות';
-  document.getElementById('brandNav').innerHTML='קפיצה למותג: '+shown.map(i=>`<a href="#${slug(i)}">${esc(B[i][0])}</a>`).join('');
+  document.getElementById('brandNav').innerHTML='';
 }
+list.addEventListener('click',e=>{const tl=e.target.closest('.btile'),bk=e.target.closest('.bback');if(!tl&&!bk)return;open=tl?+tl.dataset.b:-1;render();const top=document.getElementById('about').getBoundingClientRect().top+scrollY-(innerWidth<900?120:80);scrollTo({top,behavior:'auto'});if(tl){const h=list.querySelector('.brand h2');h&&h.setAttribute('tabindex','-1');h&&h.focus({preventScroll:true})}else{const f=list.querySelector('.btile');f&&f.focus({preventScroll:true})}});
 render();
 }
 </script>
