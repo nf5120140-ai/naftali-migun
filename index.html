@@ -660,10 +660,10 @@ html.a11y-still .bx-t{animation:none}
   </div>
   <h3 class="rd-h">כל הגרסאות</h3>
   <div class="rd-list">
-    <a class="rd-it" href="https://github.com/nf5120140-ai/remotedesk/releases/latest" target="_blank" rel="noopener" data-k="win"><b>💻 מחשב Windows</b><span>הקובץ RemoteDesk-Setup.exe</span></a>
-    <a class="rd-it" href="https://github.com/nf5120140-ai/remotedesk/releases/latest" target="_blank" rel="noopener" data-k="lite"><b>⚡ גרסה קלה למחשב</b><span>הקובץ RemoteDesk.exe, בלי התקנה</span></a>
-    <a class="rd-it" href="https://github.com/nf5120140-ai/remotedesk/releases/latest" target="_blank" rel="noopener" data-k="android"><b>📱 טלפון אנדרואיד</b><span>הקובץ RemoteDesk-Android.apk</span></a>
-    <a class="rd-it" href="https://github.com/nf5120140-ai/remotedesk/releases/latest" target="_blank" rel="noopener" data-k="win7"><b>🖥️ Windows 7</b><span>הקובץ RemoteDesk-Win7-Setup.exe</span></a>
+    <a class="rd-it" href="/download/RemoteDesk-Setup.exe" download data-k="win"><b>💻 מחשב Windows</b><span>התקנה מלאה, מומלץ</span></a>
+    <a class="rd-it" href="/download/RemoteDesk.exe" download data-k="lite"><b>⚡ גרסה קלה למחשב</b><span>בלי התקנה, מריצים ישר</span></a>
+    <a class="rd-it" href="/download/RemoteDesk-Android.apk" download data-k="android"><b>📱 טלפון אנדרואיד</b><span>אפליקציה להתקנה בטלפון</span></a>
+    <a class="rd-it" href="/download/RemoteDesk-Win7-Setup.exe" download data-k="win7"><b>🖥️ Windows 7</b><span>למחשבים ישנים</span></a>
   </div>
 </div></section>
 <section class="band" id="about" style="padding-bottom:0"><div class="wrap">
@@ -970,20 +970,20 @@ document.querySelectorAll('[data-vcf]').forEach(a=>a.addEventListener('click',e=
 </script>
 <script>
 (()=>{
-const B='https://github.com/nf5120140-ai/remotedesk/releases/latest/download/',ua=navigator.userAgent||'';
+const B='/download/',ua=navigator.userAgent||'';
 const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 const D={
- android:{dev:'טלפון אנדרואיד',t:'אפליקציה לטלפון אנדרואיד',n:'אחרי ההורדה פותחים את הקובץ. אם הטלפון שואל, מאשרים "התקנה ממקורות לא ידועים".',f:'RemoteDesk-Android.apk',btn:'לדף ההורדה',top:'📱 הורדת אפליקציית שליטה מרחוק'},
- win7:{dev:'מחשב Windows 7',t:'תוכנה למחשב Windows 7',n:'מריצים את הקובץ ומאשרים את ההתקנה.',f:'RemoteDesk-Win7-Setup.exe',btn:'לדף ההורדה',top:'🖥️ הורדת תוכנת שליטה מרחוק'},
- win:{dev:'מחשב Windows',t:'תוכנה למחשב Windows',n:'מריצים את הקובץ, מאשרים, ומסמנים "התקן כשירות מערכת". לא רוצים להתקין? בחרו בגרסה הקלה למטה.',f:'RemoteDesk-Setup.exe',btn:'לדף ההורדה',top:'🖥️ הורדת תוכנת שליטה מרחוק'},
+ android:{dev:'טלפון אנדרואיד',t:'אפליקציה לטלפון אנדרואיד',n:'אחרי ההורדה פותחים את הקובץ. אם הטלפון שואל, מאשרים "התקנה ממקורות לא ידועים".',f:'RemoteDesk-Android.apk',btn:'הורדת האפליקציה',top:'📱 הורדת אפליקציית שליטה מרחוק'},
+ win7:{dev:'מחשב Windows 7',t:'תוכנה למחשב Windows 7',n:'מריצים את הקובץ ומאשרים את ההתקנה.',f:'RemoteDesk-Win7-Setup.exe',btn:'הורדה ל-Windows 7',top:'🖥️ הורדת תוכנת שליטה מרחוק'},
+ win:{dev:'מחשב Windows',t:'תוכנה למחשב Windows',n:'מריצים את הקובץ, מאשרים, ומסמנים "התקן כשירות מערכת". לא רוצים להתקין? בחרו בגרסה הקלה למטה.',f:'RemoteDesk-Setup.exe',btn:'הורדה למחשב',top:'🖥️ הורדת תוכנת שליטה מרחוק'},
  ios:{dev:'אייפון',t:'לאייפון אין כרגע אפליקציה',n:'התקשרו אליי ואעזור לכם בדרך אחרת.',tel:1,btn:'התקשרו 058-512-0140',top:'📞 תמיכה מרחוק'}
 };
 const k=ios?'ios':/Android/i.test(ua)?'android':/Windows NT 6\.1/.test(ua)?'win7':/Windows/.test(ua)?'win':null;
-if(!k)return;const d=D[k];if(!d.tel)d.n='בדף ההורדה הרשמי בגיטהאב בוחרים את הקובץ '+d.f+'. '+d.n;const href=d.tel?'tel:0585120140':'https://github.com/nf5120140-ai/remotedesk/releases/latest';
-document.querySelectorAll('[data-rd]').forEach(a=>{a.href=href;if(!d.tel){a.target='_blank';a.rel='noopener'}if(a.classList.contains('rd'))a.textContent=d.top;});
+if(!k)return;const d=D[k];const href=d.tel?'tel:0585120140':'/download/'+d.f;
+document.querySelectorAll('[data-rd]').forEach(a=>{a.href=href;if(!d.tel)a.setAttribute('download','');if(a.classList.contains('rd'))a.textContent=d.top;});
 const m=document.getElementById('rdMain');
 document.getElementById('rdDev').textContent=d.dev;document.getElementById('rdTitle').textContent=d.t;document.getElementById('rdNote').textContent=d.n;
-const b=document.getElementById('rdBtn');b.href=href;if(!d.tel){b.target='_blank';b.rel='noopener'}b.textContent=d.btn;m.hidden=false;
+const b=document.getElementById('rdBtn');b.href=href;if(!d.tel)b.setAttribute('download','');b.textContent=d.btn;m.hidden=false;
 const it=document.querySelector('.rd-it[data-k="'+k+'"]');if(it)it.classList.add('on');
 })();
 </script>
