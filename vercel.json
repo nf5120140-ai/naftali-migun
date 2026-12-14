@@ -59,5 +59,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/demo/volunteers/:path((?!assets/).*)",
+      "destination": "/demo/volunteers/index.html"
+    }
   ]
 }
