@@ -1,0 +1,4 @@
+.tab[data-tab]:not([data-tab="clients"]){display:none!important}
+#btnBackup,label[for="restoreFile"],#btnLock,#btnLogout{display:none!important}
+.nbar,#nsub,#nmenu{display:none!important}
+#btnRc,#btnQuote,#btnQDm,#btnDmRe,#bioBtn,#bioSet,#ndrChrome,#btnRec{display:none!important}

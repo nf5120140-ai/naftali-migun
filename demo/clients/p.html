@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרטי המערכת שלך</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#ECEEF0;--ink:#1B1F23;--muted:#5B6570;--line:#D5D9DE;--brand:#8E1B1B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,Arial,sans-serif;font-size:16px;line-height:1.5;padding:16px 16px 40px}
+.w{max-width:760px;margin:0 auto}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:12px}
+h1{font-size:1.25rem;margin:0 0 4px}h2{font-size:1.05rem;margin:18px 0 8px;color:var(--brand)}h3{font-size:1rem;margin:0 0 4px}
+.m{color:var(--muted);font-size:.92rem}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:focus-visible,input:focus-visible{outline:3px solid #7FB0E0;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+input{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+.err{color:#B3261E;min-height:1.4em;margin-top:6px}
+.cr{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:.95rem}
+.cr b{font-family:monospace;direction:ltr;unicode-bidi:embed}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips .btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+table.pt{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+table.pt th,table.pt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+table.pt th{color:var(--muted);font-weight:600;font-size:.85rem}
+.mo{font-family:monospace;direction:ltr;unicode-bidi:embed}
+.tag{font-size:.78rem;background:#EEF1F4;border-radius:6px;padding:1px 6px;margin-inline-end:4px}
+</style>
+<script src="qrcode.js"></script>
+<script src="p-demo.js"></script>
+</head>
+<body>
+<div class="w" id="app"><div class="card m">טוען…</div></div>
+<script>
+(function(){
+
+var app=document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function unb(s){s=s.replace(/-/g,'+').replace(/_/g,'/');var b=atob(s+'==='.slice((s.length+3)%4));var u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function rpc(fn,args){return window.__demoGet(args.p_id)}
+function safeUrl(u){try{var x=new URL(u);return(x.protocol==='http:'||x.protocol==='https:')?x.href:''}catch(e){return''}}
+var id=location.hash.slice(1);
+if(!id||!window.crypto||!crypto.subtle){app.innerHTML='<div class="card"><h1>הקישור לא תקין</h1><p class="m">כדאי לבקש מהשולח לשלוח אותו שוב, ולפתוח בדפדפן עדכני.</p></div>';return}
+var row=null,tries=0;
+function login(msg){
+app.innerHTML='<div class="card"><h1>פרטי המערכת שלך</h1><p class="m">הדף מוגן. הקלד את הסיסמה שקיבלת מהשולח.</p><form id="f"><input id="pw" type="password" autocomplete="off" aria-label="סיסמה" dir="ltr"><div class="err" id="e" role="alert">'+esc(msg||'')+'</div><div class="row"><button class="btn p" type="submit">כניסה</button></div></form></div>';
+var f=document.getElementById('f');document.getElementById('pw').focus();
+f.onsubmit=function(ev){ev.preventDefault();var pw=document.getElementById('pw').value;if(!pw)return;
+var e=document.getElementById('e');e.textContent='בודק…';f.querySelector('button').disabled=true;
+open(pw).then(draw).catch(function(x){
+tries++;var wait=Math.min(30,tries*2)*1000;
+if(x&&x.gone){return login('הקישור לא נמצא או שבוטל.')}
+if(x&&x.net){return login('בעיית חיבור. נסו שוב.')}
+login('סיסמה שגויה.');var b=document.querySelector('#f button');if(b){b.disabled=true;setTimeout(function(){b.disabled=false},wait)}})}}
+function open(pw){
+var g=row?Promise.resolve(row):rpc('migun_quote_get',{p_id:id,p_count:false}).then(function(r){if(!r||!r.length)throw{gone:1};row=r[0];return row}).catch(function(e){if(e&&e.gone)throw e;throw{net:1}});
+return g.then(function(r){var all=unb(r.ct);if(all.length<40)throw{bad:1};var salt=all.slice(0,16),ct=all.slice(16);
+return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(b){
+return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:250000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(k){
+return crypto.subtle.decrypt({name:'AES-GCM',iv:unb(r.iv)},k,ct)})}).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))})}
+function cp(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='הועתק';setTimeout(function(){b.textContent=o},1200)}).catch(function(){})}
+function draw(S){
+var B=S.biz||{};document.title='פרטי המערכת · '+(S.client||'');
+var multi=S.sites.length>1,sel='';
+function render(){
+var h='<div class="card"><h1>'+esc(S.client)+'</h1><p class="m">מאת '+esc(B.name||'')+' · עודכן '+esc(new Date(S.updated).toLocaleDateString('he-IL'))+'</p>';
+if(B.phone)h+='<div class="row"><a class="btn" href="tel:'+esc(B.phone)+'">התקשרו</a></div>';
+h+='</div>';
+if(multi){h+='<div class="chips"><button class="btn'+(sel===''?' on':'')+'" data-s="">הכול</button>'+S.sites.map(function(g,i){return'<button class="btn'+(sel===String(i)?' on':'')+'" data-s="'+i+'">'+esc(g.name||'ללא אתר')+'</button>'}).join('')+'</div>'}
+var pr=[];S.sites.forEach(function(g,i){if(sel!==''&&sel!==String(i))return;g.devs.forEach(function(d){(d.ports||[]).forEach(function(p){pr.push({dev:d.title,site:g.name,addr:d.addr||'',p:p})})})});
+var N=S.net||{};
+if(pr.length||N.ext||N.server){h+='<div class="card"><h3>פורטים פתוחים</h3>';
+if(N.ext)h+='<div class="cr">כתובת חיצונית: <b>'+esc(N.ext)+'</b></div>';
+if(N.server)h+='<div class="cr">כתובת שרת: <b>'+esc(N.server)+'</b></div>';
+if(pr.length){var sw=multi&&sel==='';h+='<div style="overflow-x:auto"><table class="pt"><thead><tr><th>מכשיר</th><th>פורט HTTP</th><th>פורט שרת</th><th>תיאור</th></tr></thead><tbody>'+pr.map(function(r){return'<tr><td>'+esc(r.dev)+(sw&&r.site?'<div class="m">'+esc(r.site)+'</div>':'')+(r.addr?'<div class="m mo">'+esc(r.addr)+'</div>':'')+'</td><td class="mo">'+esc(r.p.http||'–')+'</td><td class="mo">'+esc(r.p.data||'–')+'</td><td>'+esc(r.p.desc||'')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+h+='</div>'}
+S.sites.forEach(function(g,i){if(sel!==''&&sel!==String(i))return;
+if(multi||g.name)h+='<h2>'+esc(g.name||'ללא אתר')+'</h2>';
+g.devs.forEach(function(d,j){h+='<div class="card"><h3>'+esc(d.title)+'</h3>';
+var sub=[d.model,d.location].filter(Boolean).join(' · ');if(sub)h+='<div class="m">'+esc(sub)+'</div>';
+if(d.links&&d.links.length){h+='<div class="row">';d.links.forEach(function(l){var u=safeUrl(l.u);if(!u)return;h+='<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"><span class="tag">'+(l.w==='out'?'מבחוץ':'ברשת המקומית')+'</span>'+esc(l.u.replace(/^https?:\/\//,''))+(l.t?' · '+esc(l.t):'')+'</a>'});h+='</div>'}
+[['cloud','w',''],['cloud2','w2',' 2']].forEach(function(c){var o=d[c[0]];if(!(o&&/^<svg/.test(o.svg||'')))return;h+='<div style="margin-top:12px;border-top:1px dashed #D5D9DE;padding-top:12px"><b>חיבור לענן'+(d.cloud2&&d.cloud?c[2]:'')+'</b><div class="row" style="align-items:center"><div style="width:170px;height:170px;border:1px solid #D5D9DE;background:#fff">'+o.svg+'</div><div>'+(o.pass?'<div class="cr">סיסמה: <b>'+esc(o.pass)+'</b> <button class="btn" data-c="'+i+'_'+j+'_'+c[1]+'">העתק</button></div>':'')+(o.note?'<div style="margin-top:6px;white-space:pre-line">'+esc(o.note)+'</div>':'')+'<div class="m" style="margin-top:6px">באפליקציית המצלמה: הוספת מכשיר, סריקת הקוד, והקשת הסיסמה אם נדרשת.</div></div></div></div>'});
+[['user','pass','u','p',''],['user2','pass2','u2','p2',' 2']].forEach(function(c){if(!(d[c[0]]||d[c[1]]))return;h+='<div class="cr">שם משתמש'+c[4]+': <b>'+esc(d[c[0]]||'')+'</b> <button class="btn" data-c="'+i+'_'+j+'_'+c[2]+'">העתק</button></div><div class="cr">סיסמה'+c[4]+': <b>'+esc(d[c[1]]||'')+'</b> <button class="btn" data-c="'+i+'_'+j+'_'+c[3]+'">העתק</button></div>'});
+h+='</div>'})});
+h+='<p class="m">כתובות "ברשת המקומית" נפתחות רק כשאתם מחוברים לרשת של המקום.</p>';
+app.innerHTML=h;
+app.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){sel=b.dataset.s;render()}});
+app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var p=b.dataset.c.split('_'),d=S.sites[+p[0]].devs[+p[1]];cp({u:d.user,p:d.pass,u2:d.user2,p2:d.pass2,w:d.cloud&&d.cloud.pass,w2:d.cloud2&&d.cloud2.pass}[p[2]]||'',b)}})}
+render()}
+login();
+})();
+</script>
+</body>
+</html>
