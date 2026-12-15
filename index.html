@@ -1060,6 +1060,39 @@ if(dv){
 }
 }
 </script>
+<script>
+/* Anonymous visit counter: no name, no IP, no cookies. The owner's own device is not counted (set from the leads page). */
+(function(){
+try{
+if(navigator.webdriver||/bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent))return;
+if(localStorage.getItem('naftali-notrack')==='1')return;
+}catch(e){}
+var EP='https://anghaickxsvaaolyhrfn.supabase.co/rest/v1/rpc/site_visit_ping',KEY='sb_publishable_ycCvowToga_n6XJ0K1geOA_Kt12hIwL';
+var id;try{id=sessionStorage.getItem('nv-id');if(!id){id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)}));sessionStorage.setItem('nv-id',id)}}catch(e){return}
+var secs=0;try{secs=+sessionStorage.getItem('nv-s')||0}catch(e){}
+var scroll=0,ev={},dirty=true,last=Date.now();
+var ref='';try{var q=new URLSearchParams(location.search);ref=q.get('utm_source')||q.get('ref')||'';if(!ref&&document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname)ref=/google\./.test(h)?'google':/(^|\.)wa\.me$|whatsapp/.test(h)?'whatsapp':/facebook|fb\./.test(h)?'facebook':h}}catch(e){}
+var device=matchMedia('(max-width: 820px)').matches?'mobile':'desktop';
+function tick(){var n=Date.now();if(!document.hidden){secs+=Math.min((n-last)/1000,30)}last=n;try{sessionStorage.setItem('nv-s',String(Math.round(secs)))}catch(e){}}
+function send(beacon){tick();var body=JSON.stringify({p:{id:id,device:device,ref:ref,seconds:Math.round(secs),scroll:scroll,events:Object.keys(ev)}});
+try{fetch(EP,{method:'POST',keepalive:!!beacon,headers:{'Content-Type':'application/json',apikey:KEY},body:body}).catch(function(){})}catch(e){}dirty=false}
+function add(e){if(!ev[e]){ev[e]=1;dirty=true;send()}}
+addEventListener('scroll',function(){var d=document.documentElement,m=d.scrollHeight-innerHeight;var p=m>0?Math.round(scrollY/m*100):100;if(p>scroll){scroll=p;dirty=true}},{passive:true});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var s='sec:'+x.target.id;if(!ev[s]){ev[s]=1;dirty=true}io.unobserve(x.target)}})},{threshold:0.35});
+['services','systems','works','about2','how','faq','contact','remote','downloads'].forEach(function(i){var el=document.getElementById(i);if(el)io.observe(el)})}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+if(/wa\.me/.test(h))add(a.closest('#wiz')?'lead_wa':'wa');
+else if(/^tel:/.test(h))add('tel');else if(/^mailto:/.test(h))add('mail');
+else if(/\/download\//.test(h))add('download');
+else if(a.hasAttribute('data-vcf'))add('status');
+else{var m=h.match(/\/demo\/([a-z]+)\/(p\.html)?/);if(m)add((m[2]?'sample:':'demo:')+m[1])}},true);
+new MutationObserver(function(){if(document.querySelector('.wz-done'))add('lead')}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden)send(true);else last=Date.now()});
+addEventListener('pagehide',function(){send(true)});
+send();setInterval(function(){if(!document.hidden)send()},20000);
+})();
+</script>
+
 
 
 

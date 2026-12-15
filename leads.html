@@ -38,6 +38,30 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut
 .new{background:var(--red);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
 .empty{text-align:center;color:var(--mute);padding:40px 0}
 @media(max-width:480px){.lead dl{grid-template-columns:1fr}.lead dt{margin-top:4px}}
+.views{display:flex;gap:6px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.views button{flex:1;border:0;background:transparent;font-weight:700}
+.views button[aria-pressed=true]{background:var(--red);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{display:block;color:var(--mute);font-size:13px}
+.kpi b{font:800 26px Rubik,sans-serif;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.box h3{font:700 17px Rubik,sans-serif;margin:0 0 10px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:120px;direction:ltr;border-bottom:1px solid var(--line)}
+.chart i{flex:1;background:var(--red);border-radius:3px 3px 0 0;min-height:1px;opacity:.85}
+.chart i:hover{opacity:1}
+.axis{display:flex;justify-content:space-between;direction:ltr;color:var(--mute);font-size:12px;margin-top:4px}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:15px}
+.row .b{height:10px;background:#f0e6e6;border-radius:99px;overflow:hidden}.row .b i{display:block;height:100%;background:var(--red)}
+.row span:last-child{text-align:left;font-weight:700}
+table.vt{width:100%;border-collapse:collapse;font-size:14px}
+table.vt th,table.vt td{text-align:start;padding:7px 4px;white-space:nowrap;border-bottom:1px solid var(--line);vertical-align:top}
+table.vt th{color:var(--mute);font-weight:500}
+.tag{display:inline-block;background:#f3ece2;border-radius:6px;padding:0 6px;margin:1px;font-size:12px}
+.note{color:var(--mute);font-size:13px}
+.per{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.per button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -50,6 +74,13 @@ label.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut
     <button class="pri" type="submit">כניסה</button>
     <div class="err" id="lerr" role="alert"></div>
   </form>
+  <div class="views" id="views" hidden role="group" aria-label="תצוגה"><button type="button" data-v="leads" aria-pressed="true">פניות</button><button type="button" data-v="stats" aria-pressed="false">סטטיסטיקה</button></div>
+  <section id="stats" hidden>
+    <div class="per" role="group" aria-label="תקופה"><button type="button" data-d="7" aria-pressed="false">7 ימים</button><button type="button" data-d="30" aria-pressed="true">30 יום</button><button type="button" data-d="90" aria-pressed="false">90 יום</button><button type="button" id="sreload">רענון</button></div>
+    <div class="err" id="serr" role="alert"></div>
+    <div id="sbody"><p class="empty">טוען…</p></div>
+    <p class="note">הספירה אנונימית: בלי שמות, בלי כתובת IP ובלי עוגיות. ביקורים מהמכשיר הזה לא נספרים. רובוטים ודפדפנים עם חוסם מעקב לא נספרים, אז המספר האמיתי קצת גבוה יותר.</p>
+  </section>
   <section id="app" hidden>
     <div class="bar">
       <div class="tabs" role="group" aria-label="סינון">
@@ -101,8 +132,8 @@ $('login').addEventListener('submit',async e=>{
     show();draw();}
   catch(x){$('lerr').textContent=x.message==='bad_pin'?'הסיסמה שגויה':'אין חיבור. נסו שוב.'}
 });
-function show(){$('login').hidden=true;$('app').hidden=false;$('out').hidden=false}
-function logout(){pin='';try{localStorage.removeItem(KS)}catch(x){}$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;$('pin').value=''}
+function show(){$('login').hidden=true;$('views').hidden=false;$('out').hidden=false;try{localStorage.setItem('naftali-notrack','1')}catch(x){}setView(view)}
+function logout(){pin='';try{localStorage.removeItem(KS)}catch(x){}$('login').hidden=false;$('app').hidden=true;$('stats').hidden=true;$('views').hidden=true;$('out').hidden=true;$('pin').value=''}
 $('out').onclick=logout;
 $('reload').onclick=load;
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
@@ -113,7 +144,40 @@ $('list').addEventListener('click',async e=>{
     else if('del' in b.dataset){if(b.dataset.sure){await rpc('site_lead_delete',{p_pin:pin,p_id:id});leads=leads.filter(l=>l.id!==id);draw()}else{b.dataset.sure=1;b.textContent='בטוח? לחצו שוב'}}
   }catch(x){$('aerr').textContent='הפעולה לא הצליחה. נסו שוב.'}
 });
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pin)load()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pin){if(view==='stats')loadStats();else load()}});
+
+/* ---- statistics ---- */
+let sdays=30;
+const LBL={wa:'וואטסאפ',tel:'התקשרות',mail:'מייל',lead:'שלחו טופס פנייה',lead_wa:'שלחו פנייה בוואטסאפ',download:'הורדת שליטה מרחוק',status:'שמירה באנשי קשר','demo:yeshivus':'דמו ישיבוס','demo:ttbos':'דמו תתבוס','demo:volunteers':'דמו מתנדבים','demo:shabtak':'דמו שבתק','demo:clients':'דמו ניהול לקוחות','demo:kampaone':'דמו KampaOne','sample:clients':'דף לקוח לדוגמה'};
+const SEC={services:'מה אני מתקין',systems:'אוטומציה',works:'עבודות',about2:'אודות',how:'איך זה עובד',faq:'שאלות',contact:'ייעוץ / פנייה',remote:'שליטה מרחוק',downloads:'תוכנות'};
+const dur=s=>{s=Math.round(+s||0);if(s<60)return s+' שנ׳';const m=Math.floor(s/60),r=s%60;return m+':'+String(r).padStart(2,'0')+' דק׳'};
+function bars(list,label){const max=Math.max(1,...list.map(x=>x.n));return '<div class="rows">'+list.map(x=>`<div class="row"><span>${esc(label(x))}</span><span class="b"><i style="width:${Math.round(x.n/max*100)}%"></i></span><span>${x.n}</span></div>`).join('')+'</div>'}
+async function loadStats(){
+  $('serr').textContent='';
+  let r;try{r=await rpc('site_visits_stats',{p_pin:pin,p_days:sdays})}catch(e){if(e.message==='bad_pin'){logout();return}$('serr').textContent='לא הצלחתי לטעון. נסו שוב.';return}
+  if(!r){$('sbody').innerHTML='<p class="empty">אין נתונים עדיין</p>';return}
+  const ev=r.events||[],act=ev.filter(x=>!x.e.startsWith('sec:')),secs=ev.filter(x=>x.e.startsWith('sec:'));
+  const days=r.days||[],mx=Math.max(1,...days.map(d=>d.n));
+  const fmtD=d=>{const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+'.'+(+m[2]):''};
+  const fmt=new Intl.DateTimeFormat('he-IL',{dateStyle:'short',timeStyle:'short'});
+  $('sbody').innerHTML=`<div class="kpis">
+  <div class="kpi"><small>היום</small><b>${r.today}</b></div>
+  <div class="kpi"><small>7 ימים אחרונים</small><b>${r.week}</b></div>
+  <div class="kpi"><small>ב־${sdays} יום</small><b>${r.period}</b></div>
+  <div class="kpi"><small>זמן ממוצע באתר</small><b>${dur(r.avg_sec)}</b></div>
+  <div class="kpi"><small>זמן חציוני</small><b>${dur(r.median_sec)}</b></div>
+  <div class="kpi"><small>גלילה ממוצעת</small><b>${r.avg_scroll}%</b></div></div>
+  <div class="box"><h3>ביקורים לפי יום</h3><div class="chart">${days.map(d=>`<i style="height:${Math.round(d.n/mx*100)}%" title="${fmtD(d.day)}: ${d.n}"></i>`).join('')}</div><div class="axis"><span>${fmtD(days[0]&&days[0].day)}</span><span>${fmtD(days[days.length-1]&&days[days.length-1].day)}</span></div></div>
+  <div class="box"><h3>מה עשו באתר</h3>${act.length?bars(act,x=>LBL[x.e]||x.e):'<p class="note">עוד אין לחיצות.</p>'}</div>
+  <div class="box"><h3>לאן הגיעו בדף</h3>${secs.length?bars(secs,x=>SEC[x.e.slice(4)]||x.e.slice(4)):'<p class="note">עוד אין נתונים.</p>'}</div>
+  <div class="box"><h3>מאיפה הגיעו</h3>${(r.refs||[]).length?bars(r.refs,x=>({google:'גוגל',whatsapp:'וואטסאפ',facebook:'פייסבוק'})[x.ref]||x.ref):'<p class="note">עוד אין נתונים.</p>'}</div>
+  <div class="box"><h3>מכשיר</h3>${bars([{k:'טלפון',n:r.mobile},{k:'מחשב',n:r.desktop}],x=>x.k)}</div>
+  <div class="box"><h3>ביקורים אחרונים</h3>${(r.recent||[]).length?`<div style="overflow-x:auto"><table class="vt"><thead><tr><th>מתי</th><th>זמן</th><th>גלילה</th><th>מכשיר</th><th>מקור</th><th>לחצו על</th></tr></thead><tbody>${r.recent.map(v=>`<tr><td>${esc(fmt.format(new Date(v.created_at)))}</td><td>${dur(v.seconds)}</td><td>${v.max_scroll}%</td><td>${v.device==='mobile'?'טלפון':'מחשב'}</td><td>${esc(v.ref||'ישיר')}</td><td>${(v.events||[]).filter(e=>!e.startsWith('sec:')).map(e=>`<span class="tag">${esc(LBL[e]||e)}</span>`).join('')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">עוד אין ביקורים.</p>'}</div>`;
+}
+let view='leads';
+function setView(v){view=v;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('app').hidden=v!=='leads';$('stats').hidden=v!=='stats';if(v==='stats')loadStats()}
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
+document.querySelector('.per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='sreload'){loadStats();return}sdays=+b.dataset.d;document.querySelectorAll('.per [data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b));loadStats()});
 try{const s=localStorage.getItem(KS);if(s){pin=s;show();load()}}catch(x){}
 </script>
 </body>
